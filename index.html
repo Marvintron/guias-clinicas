@@ -18,16 +18,16 @@ button{cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 5px #122322}
 #q{width:100%;height:60px;border:0;border-radius:6px;padding:0 18px;font-size:20px;background:#fff;color:#122322}
 #q::placeholder{color:#5a6d6b}
-.yrs{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;align-items:end;margin-top:22px}
+.yrs{display:grid;grid-template-columns:repeat(var(--c,20),minmax(0,1fr));gap:3px;align-items:end;margin-top:22px}
 .yrs button{background:none;border:0;padding:0;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;height:128px;font-size:14px;line-height:1.5}
 .yrs i{display:block;background:#7fc4c0;border-radius:2px 2px 0 0;min-height:2px}
-.yrs .n i{background:var(--hi)}
+.yrs i+i{border-radius:0}.yrs .k1{background:var(--hi)}.yrs .k2{background:#fff}
 .yrs button:hover i{filter:brightness(1.15)}
 .yrs [aria-pressed=true]{background:#ffffff2e}
 .yrs [aria-pressed=true] b{text-decoration:underline;text-underline-offset:3px}
 .yrs b{font-weight:600}.yrs small{font-size:13px;color:#d5ecea}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#d5ecea;margin:8px 0 16px}
-.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:#7fc4c0;border-radius:2px}.key .n::before{background:var(--hi)}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:#7fc4c0;border-radius:2px}.key .n::before{background:var(--hi)}.key .p::before{background:#fff}
 nav{display:flex;overflow-x:auto;gap:4px}
 nav a{flex:none;color:#fff;text-decoration:none;padding:11px 16px;border-radius:6px 6px 0 0;font-weight:600}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
@@ -79,23 +79,40 @@ mark{background:var(--hi);color:#122322;border-radius:2px;padding:0 1px}
 .int{margin-top:34px}.int .a+.m{margin-top:8px}.int>h3{font-size:24px;margin:0 0 4px}.int .g h3{margin:0 0 3px;font-size:19px}
 .av{background:var(--soft)}.av p{margin-block:0;padding-block:12px}
 footer{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--mute);font-size:15px}
+.ver{float:right;margin:4px 0 0 20px;min-height:36px;padding:4px 14px;border:1.5px solid #ffffff80;border-radius:6px;background:none;color:#fff;font-size:15px;font-weight:600;white-space:nowrap}.ver:hover{background:#ffffff22}.vieja{background:var(--hi);color:#122322}.vieja .w{padding-block:8px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.vieja button{border:1.5px solid #122322;background:none;border-radius:6px;font-weight:600;padding:4px 14px}
+.bajo header{padding-top:14px}.bajo h1{font-size:24px;margin-bottom:10px}.bajo header p,.bajo .yrs,.bajo .key{display:none}.bajo #q{height:46px;margin-bottom:10px;font-size:18px}.bajo .ver{margin-top:0;min-height:32px;padding:2px 12px}.bajo .av p{padding-block:7px;font-size:15px}.bajo nav a{padding-block:9px}.bajo main{padding-top:14px}
+.eg{border-top:1px solid var(--line);display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 32px;padding:16px 0}.eg h3{margin:0;font-size:19px}.eg ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}.eg li{break-inside:avoid;padding:0 0 10px}.eg li a{color:var(--link);font-weight:600;text-underline-offset:3px;display:inline-block;padding:2px 0}.eg li span{display:block;font-size:15px;color:var(--mute);line-height:1.35}
+.et{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-bottom:8px}.et h2{margin:0;font-size:26px}.et .m{flex:1 1 260px}.et .back{padding:0;margin:0;flex-basis:100%}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto 1fr;gap:0 28px;align-items:start}.its{grid-row:1/3}
+.its fieldset{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 14px;align-items:center;margin:0;padding:3px 0;border-top:1px solid var(--line)}.its legend{float:left;margin:0;font-weight:600;line-height:1.25}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}.seg>*{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px;padding:3px 12px;border-radius:5px;background:var(--soft);line-height:1.2;font-size:16px}.seg b{font-variant-numeric:tabular-nums;color:var(--mute)}.seg label{cursor:pointer}.seg label:hover{box-shadow:inset 0 0 0 1.5px var(--link)}.seg input{position:absolute;opacity:0}.seg label:has(:checked){background:var(--band);color:#fff}.seg label:has(:checked) b{color:#fff}.seg label:has(:focus-visible){outline:3px solid var(--hi);outline-offset:1px;box-shadow:0 0 0 5px #122322}
+.lar fieldset{grid-template-columns:150px minmax(0,1fr)}.lar .seg>*{font-size:15px;padding:4px 10px;align-items:flex-start}.lis .seg{grid-template-columns:minmax(0,1fr);gap:2px}.lis .seg>*{min-height:32px}
+.dos .its{columns:2;column-gap:24px}.dos fieldset{break-inside:avoid;grid-template-columns:minmax(0,1fr) 150px}.dos legend{font-size:15px;font-weight:400}.dos .seg>*{min-height:34px;padding:2px 9px;font-size:15px}
+.num{border-top:4px solid var(--band);padding-top:8px}.num .n{font-size:58px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.num .n small{font-size:18px;font-weight:400;color:var(--mute);margin-left:6px}.num .k{font-size:22px;font-weight:800;line-height:1.15;margin:4px 0}.num p{margin:0;font-size:15px;line-height:1.35}.num button{border:1.5px solid var(--link);color:var(--link);background:none;border-radius:6px;font-weight:600;min-height:36px;padding:2px 14px;margin-top:8px;font-size:15px}
+.lv{list-style:none;margin:12px 0 0;padding:0;font-size:15px}.lv li{display:flex;justify-content:space-between;gap:10px;padding:4px 8px;border-top:1px solid var(--line);line-height:1.3}.lv li b{white-space:nowrap;font-variant-numeric:tabular-nums}.lv .on{background:var(--hi);color:#122322;font-weight:700}
+.fijo{grid-template-columns:minmax(0,1fr) 250px}.cl{border-collapse:collapse;width:100%;max-width:900px}.cl th,.cl td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-top:1px solid var(--line);line-height:1.35}.cl td:first-child{font-weight:700;min-width:90px}
+.ab{margin-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.ab h3{font-size:18px;margin:14px 0 4px}.ab ul{margin:0;padding-left:20px}.ab li{margin-bottom:6px}.ab a{color:var(--link);text-underline-offset:3px}.ab .us{list-style:none;padding:0}.vs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.vs button{border:1.5px solid var(--link);color:var(--link);background:none;border-radius:6px;min-height:36px;padding:2px 14px;font-weight:600}.vs [aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.enc{margin:0 0 14px}.enc a{color:var(--link);font-weight:600;text-underline-offset:3px}.previa nav a:not([href="#escalas"]),.previa .en-publico{display:none}
 details>summary{display:none}
-@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}.fig{columns:1}.det>h2{font-size:26px}.two{grid-template-columns:minmax(0,1fr);gap:14px}details>summary{display:block;cursor:pointer;font-weight:600;padding:10px 14px;background:var(--soft);border-radius:6px}details[open]>summary{margin-bottom:14px}
+@media(max-width:820px){.eg{grid-template-columns:minmax(0,1fr)}.eg ul{columns:1}.cal,.fijo{grid-template-columns:minmax(0,1fr)}.its{grid-row:auto}.its fieldset,.lar fieldset{grid-template-columns:minmax(0,1fr);padding:7px 0 9px}.lar .seg{grid-template-columns:minmax(0,1fr)}.seg>*{min-height:44px;padding-inline:9px;gap:4px}.dos .its{columns:1}.dos fieldset{grid-template-columns:minmax(0,1fr) 130px}.ab{grid-template-columns:minmax(0,1fr)}.cal:not(.fijo) .num{position:sticky;bottom:0;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 0;z-index:2}.num .n{font-size:36px}.num .n small{font-size:14px;margin-left:3px}.num .k{font-size:18px;margin:0}.num .det1{display:none}.num button{margin:0;min-height:44px}.et h2{font-size:22px}.bajo h1{font-size:19px}.ver{font-size:13px;padding:3px 9px}.sec{grid-template-columns:minmax(0,1fr)}.fig{columns:1}.det>h2{font-size:26px}.two{grid-template-columns:minmax(0,1fr);gap:14px}details>summary{display:block;cursor:pointer;font-weight:600;padding:10px 14px;background:var(--soft);border-radius:6px}details[open]>summary{margin-bottom:14px}
 .yrs button{height:96px;font-size:13px}.yrs{gap:2px}.yrs small{display:none}.yrs b{font-size:13px}.yrs button:nth-child(odd) b{visibility:hidden}.pair{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:58px minmax(0,1fr) 44px;gap:4px 10px}.y{font-size:23px}.w{padding-inline:16px}}
 </style></head><body>
-<header><div class="w">
+<header><div class="w"><button class="ver" id="ver" data-ver></button>
 <h1>Encuentra la guía más reciente</h1>
 <p>Las guías del IMSS, IMSS-Bienestar, el catálogo nacional y los protocolos PRONAM en un solo buscador, con enlaces a los documentos oficiales.</p>
 <input id="q" type="search" autocomplete="off" aria-label="Buscar guías" placeholder="Enfermedad, siglas o clave">
 <div class="yrs" id="yrs" role="group" aria-label="Filtrar por año de la guía"></div>
-<div class="key"><span>En el portal del IMSS</span><span class="n">En el catálogo nacional</span><em style="font-style:normal">Guías por año de su clave. Toca un año para filtrar.</em></div>
-<nav aria-label="Secciones"><a href="#buscar">Buscar</a><a href="#nuevas">Más recientes</a><a href="#archivo">Archivo</a><a href="#cambios">Cambios</a><a href="#guardadas">Mis guías</a><a href="#internacionales">Internacionales</a><a href="#acerca">Acerca de</a></nav>
+<div class="key"><span>Portal del IMSS</span><span class="n">Catálogo nacional</span><span class="p">PRONAM e IMSS-Bienestar</span><em style="font-style:normal">Guías por año. Es el año de la clave en IMSS y catálogo, y el de publicación en PRONAM e IMSS-Bienestar. «s/f» son las que no dicen su fecha. Toca un año para filtrar.</em></div>
+<nav aria-label="Secciones"><a href="#buscar">Buscar</a><a href="#escalas">Escalas</a><a href="#nuevas">Más recientes</a><a href="#archivo">Archivo</a><a href="#cambios">Cambios</a><a href="#guardadas">Mis guías</a><a href="#internacionales">Internacionales</a><a href="#acerca">Acerca de</a></nav>
 </div></header>
+<div class="vieja" id="vieja" hidden></div>
 <div class="av"><p class="w"><b>El documento oficial siempre tiene prioridad.</b> Este buscador ayuda a llegar más rápido a las guías, no las sustituye. Si algo no coincide, vale lo que dice el enlace oficial.</p></div>
 <main class="w" id="main"><p>Cargando guías…</p></main>
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Lista revisada el 24 de diciembre de 2026. Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
+const VERSION='1.5',PREVIA=/*PREVIA*/null;
+const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const WHO=[['rn','Recién nacido'],['ped','Niñas, niños y adolescentes'],['emb','Embarazo, parto y lactancia'],['may','Persona adulta mayor']];
@@ -108,9 +125,9 @@ const EQ=[[/\b(azucar (muy )?(alta|elevada)|azucar en (la )?sangre|glucosa alta|
 const STOP=new Set('de del la el los las y en con para por al a un una o'.split(' '));
 const MES='ene feb mar abr may jun jul ago sep oct nov dic'.split(' ');
 const PDF='https://www.imss.gob.mx/sites/all/statics/guiasclinicas/',PRO='https://pronamsalud.csg.gob.mx/',BIE='https://imssbienestar.gob.mx/assets/doc/transparencia/coordinaciones/',NAC='https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=';
-let C={},HI=null,FE={},RS={},RV={},EN={ok:{},mal:{}},G=[],by={},prev={},back={},st={q:'',who:'',what:'',y:0,n:30},fav=new Set();
+let ES=[],VS=[],eid={},eg={},C={},HI=null,FE={},RS={},RV={},EN={ok:{},mal:{}},G=[],by={},prev={},back={},st={q:'',who:'',what:'',y:0,n:30},fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem('guias-fav')||'[]'))}catch{}
-const view=()=>{const h=location.hash.slice(1);return['nuevas','archivo','cambios','guardadas','acerca','internacionales'].includes(h)?h:/^guia-\d+$/.test(h)?'guia':'buscar'};
+const view=()=>{const h=location.hash.slice(1);return['nuevas','archivo','cambios','guardadas','acerca','internacionales','escalas'].includes(h)?h:/^guia-\d+$/.test(h)?'guia':/^escala-/.test(h)?'escala':PREVIA?'escalas':'buscar'};
 const fecha=d=>MES[+d.slice(5,7)-1]+' '+d.slice(0,4);
 const dia=d=>d.length==4?d:d.length==7?fecha(d):+d.slice(8)+' '+fecha(d);
 // Tres fechas distintas: publicación, última actualización y archivo. Lo que la fuente no dice se escribe así.
@@ -131,8 +148,15 @@ const donde=g=>{const L=(u,t)=>link(u,t),q=x=>`«${esc(x)}»`,o=l=>l.map(q).join
   else p=[`Entra a ${L('https://pronamsalud.csg.gob.mx/','pronamsalud.csg.gob.mx')}.`,`Busca ${o(g.c)}.`];
   return`<details class="rs donde"><summary>Si el enlace no abre: dónde encontrarla</summary><ol>${p.map(x=>`<li>${x}</li>`).join('')}</ol></details>`};
 // Reportes sin cuenta: el texto se copia o se comparte desde el teléfono. GitHub es opcional.
-let RG=null;const texto=()=>`Reporte de error en Guías clínicas a la mano\nGuía: ${RG.t}${RG.k?' ('+RG.k+')':''}\nProblema: ${$('#rk').value}\n${$('#rt').value.trim()}\n${location.origin+location.pathname}#${RG.s=='n'?'guia-'+RG.id.slice(1):'buscar'}`;
-const reporte=g=>{RG=g;let d=$('dialog');if(!d){d=document.createElement('dialog');document.body.append(d)}
+let RG=null;// Versión: cada publicación sube VERSION y versiones.json. Se pide sin caché para avisar si esta copia es vieja.
+const vf=e=>`${dia(e.d)}, ${e.h}`;
+function version(){const a=VS.find(e=>e.v==VERSION)||VS[0];$('#ver').textContent=PREVIA?PREVIA.v:'Versión '+VERSION+(a?' del '+dia(a.d):'');if(!PREVIA)nueva()}
+const nueva=()=>fetch('versiones.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(l=>{const d=l[0].v!=VERSION,b=$('#vieja');b.hidden=!d;if(d)b.innerHTML=`<div class="w"><b>Esta copia es la ${VERSION} y ya existe la ${esc(l[0].v)}.</b><button data-act="${esc(l[0].v)}">Actualizar</button></div>`;VS=l}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!PREVIA)nueva()});
+const cambiosV=()=>{const d=dlg();d.innerHTML=`<h2>Qué cambió en cada versión</h2>${(PREVIA?PREVIA.vs:VS).map(e=>`<h3 style="margin:16px 0 2px;font-size:18px">${esc(e.v)} <span class="m">${esc(vf(e))}</span></h3><ul style="margin:0;padding-left:20px">${e.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="a"><button data-cerrar>Cerrar</button></div>`;d.showModal()};
+const dlg=()=>{let d=$('dialog');if(!d){d=document.createElement('dialog');document.body.append(d)}return d};
+const texto=()=>`Reporte de error en Guías clínicas a la mano\nGuía: ${RG.t}${RG.k?' ('+RG.k+')':''}\nProblema: ${$('#rk').value}\n${$('#rt').value.trim()}\n${location.origin+location.pathname}#${RG.s=='n'?'guia-'+RG.id.slice(1):'buscar'}`;
+const reporte=g=>{RG=g;const d=dlg();
   d.innerHTML=`<h2>Reportar un error</h2><p>${esc(g.t)}${g.k?', '+esc(g.k):''}</p><label>¿Qué está mal?<select id="rk"><option>El resumen dice algo incorrecto</option><option>El enlace no abre</option><option>La fecha o la clave está mal</option><option>Hay una versión más nueva</option><option>Otro</option></select></label><label>Detalles<textarea id="rt" rows="4" placeholder="Qué dice y qué debería decir, con la página de la guía si la tienes"></textarea></label><p class="m"><b>No escribas datos de pacientes.</b> Copia el reporte y envíalo a quien te compartió esta página. En GitHub el reporte es público y necesitas una cuenta.</p><div class="a">${navigator.share?'<button data-enviar>Compartir</button>':''}<button data-copiar>Copiar reporte</button><a id="gh" href="#" target="_blank" rel="noopener">Abrir en GitHub</a><button data-cerrar>Cerrar</button></div>`;
   $('#gh').onclick=e=>{e.currentTarget.href='https://github.com/Marvintron/guias-clinicas/issues/new?title='+encodeURIComponent('Error: '+g.t)+'&body='+encodeURIComponent(texto())};d.showModal()};
 const revision=()=>{const f=EN.fuentes||{},k=['i','n','p','b'].filter(k=>f[k]);if(!k.length)return'';
@@ -150,16 +174,44 @@ function hl(t,ws){ if(!ws.length)return esc(t);
 function row(g,ws=[]){
   const src=g.s=='i'?'Portal del IMSS':g.s=='n'?'Catálogo nacional':g.s=='b'?'IMSS-Bienestar':'Protocolo nacional (PRONAM)';
   const m=[g.k,src,g.lv&&'Nivel '+[...g.lv].join(', ').replace(/, (\d)$/,' y $1')+' de atención',g.old&&'antes en '+g.old].filter(Boolean);
-  const file=g.y?(g.s=='b'?'año del documento':'año de la clave'):'';
+  const file=g.y?(g.s=='b'?'año de publicación':'año de la clave'):'';
   const links=g.s=='n'?link(main(g),'Ver por secciones',g)+link(NAC+g.id.slice(1),'Abrir en el catálogo',g):g.f.map(f=>[...f]).sort((a,b)=>(b[0]=='GRR')-(a[0]=='GRR')).map(f=>link((g.s=='p'?PRO:g.s=='b'?BIE:PDF)+f[1],FT[f[0]]||f[0],g)).join('');
   let x='';
   if(g.rep){const r=by[g.rep];x+=`<p class="x"><b>Hay una versión de ${r.y}.</b> ${link(main(r),r.t)}. Revisa que cubra a tu paciente, porque el alcance puede cambiar.</p>`}
   for(const id of g.rel||[]){const r=by[id];x+=`<p class="x">${r.s=='p'?'Hay un protocolo nacional':`También hay una guía de ${r.y}`} sobre este tema: ${link(main(r),r.t)}</p>`}
   if(prev[g.id])for(const o of prev[g.id])x+=`<p class="x">Versión anterior: ${link(main(o),o.k+', '+o.t)}</p>`;
-  return `<article class="g ${g.rep?'o':''}"><div class="y">${g.y||(g.s=='p'?'PRO&shy;NAM':'s/f')}<small>${file}</small></div><div><h3>${hl(g.t,ws)}</h3><p class="m">${m.map(esc).join(', ')}</p>${fhtml(g)}${resu(g)}<div class="a">${links}</div>${donde(g)}<button class="lk rep" data-err="${esc(g.id)}" aria-label="Reportar un error en ${esc(g.t)}">Reportar un error</button>${x}</div><button class="s" data-fav="${esc(g.id)}" aria-pressed="${fav.has(g.id)}" aria-label="Guardar en Mis guías: ${esc(g.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`}
+  return `<article class="g ${g.rep?'o':''}"><div class="y">${g.a>0?g.a:'s/f'}<small>${g.a>0&&!g.y?'año de publicación':file}</small></div><div><h3>${hl(g.t,ws)}</h3><p class="m">${m.map(esc).join(', ')}</p>${fhtml(g)}${resu(g)}<div class="a">${links}</div>${deGuia(g)}${donde(g)}<button class="lk rep" data-err="${esc(g.id)}" aria-label="Reportar un error en ${esc(g.t)}">Reportar un error</button>${x}</div><button class="s" data-fav="${esc(g.id)}" aria-pressed="${fav.has(g.id)}" aria-label="Guardar en Mis guías: ${esc(g.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`}
+// Escalas. Cada tabla se transcribe de la guía y se compara con la imagen de la página. La calculadora solo se activa si un médico ya la revisó (e.ok).
+let RE={},vi=0;const TI={P:'Suma puntos',C:'Clasificación',T:'Fórmula o tabla'};
+const base=g=>g.s=='p'?PRO:g.s=='b'?BIE:PDF;
+const pags=(g,[i,ps])=>{const f=g.f[i],u=base(g)+f[1];return `${esc(FT[f[0]]||f[0])}, ${ps.length==1?'página':'páginas'} ${ps.map(n=>`<a href="${esc(u)}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ')}`};
+const usa=e=>e.g.map(([id,fs])=>{const g=by[id];if(!g)return'';return `<li><b>${g.s=='n'&&!PREVIA?link(main(g),g.t):esc(g.t)}</b> <span class="m">${esc([g.k,g.y].filter(Boolean).join(', '))}</span><br>${fs.length?fs.map(f=>pags(g,f)).join('. '):g.s=='n'?link(NAC+g.id.slice(1),'Abrir en el catálogo'):''}</li>`}).join('');
+const suma=(d,R)=>{const f=d.it.filter((i,k)=>R[k]==null).length,s=d.it.reduce((a,i,k)=>a+(R[k]==null?0:i[1][R[k]][1]),0);return{f,s:+s.toFixed(2),n:f?null:(d.niv||[]).find(n=>s>=n[0]&&s<=n[1])||null}};
+const rango=(a,b)=>a==b?a:a+' a '+b;
+function numero(d){const c=suma(d,RE),N=d.it.length;
+  return `<div class="n">${c.f==N?'–':c.s}<small>de ${d.mx[1]}</small></div><div><div class="k">${c.f==N?'Toca una opción por renglón':c.f?`${c.f==1?'Falta 1 respuesta':'Faltan '+c.f+' respuestas'}`:c.n?esc(c.n[2]):d.niv?'Sin nivel en la tabla':'Completa'}</div><p class="det1">${c.f?'El resultado aparece al contestar todo.':c.n?'Según la tabla de la guía.':esc(d.gap||'La guía no asigna un nivel a este puntaje.')}</p></div><button type="button" data-cero ${c.f==N?'style="visibility:hidden"':''}>Borrar</button>`}
+const niveles=(d,c)=>{if(!d.niv)return'';const L=[...d.niv],o=[];let p=d.mx[0];for(const n of L){if(d.gap&&n[0]>p)o.push([p,n[0]-1,'Sin nivel en la tabla']);o.push(n);p=n[1]+1}
+  return `<ul class="lv">${o.map(n=>`<li${c&&!c.f&&c.s>=n[0]&&c.s<=n[1]?' class="on"':''}><span>${esc(n[2])}</span><b>${rango(n[0],n[1])}</b></li>`).join('')}</ul>`};
+function herramienta(d,activa){
+  if(d.cl)return `<table class="cl"><thead><tr>${d.ch.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.cl.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const mo=Math.max(...d.it.map(i=>i[1].length)),ml=Math.max(...d.it.flatMap(i=>i[1].map(o=>o[0].length))),sn=mo==2&&ml<6&&d.it.length>9,cl=sn?'dos':ml>60||mo>5?'lis lar':ml>18||mo>3?'lar':'';
+  return `<form class="cal ${cl} ${activa?'':'fijo'}" id="cal"><div class="its">${d.it.map(([t,os],k)=>`<fieldset><legend>${esc(t)}</legend><div class="seg" style="--n:${mo>4?os.length:mo}">${os.map(([o,p],j)=>activa?`<label><input type="radio" name="r${k}" value="${j}" ${RE[k]===j?'checked':''}><span>${esc(o)}</span> <b>${p}</b></label>`:`<div><span>${esc(o)}</span> <b>${p}</b></div>`).join('')}</div></fieldset>`).join('')}</div>${activa?`<div class="num" id="num" aria-live="polite">${numero(d)}</div>`:''}<div id="lv">${niveles(d,activa&&suma(d,RE))}</div></form>`}
+document.addEventListener('change',e=>{if(!e.target.closest('#cal'))return;RE[+e.target.name.slice(1)]=+e.target.value;const d=eid[location.hash.slice(8)].v[vi];$('#num').innerHTML=numero(d);$('#lv').innerHTML=niveles(d,suma(d,RE))});
+const PQ={D:'Tiene dueño o licencia, así que no se copia aquí. Ábrela en la guía o en su sitio oficial.',R:'Falta confirmar si se puede copiar. Mientras tanto, ábrela en la guía.',L:'La tabla está en preparación. Mientras tanto, ábrela en la guía.'};
+function escala(){const e=eid[location.hash.slice(8)];if(!e)return '<p class="lead">Esta escala no está en la lista.</p><a class="more b" href="#escalas">Ver todas las escalas</a>';
+  const d=e.v&&(e.v[vi]||e.v[0]),act=d&&d.it&&(PREVIA||e.ok);let fu='';
+  if(d){const[id,i,p,t]=d.fu,g=by[id],u=g.s=='n'?NAC+g.id.slice(1):base(g)+g.f[i][1]+'#page='+p;fu=`<p style="margin:0">${link(u,g.t+(p?', página '+p:''))}${g.y?', '+g.y:''}. ${esc(t||'')}</p>`}
+  return `<article><div class="et"><a class="back" href="#escalas">Todas las escalas</a><h2>${esc(e.nom||e.n)}</h2><p class="m">${esc([d&&d.pob,d&&d.it?d.it.length+' renglones':TI[e.t],act?'no se guarda ni se envía nada':d&&d.it?'la calculadora se activa cuando un médico la revise':''].filter(Boolean).join(', '))}</p></div>
+  ${e.v&&e.v.length>1?`<div class="vs">${e.v.map((x,i)=>`<button data-vs="${i}" aria-pressed="${i==vi}">${esc(x.t)}</button>`).join('')}</div>`:''}
+  ${d?herramienta(d,act):`<p class="x">${esc(e.pq||PQ[e.l])}</p>${e.of?`<div class="a">${link(e.of[1],e.of[0])}</div>`:''}`}
+  <div class="ab"><section>${d?`<h3>De dónde sale la tabla</h3>${fu}${d.no?`<h3>Para leerla bien</h3><ul>${d.no.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="m" style="margin-top:10px">Transcrita y comparada con la página de la guía, sin revisión médica. Si algo no coincide, vale el documento oficial.</p>`:''}</section><section><h3>${e.g.length==1?'La menciona 1 guía':'La mencionan '+e.g.length+' guías'}</h3><ul class="us">${usa(e)}</ul></section></div></article>`}
+function escalas(){const w=words(st.q),R=ES.filter(e=>w.every(x=>nz([e.n,e.nom,e.m,TI[e.t],...e.g.map(g=>by[g[0]]?by[g[0]].t+' '+(by[g[0]].k||''):'')].join(' ')).includes(x))),T=[...new Set(R.map(e=>e.m))];
+  return `<h2>${n('escala',R.length)}${w.length?' con tu búsqueda':' y clasificaciones en las guías'}</h2><p class="lead">Busca por nombre, tema o guía. Se encontraron leyendo el texto, así que puede faltar alguna que solo venga como imagen.</p>${T.map(t=>`<section class="eg"><h3>${esc(t)}</h3><ul>${R.filter(e=>e.m==t).map(e=>`<li><a href="#escala-${e.id}">${esc(e.n)}</a><span>${e.v?(PREVIA||e.ok)&&e.v[0].it?'Calculadora':'Tabla':'Enlace a la guía'}, en ${n('guía',e.g.length)}</span></li>`).join('')}</ul></section>`).join('')||'<p>Ninguna coincide. Prueba con otra palabra.</p>'}`}
+const deGuia=g=>eg[g.id]?`<details class="rs"><summary>Escalas que menciona (${eg[g.id].length})</summary><ul>${eg[g.id].map(e=>`<li>${link('#escala-'+e.id,e.n)}</li>`).join('')}</ul></details>`:'';
+const enc=()=>{const w=words(EF).filter(x=>x.length>2);if(!w.length)return'';const R=ES.filter(e=>w.every(x=>(' '+nz(e.n+' '+(e.nom||'')).replace(/[^a-z0-9]+/g,' ')).includes(' '+x))).slice(0,4);return R.length?`<p class="enc">${R.length==1?'Escala':'Escalas'}: ${R.map(e=>link('#escala-'+e.id,e.n)).join(', ')}</p>`:''};
 // Búsqueda dentro de las guías: palabras y páginas, sin texto. Cada archivo de idx/ junta las palabras que empiezan igual.
 let IX=null,VO=null,EF='',NOTA=null;const SH={},pide={};
-const trae=(u,f)=>pide[u]??=fetch('idx/'+u+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{f(d);if(view()=='buscar')keep(draw)});
+const trae=(u,f)=>pide[u]??=pideJ('idx/'+u+'.json').then(d=>{f(d||{});if(view()=='buscar')keep(draw)});
 const cerca=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()],pp;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])c[j]=Math.min(c[j],pp[j-2]+1)}pp=p;p=c}return p[b.length]};
 const hay=q=>{const ws=words(q);return G.some(g=>ws.every(w=>g.h.includes(' '+w)))};
 function corrige(q){const T=VO.t??=new Set(G.flatMap(g=>g.h.split(' '))),L=VO.l??=[...new Set([...[...T].filter(w=>w.length>3),...VO.w])];let c=false;
@@ -176,30 +228,30 @@ function dentro(ya){const q=st.lit==nz(st.q).trim()?EF:igual(nz(EF).trim()),ws=w
   for(const w of W){const k=w.slice(0,3);if(!SH[k]){trae(k,d=>SH[k]=d);return'<p class="m" role="status">Buscando dentro de las guías…</p>'}}
   let R=null;for(const w of W){const m=new Map();for(const[x,v]of Object.entries(SH[w.slice(0,3)]))if(x==w||w.length>3&&x.startsWith(w))for(const e of v.split(' ')){const[g,t,...p]=e.split('.').map(Number);const o=m.get(g)||new Set();p.forEach(n=>o.add(n));o.t=(o.t||0)+t;m.set(g,o)}
     if(!R)R=m;else for(const[g,p]of[...R]){const o=m.get(g);if(!o)R.delete(g);else{const c=new Set([...p].filter(n=>o.has(n))),k=c.size?c:new Set(p.size<o.size?p:o);k.t=Math.min(p.t,o.t)*(c.size?3:1);R.set(g,k)}}}
-  const L=[...R].filter(([i,p])=>G[i]&&!ya.has(G[i])&&(!st.who||G[i].p.includes(st.who))&&(!st.what||G[i].tp.includes(st.what))&&(!st.y||G[i].y==st.y)).sort((a,b)=>(G[a[0]].rep?1:0)-(G[b[0]].rep?1:0)||b[1].t-a[1].t||(G[b[0]].y||0)-(G[a[0]].y||0));
+  const L=[...R].filter(([i,p])=>G[i]&&!ya.has(G[i])&&(!st.who||G[i].p.includes(st.who))&&(!st.what||G[i].tp.includes(st.what))&&(!st.y||G[i].a==st.y)).sort((a,b)=>(G[a[0]].rep?1:0)-(G[b[0]].rep?1:0)||b[1].t-a[1].t||(G[b[0]].y||0)-(G[a[0]].y||0));
   if(!L.length)return`<h2 class="din">Dentro de las guías</h2><p class="m">Ninguna otra guía menciona «${esc(q)}».</p>`;
   const f=st.d||12;return`<h2 class="din">${L.length==1?`1 guía${ya.size?' más':''} lo menciona`:L.length+` guías${ya.size?' más':''} lo mencionan`} por dentro</h2><p class="m">${q!=nz(EF).trim()?`Se buscó «${esc(q)}». `:''}Los números abren el PDF oficial en esa página. En el catálogo nacional solo se busca en las recomendaciones clave.</p><ul class="den">${L.slice(0,f).map(([i,p])=>{const g=G[i],P=[...p].sort((a,b)=>a-b).slice(0,6);let l;
     if(g.s=='n'){const q=(C[g.id.slice(1)]||{sec:[]}).sec.flatMap(x=>x[1]);l=P.map(n=>q[n-1]).filter(Boolean).slice(0,3).map(x=>link('https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ObtenerContenidoSeccion?id='+(x[1]||x[2]||x[3]),x[0])).join(' ')}
     else{const u=(g.s=='p'?PRO:g.s=='b'?BIE:PDF)+g.f[(IX.ar||{})[i]||0][1];l='Página '+P.map(n=>`<a href="${esc(u)}#page=${n}" target="_blank" rel="noopener" aria-label="Página ${n} de ${esc(g.t)}">${n}</a>`).join(' ')}
     return`<li><p><b>${esc(g.t)}</b> <span class="m">${[g.k,{i:'IMSS',n:'catálogo nacional',p:'PRONAM',b:'IMSS-Bienestar'}[g.s],g.rep?'hay una versión más nueva':''].filter(Boolean).map(esc).join(', ')}</span></p><p class="pg">${l}</p></li>`}).join('')}</ul>${L.length>f?`<button class="more" data-den>Mostrar más (faltan ${L.length-f})</button>`:''}`}
 function find(skip){const ws=words(EF);
-  let r=G.filter(g=>(skip=='who'||!st.who||g.p.includes(st.who))&&(skip=='what'||!st.what||g.tp.includes(st.what))&&(skip=='y'||!st.y||g.y==st.y)&&ws.every(w=>g.h.includes(' '+w)));
-  if(!skip)r.sort((a,b)=>score(b,ws)-score(a,ws)||(b.y||0)-(a.y||0)||a.t.localeCompare(b.t,'es'));
+  let r=G.filter(g=>(skip=='who'||!st.who||g.p.includes(st.who))&&(skip=='what'||!st.what||g.tp.includes(st.what))&&(skip=='y'||!st.y||g.a==st.y)&&ws.every(w=>g.h.includes(' '+w)));
+  if(!skip)r.sort((a,b)=>score(b,ws)-score(a,ws)||b.a-a.a||a.t.localeCompare(b.t,'es'));
   return r}
 const score=(g,ws)=>(g.rep?-50:0)+(ws.length&&ws.every(w=>g.tn.includes(' '+w))?20:0)+(g.s=='p'?9:g.s=='n'?8:g.s=='b'?7:0);
 const n=(k,c)=>c==1?`1 ${k}`:`${c} ${k}s`;
-function years(){const c={};for(const g of st.q||st.who||st.what?find('y'):G)if(g.y){c[g.y]??=[0,0];c[g.y][g.s=='n'?1:0]++}
-  const mx=Math.max(1,...Object.values(c).map(a=>a[0]+a[1]));let o='';
-  for(let y=2008;y<=2025;y++){const [a,b]=c[y]||[0,0];o+=`<button class="${b>a?'n':''}" data-y="${y}" aria-pressed="${st.y==y}" aria-label="${y}: ${n('guía',a+b)}"><small>${a+b||''}</small><i style="height:${(a+b)/mx*62}%"></i><b>${"’"+String(y).slice(2)}</b></button>`}
-  $('#yrs').innerHTML=o}
+function years(){const c={},K={i:0,n:1,p:2,b:2},t=[0,0,0],Y=G.map(g=>g.a).filter(a=>a>0),de=Math.min(...Y),a1=Math.max(...Y);for(const g of st.q||st.who||st.what?find('y'):G)(c[g.a]??=[...t])[K[g.s]]++;
+  const su=a=>a[0]+a[1]+a[2],mx=Math.max(1,...Object.values(c).map(su)),L=[];for(let y=de;y<=a1;y++)L.push(y);if(G.some(g=>g.a<0))L.push(-1);
+  $('#yrs').style.setProperty('--c',L.length);
+  $('#yrs').innerHTML=L.map(y=>{const a=c[y]||t,k=su(a);return`<button data-y="${y}" aria-pressed="${st.y==y}" aria-label="${y<0?'Sin fecha':y}: ${n('guía',k)}"><small>${k||''}</small>${[2,1,0].map(i=>a[i]?`<i class="k${i}" style="height:${a[i]/mx*62}%"></i>`:'').join('')}<b>${y<0?'s/f':"’"+String(y).slice(2)}</b></button>`}).join('')}
 function opts(list,key){const f=find(key),c={};for(const g of f)for(const t of key=='who'?g.p:g.tp)c[t]=(c[t]||0)+1;
   return list.map(([k,t])=>`<button class="opt" data-k="${key}" data-v="${k}" aria-pressed="${st[key]==k}">${t}<span>${c[k]||0}</span></button>`).join('')}
 let IN;
 let open=matchMedia('(min-width:821px)').matches;
 function draw(){prepara();years();const v=view(),M=$('#main'),ws=words(EF);
-  document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v=='buscar'){const r=find(),on=[['who',NAME[st.who]],['what',NAME[st.what]],['y',st.y]].filter(a=>a[1]);
-    M.innerHTML=`<div class="two"><details ${open?'open':''} id="flt"><summary>Elegir por paciente o problema</summary><fieldset><legend>¿Quién es el paciente?</legend>${opts(WHO,'who')}</fieldset><fieldset><legend>¿Qué problema tiene?</legend>${opts(WHAT,'what')}</fieldset></details><section aria-live="polite"><div class="bar"><h2>${st.q.trim()?r.length?n('guía',r.length)+' en el título o tema':'Ningún título coincide':n('guía',r.length)}</h2>${on.map(([k,t])=>`<button class="chip" data-clear="${k}">${t} ✕<span hidden> quitar filtro</span></button>`).join('')}</div>${r.length?'<p class="m" style="margin-bottom:12px">Primero lo más reciente. Las versiones ya sustituidas van al final.</p>':''}${NOTA?`<p class="nota" role="status">${NOTA[0]=='igual'?`«${esc(st.q.trim())}» se buscó como <b>${esc(NOTA[1])}</b>.`:`Mostrando resultados para <b>${esc(NOTA[1])}</b>.`} <button class="lk" data-lit>Buscar solo «${esc(st.q.trim())}»</button></p>`:''}${r.slice(0,st.n).map(g=>row(g,ws)).join('')||'<p class="lead">Mira abajo si alguna guía lo menciona por dentro, prueba con una sola palabra o quita un filtro.</p><button class="more" data-reset>Ver todas las guías</button>'}${r.length>st.n?`<button class="more" data-more>Mostrar más (faltan ${r.length-st.n})</button>`:''}${st.q.trim()?dentro(new Set(r)):''}</section></div>`;
+  document.body.classList.toggle('bajo',!['buscar','nuevas','archivo'].includes(v));document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(v=='escala'?'escalas':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v=='buscar'){const r=find(),on=[['who',NAME[st.who]],['what',NAME[st.what]],['y',st.y<0?'Sin fecha':st.y]].filter(a=>a[1]);
+    M.innerHTML=`<div class="two"><details ${open?'open':''} id="flt"><summary>Elegir por paciente o problema</summary><fieldset><legend>¿Quién es el paciente?</legend>${opts(WHO,'who')}</fieldset><fieldset><legend>¿Qué problema tiene?</legend>${opts(WHAT,'what')}</fieldset></details><section aria-live="polite"><div class="bar"><h2>${st.q.trim()?r.length?n('guía',r.length)+' en el título o tema':'Ningún título coincide':n('guía',r.length)}</h2>${on.map(([k,t])=>`<button class="chip" data-clear="${k}">${t} ✕<span hidden> quitar filtro</span></button>`).join('')}</div>${r.length?'<p class="m" style="margin-bottom:12px">Primero lo más reciente. Las versiones ya sustituidas van al final.</p>':''}${NOTA?`<p class="nota" role="status">${NOTA[0]=='igual'?`«${esc(st.q.trim())}» se buscó como <b>${esc(NOTA[1])}</b>.`:`Mostrando resultados para <b>${esc(NOTA[1])}</b>.`} <button class="lk" data-lit>Buscar solo «${esc(st.q.trim())}»</button></p>`:''}${enc()}${r.slice(0,st.n).map(g=>row(g,ws)).join('')||'<p class="lead">Mira abajo si alguna guía lo menciona por dentro, prueba con una sola palabra o quita un filtro.</p><button class="more" data-reset>Ver todas las guías</button>'}${r.length>st.n?`<button class="more" data-more>Mostrar más (faltan ${r.length-st.n})</button>`:''}${st.q.trim()?dentro(new Set(r)):''}</section></div>`;
     $('#flt').ontoggle=e=>open=e.target.open}
   else if(v=='nuevas'){const p=find().filter(g=>g.s=='p'),r=find().filter(g=>g.s=='n').sort((a,b)=>b.y-a.y||a.t.localeCompare(b.t,'es')),bi=find().filter(g=>g.s=='b');
     M.innerHTML=`<h2>Protocolos nacionales (PRONAM)</h2><p class="lead">Los emite el Consejo de Salubridad General para todo el sector salud. Si hay uno sobre tu tema, consúltalo primero.</p>${p.map(g=>row(g,ws)).join('')||'<p>Ninguno coincide con tu búsqueda.</p>'}<h2 style="margin-top:44px">Guías del catálogo nacional, 2021 a 2025</h2><p class="lead">Están en otro sitio, gpc.salud.gob.mx, y no aparecen en el portal del IMSS.</p>${r.map(g=>row(g,ws)).join('')||'<p>Ninguna coincide con tu búsqueda.</p>'}<h2 style="margin-top:44px">IMSS-Bienestar</h2><p class="lead">Guías, lineamientos y protocolos de atención que publica IMSS-Bienestar. No llevan clave GPC.</p>${bi.map(g=>row(g,ws)).join('')||'<p>Ninguna coincide con tu búsqueda.</p>'}`}
@@ -213,15 +265,17 @@ function draw(){prepara();years();const v=view(),M=$('#main'),ws=words(EF);
       sec=(i,t,q)=>i?`<a href="${S+i}" target="_blank" rel="noopener" aria-label="${esc(t+': '+q)}">${t}</a>`:'',
       fig=l=>`<ul class="fig">${l.map(([t,u,d])=>`<li>${link(typeof u=='number'?S+u:I+u,t)}${d?`<p>${esc(d)}</p>`:''}</li>`).join('')}</ul>`;
     M.innerHTML=`<article class="det"><a class="back" href="#buscar">Volver a la búsqueda</a><h2>${esc(g.t)}</h2><p class="m">${esc(g.k)}, catálogo nacional, nivel ${[...g.lv].join(', ').replace(/, (\d)$/,' y $1')} de atención</p>${fhtml(g)}
-      <div class="a">${link(NAC+id,'Abrir en el catálogo')}</div>${resu(g).replace('<details class="rs">','<details class="rs" open>')}${donde(g)}<button class="lk rep" data-err="${esc(g.id)}">Reportar un error</button>
+      <div class="a">${link(NAC+id,'Abrir en el catálogo')}</div>${resu(g).replace('<details class="rs">','<details class="rs" open>')}${deGuia(g)}${donde(g)}<button class="lk rep" data-err="${esc(g.id)}">Reportar un error</button>
       ${c.res?`<section class="res"><h3>En pocas palabras</h3><ul>${c.res.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="m">Resumen hecho con IA a partir de la guía, sin revisión médica. Abre la sección oficial antes de decidir.</p></section>`:''}
       ${c.dia?`<h3>Algoritmos</h3>${fig(c.dia)}`:''}
       <h3>Qué responde la guía</h3><p class="m">Cada botón abre esa parte del texto oficial, sin pasar por los menús del portal. Las descripciones están hechas con IA y no tienen revisión médica.</p>
       ${c.sec.map(([t,q])=>`<section class="sec"><h4>${esc(t)}</h4><div>${q.map(([l,a,b,p,e,d])=>`<div class="q"><p>${esc(l)}</p>${d?`<p class="d">${esc(d)}</p>`:''}<div class="a">${sec(a,'Recomendaciones clave',l)}${sec(b,'Recomendaciones',l)}${sec(p,'Buena práctica',l)}${sec(e,'Evidencias',l)}</div></div>`).join('')}</div></section>`).join('')}
       ${c.cua?`<h3>Cuadros y figuras</h3>${fig(c.cua)}`:''}${c.med?`<h3>Medicamentos</h3>${fig(c.med)}`:''}
       ${(prev[g.id]||[]).map(o=>`<p class="x">Versión anterior: ${link(main(o),o.k+', '+o.t)}</p>`).join('')}</article>`}}
+  else if(v=='escalas')M.innerHTML=escalas();
+  else if(v=='escala')M.innerHTML=escala();
   else if(v=='internacionales'){
-    if(!IN){M.innerHTML='<p>Cargando referencias…</p>';fetch('internacional.json').then(r=>r.json()).then(d=>{IN=d;if(view()==v)draw()}).catch(()=>{M.innerHTML='<p class="lead">No se pudieron cargar las referencias. Recarga la página.</p>'});return}
+    if(!IN){M.innerHTML='<p>Cargando referencias…</p>';pideJ('internacional.json').then(d=>{if(!d)throw 0;IN=d;if(view()==v)draw()}).catch(()=>{M.innerHTML='<p class="lead">No se pudieron cargar las referencias. Recarga la página.</p>'});return}
     const w=words(st.q),va=(...a)=>w.every(x=>nz(a.join(' ')).includes(x)),mx=(l,h)=>l?`<p class="m">${h}: ${l.map(i=>by[i]).filter(Boolean).map(g=>link(main(g),g.t)).join('; ')}</p>`:'';
     const S=IN.g.map(s=>{const V=(s.v||[]).filter(e=>va(s.h,e.k,e.t,e.o,...e.r)),L=(s.l||[]).filter(e=>va(s.h,...e));if(!V.length&&!L.length)return'';
       return `<section class="int"><h3>${esc(s.h)}</h3><p class="lead">${esc(s.p)}</p>${mx(s.mx,s.mxh)}${s.ex?`<div class="a">${s.ex.map(([t,u])=>link(u,t)).join('')}</div>`:''}
@@ -239,16 +293,16 @@ function draw(){prepara();years();const v=view(),M=$('#main'),ws=words(EF);
 const keep=f=>{const a=document.activeElement,s=a?.dataset&&['y','v','clear'].map(k=>a.dataset[k]&&`[data-${k}="${a.dataset[k]}"]`).find(Boolean);f();if(s)$(s)?.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.fav){fav.has(d.fav)?fav.delete(d.fav):fav.add(d.fav);try{localStorage.setItem('guias-fav',JSON.stringify([...fav]))}catch{}b.setAttribute('aria-pressed',fav.has(d.fav));return}
-  if(d.err)return reporte(by[d.err]);if('cerrar'in d)return b.closest('dialog').close();if('copiar'in d)return navigator.clipboard.writeText(texto()).then(()=>b.textContent='Copiado',()=>{const t=$('#rt');t.value=texto();t.select()});if('enviar'in d)return navigator.share({title:'Reporte de error',text:texto()}).catch(()=>{});
+  if('ver'in d)return cambiosV();if(d.act)return location.replace(location.pathname+'?v='+d.act+location.hash);if(d.err)return reporte(by[d.err]);if(d.vs){vi=+d.vs;RE={};return keep(draw)}if('cero'in d){RE={};return keep(draw)}if('cerrar'in d)return b.closest('dialog').close();if('copiar'in d)return navigator.clipboard.writeText(texto()).then(()=>b.textContent='Copiado',()=>{const t=$('#rt');t.value=texto();t.select()});if('enviar'in d)return navigator.share({title:'Reporte de error',text:texto()}).catch(()=>{});
   if('den'in d)st.d=(st.d||12)+30;else if('lit'in d)st.lit=nz(st.q).trim();else if('more'in d)st.n+=40;else{st.n=30;if(d.y)st.y=st.y==d.y?0:+d.y;else if(d.k)st[d.k]=st[d.k]==d.v?'':d.v;else if(d.clear)st[d.clear]='';else if('reset'in d){st={q:'',who:'',what:'',y:0,n:30};$('#q').value=''}else return}
   if(d.y&&['acerca','internacionales','guardadas','nuevas','cambios','guia'].includes(view())){location.hash='buscar'}
   const small=!matchMedia('(min-width:821px)').matches;if(d.k&&small)open=false;
   keep(draw);if(d.k&&small)$('.bar').scrollIntoView({block:'start'})});
-$('#q').addEventListener('input',e=>{st.q=e.target.value;st.n=30;st.d=12;st.lit='';if(['acerca','guardadas','cambios','guia'].includes(view()))location.hash='buscar';draw()});
-addEventListener('hashchange',()=>{st.n=30;draw();if(view()=='guia')$('#main').scrollIntoView()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;st.n=30;st.d=12;st.lit='';if(view()=='escala')location.hash='escalas';else if(['acerca','guardadas','cambios','guia'].includes(view()))location.hash='buscar';draw()});
+addEventListener('hashchange',()=>{st.n=30;RE={};vi=0;draw();if(view()=='guia')$('#main').scrollIntoView();else if(view()=='escala')scrollTo(0,0)});
 async function start(d){Object.assign(st,d||{});$('#q').value=st.q;
-  try{const r=await fetch('guias.json');if(!r.ok)throw 0;G=await r.json();[C,HI,FE,RS,EN,RV]=await Promise.all(['contenido.json','historial.json','fechas.json','resumenes.json','enlaces.json','revisados.json'].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));C??={};FE??={};RS??={};RV??={};EN??={};EN.ok??={};EN.mal??={}}catch{$('#main').innerHTML='<p class="lead">No se pudo cargar la lista de guías. Recarga la página.</p>';return}
-  for(const g of G){by[g.id]=g;const t=nz(g.t),k=g.k?nz(g.k).replace(/-/g,' ')+' '+nz(g.k):'';const c=x=>' '+x.replace(/[^a-z0-9]+/g,' ')+' ',sy=SYN.filter(([r])=>r.test(t)).map(a=>a[1]).join(' ');g.tn=c(t+' '+k+' '+sy+(g.s=='p'?' pronam protocolo':g.s=='b'?' imss bienestar':''));
+  try{G=await pideJ('guias.json');if(!G)throw 0;[C,HI,FE,RS,EN,RV,ES,VS]=await Promise.all(['contenido.json','historial.json','fechas.json','resumenes.json','enlaces.json','revisados.json','escalas.json','versiones.json'].map(pideJ));ES??=[];VS??=[];for(const e of ES){eid[e.id]=e;for(const g of e.g)(eg[g[0]]??=[]).push(e)}version();C??={};FE??={};RS??={};RV??={};EN??={};EN.ok??={};EN.mal??={}}catch{$('#main').innerHTML='<p class="lead">No se pudo cargar la lista de guías. Recarga la página.</p>';return}
+  for(const g of G){by[g.id]=g;g.a=g.y||+(FE[g.id]?.pub||'').slice(0,4)||-1;const t=nz(g.t),k=g.k?nz(g.k).replace(/-/g,' ')+' '+nz(g.k):'';const c=x=>' '+x.replace(/[^a-z0-9]+/g,' ')+' ',sy=SYN.filter(([r])=>r.test(t)).map(a=>a[1]).join(' ');g.tn=c(t+' '+k+' '+sy+(g.s=='p'?' pronam protocolo':g.s=='b'?' imss bienestar':''));
     g.h=g.tn+c(nz([g.old,...g.p.map(x=>NAME[x]),...g.tp.map(x=>NAME[x])].join(' ')))}
   for(const g of G)if(g.rep)(prev[g.rep]??=[]).push(g);
   draw();if(view()=='guia')$('#main').scrollIntoView()}

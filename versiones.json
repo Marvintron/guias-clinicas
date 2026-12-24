@@ -1,0 +1,58 @@
+[
+{
+"v": "1.5",
+"d": "2026-12-24",
+"h": "06:40",
+"c": [
+"Nueva sección Escalas: qué guías usan cada una y en qué página.",
+"Cada guía muestra las escalas que contiene.",
+"Número de versión arriba, con aviso si abriste una copia vieja.",
+"Encabezado más bajo en las pestañas que no usan la gráfica de años.",
+"La gráfica ya incluye 2026 y los protocolos PRONAM, y separa las guías sin fecha."
+]
+},
+{
+"v": "1.4",
+"d": "2026-12-24",
+"h": "05:58",
+"c": [
+"Pestaña de referencias internacionales."
+]
+},
+{
+"v": "1.3",
+"d": "2026-12-24",
+"h": "05:53",
+"c": [
+"Resúmenes de las 22 guías de IMSS-Bienestar.",
+"Aviso de que el documento oficial siempre tiene prioridad."
+]
+},
+{
+"v": "1.2",
+"d": "2026-12-24",
+"h": "05:50",
+"c": [
+"Búsqueda dentro de las guías.",
+"Corrección de palabras mal escritas.",
+"Botón para reportar errores."
+]
+},
+{
+"v": "1.1",
+"d": "2026-12-24",
+"h": "05:44",
+"c": [
+"Descripción de cuadros y figuras.",
+"Cómo encontrar cada guía en el sitio oficial si el enlace falla."
+]
+},
+{
+"v": "1.0",
+"d": "2026-12-24",
+"h": "05:20",
+"c": [
+"Primera versión pública del buscador."
+]
+}
+]
