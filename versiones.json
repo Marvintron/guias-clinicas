@@ -1,95 +1,107 @@
 [
-{
-"v": "1.8",
-"d": "2026-12-24",
-"h": "08:05",
-"c": [
-"Los PRONAM aparecen en el año de su edición vigente. Vacunación e hipertensión ahora están en 2026, junto con la ruta cardio-renal-metabólica.",
-"Cada PRONAM dice cuándo salió en el Diario Oficial y cuándo lo aprobó el Consejo.",
-"En Historia, cada cambio abre el protocolo del que habla.",
-"Se quitaron 47 avisos de escalas que no estaban en esas guías. Casi todos venían del apellido de un autor o de una palabra igual al nombre de la escala.",
-"HOMA y QUICKI ya tienen su fórmula, tomada de una guía de IMSS-Bienestar."
-]
-},
-{
-"v": "1.7",
-"d": "2026-12-24",
-"h": "07:24",
-"c": [
-"Nueva pestaña Historia: qué documento abrir primero, a quién aplica cada uno y cómo ha cambiado el sistema desde 2008.",
-"Cada escala dice en guías de qué institución aparece, y se pueden filtrar por institución.",
-"La búsqueda entiende más frases comunes, siglas y faltas de ortografía.",
-"Si el catálogo anterior tenía una guía que ya no está en los sitios oficiales, la búsqueda lo dice.",
-"Se corrigieron tres escalas que aparecían por error en guías de IMSS-Bienestar: MESS, MoCA y ASPECTS.",
-"«Medicina basada en evidencia» lleva al catálogo nacional.",
-"Los PRONAM tienen enlace a su copia en el Diario Oficial."
-]
-},
-{
-"v": "1.6",
-"d": "2026-12-24",
-"h": "06:32",
-"c": [
-"47 escalas con su tabla, comparadas con la página de la guía.",
-"Las escalas se buscan por nombre, siglas, para qué sirven y con faltas de ortografía.",
-"Notas donde la tabla de la guía trae un hueco o un posible error de imprenta.",
-"Las tablas anchas se leen bien en el celular."
-]
-},
-{
-"v": "1.5",
-"d": "2026-12-24",
-"h": "06:18",
-"c": [
-"Nueva sección Escalas: qué guías usan cada una y en qué página.",
-"Cada guía muestra las escalas que contiene.",
-"Número de versión arriba, con aviso si abriste una copia vieja.",
-"Encabezado más bajo en las pestañas que no usan la gráfica de años.",
-"La gráfica ya incluye 2026 y los protocolos PRONAM, y separa las guías sin fecha."
-]
-},
-{
-"v": "1.4",
-"d": "2026-12-24",
-"h": "05:58",
-"c": [
-"Pestaña de referencias internacionales."
-]
-},
-{
-"v": "1.3",
-"d": "2026-12-24",
-"h": "05:53",
-"c": [
-"Resúmenes de las 22 guías de IMSS-Bienestar.",
-"Aviso de que el documento oficial siempre tiene prioridad."
-]
-},
-{
-"v": "1.2",
-"d": "2026-12-24",
-"h": "05:50",
-"c": [
-"Búsqueda dentro de las guías.",
-"Corrección de palabras mal escritas.",
-"Botón para reportar errores."
-]
-},
-{
-"v": "1.1",
-"d": "2026-12-24",
-"h": "05:44",
-"c": [
-"Descripción de cuadros y figuras.",
-"Cómo encontrar cada guía en el sitio oficial si el enlace falla."
-]
-},
-{
-"v": "1.0",
-"d": "2026-12-24",
-"h": "05:20",
-"c": [
-"Primera versión pública del buscador."
-]
-}
+ {
+  "v": "1.9",
+  "d": "2026-12-24",
+  "h": "08:32",
+  "c": [
+   "Las 26 escalas que comparten el IMSS e IMSS-Bienestar dicen si son la misma. En 12 cambian las preguntas, los puntos o la forma de leerlas, y su página las compara lado a lado.",
+   "En Escalas hay un botón para ver solo las que cambian entre las dos instituciones.",
+   "Se agregaron 21 escalas que faltaban, casi todas de IMSS-Bienestar: ASQ, Whooley, CAR, gota, factores de riesgo de diabetes, levántate y anda y otras.",
+   "13 escalas más tienen su tabla, entre ellas PHQ-9, GAD-7, SARC-F, SPPB, Fagerström e IPSS.",
+   "Corrección: las guías de síndrome mielodisplásico y de trasplante de células madre aparecían con el IPSS de próstata. Usan otra escala con las mismas siglas y ahora están separadas."
+  ]
+ },
+ {
+  "v": "1.8",
+  "d": "2026-12-24",
+  "h": "08:05",
+  "c": [
+   "Los PRONAM aparecen en el año de su edición vigente. Vacunación e hipertensión ahora están en 2026, junto con la ruta cardio-renal-metabólica.",
+   "Cada PRONAM dice cuándo salió en el Diario Oficial y cuándo lo aprobó el Consejo.",
+   "En Historia, cada cambio abre el protocolo del que habla.",
+   "Se quitaron 47 avisos de escalas que no estaban en esas guías. Casi todos venían del apellido de un autor o de una palabra igual al nombre de la escala.",
+   "HOMA y QUICKI ya tienen su fórmula, tomada de una guía de IMSS-Bienestar."
+  ]
+ },
+ {
+  "v": "1.7",
+  "d": "2026-12-24",
+  "h": "07:24",
+  "c": [
+   "Nueva pestaña Historia: qué documento abrir primero, a quién aplica cada uno y cómo ha cambiado el sistema desde 2008.",
+   "Cada escala dice en guías de qué institución aparece, y se pueden filtrar por institución.",
+   "La búsqueda entiende más frases comunes, siglas y faltas de ortografía.",
+   "Si el catálogo anterior tenía una guía que ya no está en los sitios oficiales, la búsqueda lo dice.",
+   "Se corrigieron tres escalas que aparecían por error en guías de IMSS-Bienestar: MESS, MoCA y ASPECTS.",
+   "«Medicina basada en evidencia» lleva al catálogo nacional.",
+   "Los PRONAM tienen enlace a su copia en el Diario Oficial."
+  ]
+ },
+ {
+  "v": "1.6",
+  "d": "2026-12-24",
+  "h": "06:32",
+  "c": [
+   "47 escalas con su tabla, comparadas con la página de la guía.",
+   "Las escalas se buscan por nombre, siglas, para qué sirven y con faltas de ortografía.",
+   "Notas donde la tabla de la guía trae un hueco o un posible error de imprenta.",
+   "Las tablas anchas se leen bien en el celular."
+  ]
+ },
+ {
+  "v": "1.5",
+  "d": "2026-12-24",
+  "h": "06:18",
+  "c": [
+   "Nueva sección Escalas: qué guías usan cada una y en qué página.",
+   "Cada guía muestra las escalas que contiene.",
+   "Número de versión arriba, con aviso si abriste una copia vieja.",
+   "Encabezado más bajo en las pestañas que no usan la gráfica de años.",
+   "La gráfica ya incluye 2026 y los protocolos PRONAM, y separa las guías sin fecha."
+  ]
+ },
+ {
+  "v": "1.4",
+  "d": "2026-12-24",
+  "h": "05:58",
+  "c": [
+   "Pestaña de referencias internacionales."
+  ]
+ },
+ {
+  "v": "1.3",
+  "d": "2026-12-24",
+  "h": "05:53",
+  "c": [
+   "Resúmenes de las 22 guías de IMSS-Bienestar.",
+   "Aviso de que el documento oficial siempre tiene prioridad."
+  ]
+ },
+ {
+  "v": "1.2",
+  "d": "2026-12-24",
+  "h": "05:50",
+  "c": [
+   "Búsqueda dentro de las guías.",
+   "Corrección de palabras mal escritas.",
+   "Botón para reportar errores."
+  ]
+ },
+ {
+  "v": "1.1",
+  "d": "2026-12-24",
+  "h": "05:44",
+  "c": [
+   "Descripción de cuadros y figuras.",
+   "Cómo encontrar cada guía en el sitio oficial si el enlace falla."
+  ]
+ },
+ {
+  "v": "1.0",
+  "d": "2026-12-24",
+  "h": "05:20",
+  "c": [
+   "Primera versión pública del buscador."
+  ]
+ }
 ]

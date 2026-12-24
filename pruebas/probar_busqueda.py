@@ -1,6 +1,7 @@
 """Prueba el buscador con búsquedas reales, en computadora y en celular.
 Uso: python3 pruebas/probar_busqueda.py [carpeta de la página]. Necesita playwright y Chrome."""
 import functools, http.server, os, re, sys, threading, unicodedata
+from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -52,24 +53,29 @@ def revisar(tipo, esperado, r):
     return not (r['titulos'] or r['dentro'] or r['escalas'])
 
 
-def main():
-    lista, fallas, total = list(casos()), [], 0
+def probar(nombre, ancho, alto, lista):
+    fallas, errores = [], []
     with sync_playwright() as p:
         nav = p.chromium.launch(channel='chrome', args=['--no-sandbox'])
-        for nombre, ancho, alto in (('computadora', 1366, 768), ('celular', 375, 740)):
-            pag = nav.new_context(viewport={'width': ancho, 'height': alto}).new_page()
-            errores = []
-            pag.on('pageerror', lambda e: errores.append(str(e)))
-            pag.goto(f'http://127.0.0.1:{servir()}/')
-            pag.wait_for_selector('.g')
-            for tipo, busqueda, esperado in lista:
-                r = buscar(pag, busqueda)
-                total += 1
-                if not revisar(tipo, esperado, r):
-                    fallas.append(f"{nombre} | {tipo} | {busqueda} | salió: {r['titulos'][:3] or r['dentro'][:3]} {r['escalas']}")
-                if r['ancho'] > 0:
-                    fallas.append(f'{nombre} | {busqueda} | la página se sale {r["ancho"]} px')
-            fallas += [f'{nombre} | error de la página: {e}' for e in errores]
+        pag = nav.new_context(viewport={'width': ancho, 'height': alto}).new_page()
+        pag.on('pageerror', lambda e: errores.append(str(e)))
+        pag.goto(f'http://127.0.0.1:{servir()}/')
+        pag.wait_for_selector('.g')
+        for tipo, busqueda, esperado in lista:
+            r = buscar(pag, busqueda)
+            if not revisar(tipo, esperado, r):
+                fallas.append(f"{nombre} | {tipo} | {busqueda} | salió: {r['titulos'][:3] or r['dentro'][:3]} {r['escalas']}")
+            if r['ancho'] > 0:
+                fallas.append(f'{nombre} | {busqueda} | la página se sale {r["ancho"]} px')
+    return fallas + [f'{nombre} | error de la página: {e}' for e in errores]
+
+
+def main():
+    lista = list(casos())
+    partes = [(n, w, h, lista[k::4]) for n, w, h in (('computadora', 1366, 768), ('celular', 375, 740)) for k in range(4)]
+    with ProcessPoolExecutor(8) as grupo:
+        fallas = sum(grupo.map(probar, *zip(*partes)), [])
+    total = 2 * len(lista)
     print(f'{total - len(fallas)} de {total} búsquedas correctas')
     print('\n'.join(fallas))
     return 1 if fallas else 0
