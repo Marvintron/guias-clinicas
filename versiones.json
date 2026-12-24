@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.19",
+  "d": "2026-12-24",
+  "h": "13:54",
+  "c": [
+   "Las escalas sin calculadora activa ya no parecen botones y avisan que la tabla es solo para leer."
+  ]
+ },
+ {
   "v": "1.18",
   "d": "2026-12-24",
   "h": "12:48",
