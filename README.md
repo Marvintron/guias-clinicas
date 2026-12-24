@@ -1,0 +1,28 @@
+# Guías clínicas a la mano
+
+Buscador de guías de práctica clínica mexicanas: las del IMSS, las de IMSS-Bienestar, el catálogo nacional y los protocolos PRONAM.
+
+**Abrir el buscador: https://marvintron.github.io/guias-clinicas/**
+
+- Muestra todas las guías desde el inicio y busca por palabra, tema, paciente o clave.
+- Separa las guías vigentes del archivo histórico y muestra las fechas de publicación y actualización que se encontraron en cada documento.
+- Los enlaces abren los documentos en sus sitios oficiales. Aquí no hay copias de los PDF.
+
+## Antes de usarlo
+
+Este es un sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Los resúmenes están hechos con IA, no tienen revisión médica y pueden contener errores. Confirma siempre en el documento oficial y con tu criterio clínico.
+
+## Fuentes
+
+- [Guías de práctica clínica del IMSS](https://www.imss.gob.mx/guias_practicaclinica)
+- [IMSS-Bienestar, servicios que ofrecemos](https://imssbienestar.gob.mx/05_atencion_salud.html)
+- [Catálogo nacional de guías](https://gpc.salud.gob.mx/DDIMBE)
+- [PRONAM, Consejo de Salubridad General](https://pronamsalud.csg.gob.mx/)
+
+Los documentos pertenecen a sus instituciones.
+
+## Revisión de enlaces
+
+`scripts/revisar_enlaces.py` corre cada día en GitHub Actions. Revisa una parte de las guías, con pausas, y guarda en `enlaces.json` la última fecha en que abrió cada una. Si un sitio rechaza la revisión, deja de consultarlo.
+
+Para probar los cambios: `python3 -m unittest discover -s scripts`.
