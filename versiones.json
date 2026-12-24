@@ -1,8 +1,19 @@
 [
 {
+"v": "1.6",
+"d": "2026-12-24",
+"h": "06:32",
+"c": [
+"47 escalas con su tabla, comparadas con la página de la guía.",
+"Las escalas se buscan por nombre, siglas, para qué sirven y con faltas de ortografía.",
+"Notas donde la tabla de la guía trae un hueco o un posible error de imprenta.",
+"Las tablas anchas se leen bien en el celular."
+]
+},
+{
 "v": "1.5",
 "d": "2026-12-24",
-"h": "06:40",
+"h": "06:18",
 "c": [
 "Nueva sección Escalas: qué guías usan cada una y en qué página.",
 "Cada guía muestra las escalas que contiene.",
