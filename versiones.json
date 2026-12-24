@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.10",
+  "d": "2026-12-24",
+  "h": "08:44",
+  "c": [
+   "Cambios compara las listas oficiales de PRONAM, el catálogo nacional, IMSS-Bienestar y el IMSS con la lectura anterior, y dice cuándo se leyó cada una.",
+   "Una guía nueva aparece de inmediato en la búsqueda, con su enlace oficial y el aviso de que falta el resumen.",
+   "Si un documento oficial cambia o sale de su lista, la ficha de la guía lo avisa.",
+   "También se anotan las secciones nuevas de cada sitio."
+  ]
+ },
+ {
   "v": "1.9",
   "d": "2026-12-24",
   "h": "08:32",

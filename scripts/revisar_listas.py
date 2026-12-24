@@ -134,13 +134,13 @@ def leer_bienestar(pedir=pedir):
     return {'docs': p.docs, 'secs': [texto(n) for n in p.nombres.values()]}
 
 
-def en_el_buscador(src, i, doc, guias):
+def en_el_buscador(src, i, guias):
     """La guía del buscador que corresponde a un documento de la lista."""
     if src in 'in':
         i = 'n' + i if src == 'n' else i
         return next((g for g in guias if g['id'] == i), None)
-    ruta = doc.get('u', i)
-    return next((g for g in guias if g['s'] == src and any(urllib.parse.unquote(f[1]) in (ruta, i) for f in g['f'])), None)
+    # IMSS-Bienestar repite algunos archivos en dos carpetas, así que se compara solo el nombre.
+    return next((g for g in guias if g['s'] == src and any(urllib.parse.unquote(f[1]).rsplit('/', 1)[-1] == i for f in g['f'])), None)
 
 
 def entrada(src, i, doc):
@@ -171,7 +171,7 @@ def comparar(src, antes, ahora, dia, guias=()):
     faltan = antes.setdefault('falta', {})
 
     def anota(tipo, i, doc, det='', **mas):
-        g = en_el_buscador(src, i, A.get(i, doc), guias)
+        g = en_el_buscador(src, i, guias)
         cambios.append({'tipo': tipo, 'src': src, 'id': i, 't': doc['t'], **({'det': det} if det else {}), **({'g': g['id']} if g else {}), **mas})
 
     nuevos = [i for i in B if i not in A]
@@ -188,9 +188,9 @@ def comparar(src, antes, ahora, dia, guias=()):
             anota('retirada', i, A[i], A[i].get('k', ''))
             del A[i], faltan[i]
     for i in nuevos:
-        mas, ficha = {}, None if en_el_buscador(src, i, B[i], guias) else entrada(src, i, B[i])
+        mas, ficha = {}, None if en_el_buscador(src, i, guias) else entrada(src, i, B[i])
         if ficha:
-            vecina = next((g for j in A if src == 'p' and set(A[j]['c']) & set(B[i]['c']) for g in [en_el_buscador(src, j, A[j], guias)] if g), None)
+            vecina = next((g for j in A if src == 'p' and set(A[j]['c']) & set(B[i]['c']) for g in [en_el_buscador(src, j, guias)] if g), None)
             mas = {'g': vecina['id'], 'mas': ficha['f'][0]} if vecina else {'e': ficha}
         det = ', '.join(x for x in (B[i].get('k'), ', '.join(B[i].get('c', []))) if x)
         anota('nueva', i, B[i], det, **mas)

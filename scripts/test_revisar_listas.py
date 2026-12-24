@@ -84,6 +84,7 @@ class Comparacion(unittest.TestCase):
         listas = {}
         a = r.leer_bienestar(lambda u: BIENESTAR)
         self.dia('b', a, listas, '2027-01-01')
+        self.assertEqual(r.en_el_buscador('b', 'Guía A.pdf', GUIAS)['id'], 'b1')
         a['docs']['Guía A 2027.pdf'] = {**a['docs'].pop('Guía A.pdf'), 'u': 'normatividad/Guía A 2027.pdf'}
         c = self.dia('b', a, listas, '2027-01-02')
         self.assertEqual([(x['tipo'], x['g'], x['f']) for x in c], [('actualizada', 'b1', 'normatividad/Gu%C3%ADa%20A%202027.pdf')])
