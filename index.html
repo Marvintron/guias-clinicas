@@ -118,7 +118,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Lista revisada el 24 de diciembre de 2026. Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.11',PREVIA=/*PREVIA*/null;
+const VERSION='1.12',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -221,7 +221,7 @@ function cambio(){const id=location.hash.slice(8),o=by[id],w=o&&by[o.rep];
   ${A.length?`<h3>Lo más importante</h3>${cab}<ul class="cs">${A.map(fila).join('')}</ul><h3>Los demás cambios, por etapa</h3>`:''}
   ${E.map(e=>{const L=B.filter(x=>x[2]==e);return L.length?ct?`<h3>${esc(e)}</h3><ul class="cs">${L.map(fila).join('')}</ul>`:`<details class="ce"><summary>${esc(e)} <span>${L.length}</span></summary>${cab}<ul class="cs">${L.map(fila).join('')}</ul></details>`:''}).join('')}
   <p class="m fin">Las dosis y los puntos de corte no se copian: ábrelos en cada documento. Que un tema ya no aparezca no significa que la guía lo descarte.</p><p class="pie"><button class="lk rep" data-err="${esc(w.id)}">Reportar un error</button></p></article>`}
-const EO=['Alcance','Prevención','Detección','Diagnóstico','Tratamiento','Vigilancia','Parto','Después del parto','Seguimiento','Referencia'],OE=e=>{const i=EO.indexOf(e);return i<0?50:i};
+const EO=['Alcance','Prevención','Detección','Diagnóstico','Tratamiento','Cirugía','Hospital','Vigilancia','Complicaciones','Parto','Después del parto','Rehabilitación','Seguimiento','Referencia'],OE=e=>{const i=EO.indexOf(e);return i<0?50:i};
 // Escalas. Cada tabla se transcribe de la guía y se compara con la imagen de la página. La calculadora solo se activa si un médico ya la revisó (e.ok).
 let RE={},vi=0;const TI={P:'Suma puntos',C:'Clasificación',T:'Fórmula o tabla'};
 const base=g=>g.s=='p'?PRO:g.s=='b'?BIE:PDF;
@@ -379,7 +379,7 @@ function draw(){prepara();years();const v=view(),M=$('#main'),ws=words(PT||EF);
   else if(v=='cambios'){const K={nueva:'Nueva',actualizada:'Actualizada',retirada:'Ya no está en la lista'},SR={p:'PRONAM',n:'Catálogo nacional',b:'IMSS-Bienestar',i:'Portal del IMSS'},f=d=>+d.slice(8)+' '+fecha(d);
     if(!HI)M.innerHTML='<p class="lead">No se pudo cargar el historial. Recarga la página.</p>';
     else{const R=[...HI.revisiones].reverse(),all=R.flatMap(r=>junta(r.cambios)),b=HI.base,F=HI.fuentes||{};
-    M.innerHTML=`<h2>${all.length?n('cambio',all.length)+' desde el '+f(b.d):'Todavía no se ha detectado ningún cambio'}</h2><p class="lead">Se comparan las listas oficiales con la lectura anterior para saber qué guías son nuevas, cuáles cambiaron, cuáles ya no están y si hay secciones nuevas. Una guía nueva aparece de inmediato en la búsqueda, con su enlace oficial y el resumen pendiente. Nada se borra de este historial.</p><p class="lead">Las diferencias entre una guía y la que la sustituye están en <a href="#archivo">Archivo</a>.</p>
+    M.innerHTML=`<h2>${all.length?n('cambio',all.length)+' desde el '+f(b.d):'Todavía no se ha detectado ningún cambio'}</h2><p class="lead">Cada día se comparan las listas oficiales de PRONAM, el catálogo nacional e IMSS-Bienestar con la lectura anterior, para saber qué guías son nuevas, cuáles cambiaron, cuáles ya no están y si hay secciones nuevas. La lista del IMSS se revisa aparte, con menos frecuencia. Una guía nueva aparece de inmediato en la búsqueda, con su enlace oficial y el resumen pendiente. Nada se borra de este historial.</p><p class="lead">Las diferencias entre una guía y la que la sustituye están en <a href="#archivo">Archivo</a>.</p>
       <dl class="fe lf">${Object.keys(SR).filter(k=>F[k]?.d).map(k=>`<div><dt>${SR[k]}:</dt> <dd>${F[k].n} documentos, lista leída el ${f(F[k].d)}${F[k].x>F[k].d?`. El ${f(F[k].x)} no respondió`:''}</dd></div>`).join('')}</dl>
       ${R.map(r=>`<section class="sec"><h4>${f(r.d)}</h4><div>${junta(r.cambios).map(c=>{const g=by[c.g||c.e?.id];return `<div class="q"><p><b class="tag ${esc(c.tipo)}">${c.tipo=='seccion'?c.det=='es nueva'?'Sección nueva':c.det=='se retiró'?'Sección retirada':'Sección con otro nombre':K[c.tipo]||''}</b> ${g?link(main(g),g.t):esc(c.t)}</p><p class="m">${esc([SR[c.src],...c.dets].filter(Boolean).join(', '))}</p></div>`}).join('')}</div></section>`).join('')}
       <section class="sec"><h4>${f(b.d)}</h4><div><div class="q"><p>Punto de partida</p><p class="m">Se registraron ${b.n.i} guías del IMSS, ${b.n.n} del catálogo nacional, ${b.n.p} temas PRONAM y ${b.n.b} documentos de IMSS-Bienestar. Los cambios anteriores a esta fecha no aparecen aquí; las versiones previas localizadas están en <a href="#archivo">Archivo</a>.</p></div></div></section>`}}
