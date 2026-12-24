@@ -1,0 +1,433 @@
+# tipo | búsqueda | qué debe salir (expresión sin acentos). Título entre los 5 primeros, salvo que se indique.
+# nombre, siglas, comun, error, acento, clave: en el título. escala: en el renglón de escalas. dentro: en la lista de guías que lo mencionan. aviso: en el mensaje sobre los resultados. nada: sin resultados.
+nombre|diabetes gestacional|diabetes.*(embarazo|gestacional)|gestacional
+nombre|asma|asma
+nombre|neumonía adquirida en la comunidad|neumonia
+nombre|cáncer de mama|cancer de mama
+nombre|cáncer cervicouterino|cervico ?uterino|cervico
+nombre|infarto agudo de miocardio|infarto
+nombre|hipertensión arterial|hipertension
+nombre|preeclampsia|preeclampsia|hipertensiv
+nombre|dengue|dengue
+nombre|apendicitis|apendicitis
+nombre|artritis reumatoide|artritis reumatoide
+nombre|fibrilación auricular|fibrilacion auricular
+nombre|enfermedad renal crónica|renal cronica
+nombre|osteoporosis|osteoporosis
+nombre|hipotiroidismo|hipotiroidismo
+nombre|epilepsia|convulsiv
+nombre|influenza|influenza
+nombre|bronquiolitis|bronquiolitis
+nombre|esquizofrenia|esquizofrenia
+nombre|lupus eritematoso sistémico|lupus
+nombre|úlceras por presión|ulceras por presion
+nombre|control prenatal|prenatal
+nombre|cólico renoureteral|renoureteral
+nombre|tuberculosis|tuberculosis
+dentro|cirrosis hepática|insuficiencia hepatica
+siglas|EVC|vascular cerebral
+siglas|HTA|hipertension
+siglas|EPOC|pulmonar obstructiva
+siglas|DM2|diabetes
+siglas|DM1|diabetes.*tipo 1
+siglas|VIH|vih
+siglas|IAM|infarto
+siglas|IRC|renal cronica
+siglas|ERC|renal cronica
+siglas|TVP|trombo
+siglas|TEP|trombo|embolia pulmonar
+siglas|ERGE|reflujo
+siglas|TDAH|deficit de atencion
+siglas|IVU|vias urinarias|urinaria
+siglas|TCE|craneoencefalico
+siglas|SOP|ovario
+siglas|LES|lupus
+siglas|AR|artritis reumatoide
+siglas|FA|fibrilacion auricular
+siglas|HPB|prostat
+siglas|EVC isquemico|vascular cerebral
+siglas|SICA|coronario agudo|infarto
+siglas|NAC|neumonia
+siglas|IC|insuficiencia cardiaca
+siglas|RCP|reanimacion
+comun|azúcar alta|diabetes
+comun|presión alta|hipertension
+comun|ataque al corazón|infarto
+comun|derrame cerebral|vascular cerebral
+comun|piedras en el riñón|renoureteral
+comun|piedras en la vesícula|colelitiasis|colecistitis
+comun|anginas|faringoamigdalitis
+comun|dolor de cabeza|cefalea
+comun|dolor de espalda|lumba
+comun|colesterol alto|dislipidemia
+comun|pulmonía|neumonia
+comun|piojos|pediculosis
+comun|sarna|escabiosis
+dentro|paperas|orquitis
+dentro|hemorroides|.
+comun|ojo rojo|conjuntivitis|ojo
+comun|quemaduras|quemad
+comun|gripa|influenza|rinofaringitis|respiratoria
+comun|bebé prematuro|prematuro
+comun|dieta|diet|nutri
+comun|vacunas|vacuna
+comun|embarazo ectópico|tubario
+comun|parto prematuro|pretermino|prematuro
+comun|cáncer de próstata|prostata
+comun|cáncer de seno|cancer de mama
+comun|torcedura de tobillo|esguince
+comun|fractura de cadera|cadera|femur
+comun|nervio ciático|lumba
+comun|alcoholismo|alcohol
+comun|dejar de fumar|tabaco
+comun|caída del cabello|alopecia
+dentro|suicidio|depresi
+comun|diarrea en niños|diarrea
+dentro|manchas en la piel|.
+comun|coágulo en la pierna|trombo
+error|diavetes|diabetes
+error|hipertencion|hipertension
+error|neumonia adkirida|neumonia
+error|azma|asma
+error|epilepcia|convulsiv
+error|osteoporocis|osteoporosis
+error|apendisitis|apendicitis
+error|alsheimer|alzheimer
+error|parkison|parkinson
+error|esquisofrenia|esquizofrenia
+error|tuberculocis|tuberculosis
+error|preeclamsia|preeclampsia|hipertensiv
+error|colesistitis|colecistitis
+error|conjuntibitis|conjuntivitis
+error|influensa|influenza
+dentro|cirosis|insuficiencia hepatica
+error|bronkiolitis|bronquiolitis
+error|depresion posparto|depresi
+error|obecidad|obesidad
+error|insuficiensia renal|renal
+acento|depresion|depresi
+acento|depresión|depresi
+acento|DIÁLISIS|dialisis
+acento|sindrome de guillain barre|guillain
+acento|nino sano|nino sano
+acento|niño sano|nino sano
+acento|ulcera peptica|ulcera peptica
+acento|cancer de colon|colon
+clave|IMSS-535-12|taquicardia supraventricular
+clave|535|taquicardia supraventricular
+clave|IMSS 076|hipertension arterial en el primer nivel
+clave|imss-014-08|fibrilacion auricular
+clave|SS-102-08|vascular cerebral isquemica
+clave|IMSS-444-25|.
+clave|444|.
+escala|Glasgow|Glasgow
+escala|escala de glasgow|Glasgow
+escala|escala de coma|Glasgow
+escala|Apgar|Apgar
+escala|Downton|Downton
+escala|caídas|Downton
+escala|chads|CHA
+escala|cha2ds2-vasc|CHA
+escala|wells|Wells
+escala|child pugh|Child
+escala|calculadora riesgo de caídas|Downton
+escala|silberman|Silverman
+escala|branden|Braden
+escala|filtrado glomerular|CKD
+escala|riesgo de diabetes|FINDRISC
+escala|sepsis|SOFA
+escala|dolor en niños|FLACC|CRIES|EVA
+dentro|metformina|diabetes
+dentro|Glasgow|craneoencefalico|trauma
+dentro|levotiroxina|hipotiroidismo|tiroid
+dentro|procalcitonina|sepsis|neumonia
+dentro|clopidogrel|coronari|clopidogrel|infarto|vascular
+dentro|sulfato de magnesio|embarazo|obstetric|preeclampsia|hipertensi
+dentro|troponina|coronari|infarto
+dentro|enoxaparina|trombo|coronari|rodilla|cadera
+dentro|oseltamivir|influenza|neumonia
+dentro|hidroxicloroquina|lupus|cloroquina|artritis
+dentro|alopurinol|gota|leucemia|linfoma
+dentro|donepezilo|alzheimer|demencia|cognosc
+nada|xyzzyq|
+nada|carburador|
+nada|qwrtpsdf|
+nada|99999|
+nada|motocicleta usada carburador|
+nombre|pancreatitis aguda|pancreatitis
+dentro|gota|.
+dentro|varicela|herpes|extantem|inmuno|vacun
+nombre|anemia por deficiencia de hierro|anemia
+nombre|glaucoma|glaucoma
+nombre|psoriasis|psoriasis
+nombre|parkinson|parkinson
+nombre|menopausia|menopausia|climaterio
+nombre|hernia inguinal|hernia
+nombre|insuficiencia cardíaca|insuficiencia cardiaca
+siglas|EPI|pelvica
+siglas|ITS|transmision sexual
+siglas|LLA|leucemia
+siglas|EVC hemorrágico|hemorrag|cerebral
+siglas|DPOC|pulmonar
+siglas|RGE|reflujo
+siglas|SDRA|dificultad respiratoria|insuficiencia respiratoria
+siglas|VPH|papiloma|cervic|cuello
+siglas|ACV|vascular cerebral
+siglas|PCI|paralisis cerebral
+siglas|EII|crohn|inflamatoria|ulcerosa
+dentro|CUCI|.
+siglas|AR juvenil|artritis
+comun|tos con flemas|tos|bronqui
+comun|infección en la orina|vias urinarias
+comun|ardor al orinar|urinaria
+comun|hongos en las uñas|onicomicosis
+comun|várices|varic|venosa
+comun|dolor de muelas|pulpitis|dent
+dentro|labio leporino|.
+dentro|pie diabético|diabet
+comun|amamantar|lactancia
+comun|cáncer de piel|melanoma|basocelular|epidermoide
+comun|aborto|aborto
+comun|cesárea|cesarea
+comun|dolor de rodilla|rodilla
+comun|anticonceptivos|anticoncep
+comun|golpe en la cabeza|craneo
+comun|niño con fiebre|fiebre
+comun|intoxicación por alcohol|alcohol
+comun|mareo|vertigo
+dentro|zumbido de oído|.
+comun|ataque de asma|asma
+comun|hígado graso|hepatica grasa
+comun|abuelito con demencia|demencia|alzheimer
+error|artritis reumatoyde|artritis reumatoide
+error|cansér de mama|cancer de mama
+error|neumotoras|neumotorax
+error|pancreatitiz|pancreatitis
+error|gloucoma|glaucoma
+error|hipotiroidizmo|hipotiroidismo
+error|sorasis|psoriasis
+error|amigdalitiz|amigdal
+error|ictiricia|ictericia
+error|lumbaljia|lumbalgia
+error|hernia ingunal|hernia
+escala|escala de dolor|EVA
+escala|úlcera por presión escala|Braden|Norton
+escala|lawton|Lawton
+escala|barthel|Barthel
+escala|depresión escala|Yesavage|PHQ
+escala|quemaduras|Lund
+escala|curb65|CURB
+escala|curb 65|CURB
+escala|mini mental|Minimental
+escala|karnofski|Karnofsky
+escala|recien nacido escala|Apgar|Silverman|Ballard
+dentro|warfarina|fibrilacion|trombo
+dentro|insulina glargina|diabetes
+dentro|ceftriaxona|neumonia|meningitis|sepsis
+dentro|vancomicina|infeccion|neumonia|endocarditis
+dentro|tamoxifeno|cancer de mama
+dentro|meningitis|mening|fiebre
+nombre|otitis media|otitis
+nombre|sífilis congénita|transmision sexual
+nombre|cáncer de tiroides|tiroides
+nombre|hiperplasia prostática|prostat
+dentro|estenosis aórtica|.
+nombre|autismo|autista
+nombre|cataratas|catarata
+nombre|litiasis biliar|colelitiasis|colecistitis
+nombre|sarampión|sarampion
+siglas|HDA|digestiv|ulcera peptica
+siglas|CACU|cervic
+siglas|RPM|membranas
+siglas|HTAS|hipertension
+siglas|DMG|gestacional|embarazo
+siglas|EAP|arterial periferica
+siglas|ERC pediatría|renal
+siglas|IRA|respiratoria|renal
+siglas|LRA|renal aguda
+siglas|TB|tuberculosis
+siglas|PTI|trombocitopeni
+siglas|SGB|guillain
+comun|infarto cerebral|vascular cerebral
+comun|embolia|embolia|cerebral|trombo
+comun|cáncer de matriz|cervic|endometrio
+comun|agua en los pulmones|derrame|pulmon
+comun|gastritis|gastr|dispepsia|reflujo
+comun|estreñimiento|estrenimiento
+comun|niño que no crece|talla baja
+comun|no puede dormir|sueno
+comun|hernia en el ombligo|umbilical
+comun|sangrado de nariz|epistaxis
+nada|picadura de alacrán|
+comun|parálisis de la cara|facial
+aviso|temblor de manos|parkinson.*anterior.*parkinson
+comun|convulsión por fiebre|convulsi
+comun|tos en niños|tos
+comun|sobrepeso infantil|obesidad
+comun|mordedura de perro|rabia|mordedura
+dentro|cansancio y palidez|.
+comun|cáncer de los huesos|osteosarcoma|hueso|oseo
+comun|trombosis|trombo
+comun|hombro doloroso|hombro
+comun|enfermera curación de heridas|herida|enfermeria
+error|apendisitiz|apendicitis
+error|cancer servicouterino|cervic
+error|ipotiroidismo|hipotiroidismo
+error|dislipidemea|dislipidemia
+dentro|bronkitis|.
+error|menopausea|menopausia
+error|fibriomialgia|fibromialgia
+error|escavies|escabiosis
+error|insufisiencia venosa|venosa
+error|hepatitiz c|hepatitis
+error|otitiz|otitis
+error|catarrata|catarata
+error|lufus|lupus
+error|sepcis|sepsis
+escala|edimburgo|Edimburgo
+escala|glasgow pediátrico|Glasgow
+escala|riesgo cardiovascular|Framingham
+escala|fragilidad|FRAIL|SPPB
+escala|memoria|Mini|MoCA
+escala|alcohol|AUDIT
+escala|braden|Braden
+escala|norton|Norton
+escala|HAS BLED|HAS-BLED
+escala|hasbled|HAS-BLED
+escala|escala apgar recien nacido|Apgar
+escala|bilirrubina|Kramer
+dentro|ondansetron|.
+dentro|ketorolaco|.
+dentro|tomografía contrastada|.
+dentro|espironolactona|cardiaca|hipertension|hepatic
+dentro|anfotericina|candid|mico|.
+dentro|colposcopia|cervic|cancer
+nada|receta de pozole con lechuga|
+nada|boletos de avión|
+nada|contraseña del wifi|
+nombre|bronquiolitis aguda|bronquiolitis
+nombre|artritis séptica|artritis septica
+nombre|trastorno bipolar|bipolar
+nombre|preeclampsia severa|preeclampsia|hipertensiv
+nombre|fractura de clavícula|clavicula
+nombre|lactancia materna|lactancia
+nombre|hernia inguinal en adultos|hernia
+nombre|displasia de cadera|displasia
+nombre|cáncer de páncreas|pancreas
+nombre|retinopatía diabética|retinopatia
+nombre|síndrome nefrótico|nefrotico
+nombre|lesión renal aguda|renal aguda
+nombre|manguito rotador|manguito
+nombre|ruptura prematura de membranas|membranas
+nombre|vaginitis|vaginitis
+siglas|TVP embarazo|trombo
+siglas|HTA embarazo|hipertensi|preeclampsia
+siglas|DM1 niños|diabetes
+siglas|IVU embarazo|vias urinarias|urinaria
+siglas|CaMa|mama
+siglas|ICC aguda|insuficiencia cardiaca
+siglas|VIH embarazo|vih
+siglas|ERC diálisis|renal|dialisis
+siglas|SAOS niños|apnea
+siglas|HAP|hipertension arterial pulmonar
+siglas|LNH|no hodgkin
+siglas|BAV|bloqueo
+siglas|TSV|supraventricular
+comun|dolor de garganta|garganta|faringo
+comun|dolor de oído|otitis|oido
+comun|dolor de pecho|coronario|isquemica|infarto|angina
+dentro|sangre en la orina|.
+comun|manos dormidas|carpo|neuropat
+dentro|falta de aire|.
+dentro|granitos en la piel|.
+dentro|comezón|.
+comun|vómito y diarrea|diarrea
+comun|niño con tos|tos
+comun|moretón en el ojo|contusion ocular|hiposfagma|ojo
+comun|quiero dejar el cigarro|tabaco
+comun|se me cae el pelo|alopecia
+dentro|bebé no come|.
+dentro|abuelo se cae|.
+comun|muy nervioso|ansiedad
+comun|parto por cesárea|cesarea
+comun|vacuna influenza|influenza|vacuna
+comun|niño autista|autista
+comun|dolor en la rodilla|rodilla
+comun|fractura de brazo|humero|antebrazo|fractura
+comun|dolor de estómago|dispepsia|gastr|ulcera|colon|abdomen
+error|hemorajia posparto|hemorragia postparto
+error|dermatitiz atopica|dermatitis atopica
+error|sindrome de guillan barre|guillain
+error|fibrilasion auricular|fibrilacion auricular
+error|insuficencia cardiaca|insuficiencia cardiaca
+dentro|pielonefritiz|urinari
+dentro|ultra sonido|.
+error|anticonseptivos|anticoncep
+error|colicistitis|colecistitis
+error|parto prematruo|pretermino|prematur
+error|ulsera por precion|ulceras por presion
+dentro|sicosis|esquizofrenia
+error|reumatismo|artritis|reumat
+clave|SS-120-08|neumonia
+clave|IMSS-411|acido base
+clave|imss 190 18|valoracion geriatrica
+escala|escala de coma de glasgow|Glasgow
+escala|escala ramsay|Ramsay
+escala|escala de riesgo de caidas downton|Downton
+escala|silverman anderson|Silverman
+escala|child-pugh|Child
+escala|valoración neurológica|Glasgow
+escala|escala de ansiedad|Hamilton|GAD
+escala|escala de somnolencia|Epworth
+escala|cincinati|Cincinnati
+escala|nihss|NIHSS
+escala|escala de disnea|Borg|NYHA|mMRC
+escala|gravedad pancreatitis|Ranson|Balthazar|APACHE
+escala|nortom|Norton
+escala|kilip|Killip
+dentro|omeprazol|ulcera|dispepsia|reflujo
+dentro|losartán|hipertension|renal
+dentro|dexametasona|.
+dentro|oxitocina|parto|obstetric|hemorragia
+dentro|resonancia magnética|.
+dentro|biopsia renal|nefro|renal|lupus
+dentro|ácido fólico|embarazo|anemia|prenatal|.
+dentro|enalapril|cardiaca|hipertension
+dentro|zapatos rojos de tacón|diabet
+nada|asdfgh|
+# Temas que tenían guía en el catálogo anterior: se avisa y no se muestra otra cosa como si fuera la guía
+aviso|hemorroides|anterior.*hemorroides.*ssa-003
+aviso|pie diabético|anterior.*pie diabetico.*cercano hoy
+aviso|ascitis|anterior.*ascitis
+aviso|latigazo|anterior.*latigazo
+aviso|vólvulo|anterior.*volvulo
+aviso|parkinson|anterior.*parkinson
+aviso|temblor|parkinson.*anterior.*parkinson
+aviso|acné|anterior.*acne
+aviso|verrugas|anterior.*verrugas vulgares
+aviso|ligadura de trompas|oclusion tubarica.*anterior
+aviso|trastorno alimentario|anorexia.*anterior.*bulimia
+aviso|abuso sexual|violencia sexual.*anterior.*violencia
+aviso|organofosforados|plaguicidas.*anterior
+aviso|diverticulitis|diverticular.*anterior.*diverticular
+aviso|estado epiléptico|anterior.*epileptico.*convulsivas
+aviso|esclerosis múltiple|anterior.*esclerosis multiple
+aviso|SSA-153-08|parkinson
+aviso|alacrán|anterior.*alacran
+aviso|enuresis|anterior.*enuresis
+aviso|triage|anterior.*triage
+# El nombre de la fuente también se puede buscar
+aviso|medicina basada en evidencia|catalogo nacional.*ddimbe
+aviso|medicinas basadas en evidencias|catalogo nacional.*ddimbe
+aviso|DDIMBE|catalogo nacional
+aviso|cenetec|catalogo nacional
+aviso|catálogo nacional|catalogo nacional
+comun|vasectomía|anticonceptivos
+comun|fiebre lactante|sin signos de focalizacion
+comun|sangrado uterino|hemorragia uterina
+comun|verrugas genitales|transmision sexual
+nombre|pie plano|pie plano
+nombre|tos|tos cronica
+nombre|ojo seco|ojo seco
+dentro|oclusión intestinal|abdomen|intestin|hernia|volvulo|laparo|poliarteritis
+dentro|úlcera en el pie|diabet

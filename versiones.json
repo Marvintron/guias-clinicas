@@ -1,5 +1,19 @@
 [
 {
+"v": "1.7",
+"d": "2026-12-24",
+"h": "07:24",
+"c": [
+"Nueva pestaña Historia: qué documento abrir primero, a quién aplica cada uno y cómo ha cambiado el sistema desde 2008.",
+"Cada escala dice en guías de qué institución aparece, y se pueden filtrar por institución.",
+"La búsqueda entiende más frases comunes, siglas y faltas de ortografía.",
+"Si el catálogo anterior tenía una guía que ya no está en los sitios oficiales, la búsqueda lo dice.",
+"Se corrigieron tres escalas que aparecían por error en guías de IMSS-Bienestar: MESS, MoCA y ASPECTS.",
+"«Medicina basada en evidencia» lleva al catálogo nacional.",
+"Los PRONAM tienen enlace a su copia en el Diario Oficial."
+]
+},
+{
 "v": "1.6",
 "d": "2026-12-24",
 "h": "06:32",

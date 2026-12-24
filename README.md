@@ -30,3 +30,9 @@ Los documentos pertenecen a sus instituciones.
 `scripts/revisar_enlaces.py` corre cada día en GitHub Actions. Revisa una parte de las guías, con pausas, y guarda en `enlaces.json` la última fecha en que abrió cada una. Si un sitio rechaza la revisión, deja de consultarlo.
 
 Para probar los cambios: `python3 -m unittest discover -s scripts`.
+
+## Pruebas de la búsqueda
+
+`pruebas/busquedas.txt` tiene búsquedas reales con lo que debe salir en cada una: nombres, siglas, frases comunes, faltas de ortografía, claves y escalas. `pruebas/probar_busqueda.py` las hace en tamaño de computadora y de celular, y corre en GitHub Actions con cada cambio.
+
+Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_busqueda.py`. Necesita Chrome.
