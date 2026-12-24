@@ -118,7 +118,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Lista revisada el 24 de diciembre de 2026. Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.12',PREVIA=/*PREVIA*/null;
+const VERSION='1.13',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
