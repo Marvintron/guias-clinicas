@@ -4,12 +4,18 @@ on:
     - cron: '17 11 * * *' # 5:17 en el centro de México
   workflow_dispatch:
     inputs:
+      que:
+        description: Qué revisar
+        type: choice
+        options: [todo, listas, enlaces]
+        default: todo
       reintentar:
         description: Consultar también los sitios que rechazaron la revisión
         type: boolean
         default: false
 permissions:
   contents: write
+  issues: write
 concurrency: enlaces
 jobs:
   revisar:
@@ -18,16 +24,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 -m unittest discover -s scripts
-      - run: python3 scripts/revisar_enlaces.py ${{ inputs.reintentar && '--reintentar' || '' }}
+      # Las listas se comparan solo cuando alguien lo pide. La revisión diaria es de enlaces.
+      - if: inputs.que == 'todo' || inputs.que == 'listas'
+        run: python3 scripts/revisar_listas.py
+      - if: inputs.que != 'listas'
+        run: python3 scripts/revisar_enlaces.py ${{ inputs.reintentar && '--reintentar' || '' }}
       - name: Guardar el resultado
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add enlaces.json
+          git add enlaces.json listas.json historial.json
           git diff --cached --quiet && exit 0
-          git commit -m 'Actualizar la revisión de enlaces'
+          git commit -m 'Actualizar la revisión de enlaces y listas'
           git pull --rebase
           git push
+      - name: Avisar por correo si algo cambió en los sitios oficiales
+        if: hashFiles('cambios.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '\nEl detalle está en https://marvintron.github.io/guias-clinicas/#cambios\n' >> cambios.txt
+          gh issue create --title "Cambios en los sitios oficiales, $(date -u -d '-6 hours' +%F)" --body-file cambios.txt
       - name: Avisar si algún enlace dejó de abrir
         run: |
           if [ -f rotos.txt ]; then cat rotos.txt; exit 1; fi

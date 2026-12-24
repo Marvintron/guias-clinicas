@@ -15,7 +15,7 @@ def nuevo():
 
 class Revision(unittest.TestCase):
     def correr(self, abrir, estado, **k):
-        return r.revisar(GUIAS, estado, '2026-01-02', abrir=abrir, dormir=lambda s: None, **k)
+        return r.revisar(GUIAS, estado, '2026-01-02', abrir=abrir, dormir=lambda s: None, **k)[0]
 
     def test_abre_y_roto(self):
         e = nuevo()
@@ -31,7 +31,7 @@ class Revision(unittest.TestCase):
             pedidas.append(u)
             if 'imss.gob' in u:
                 raise r.Rechazo('respondió 403')
-            return True
+            return '10'
         self.correr(abrir, e)
         self.assertEqual(e['ok']['1'], '2026-01-01')
         self.assertEqual(e['mal'], {})
@@ -50,6 +50,31 @@ class Revision(unittest.TestCase):
         self.assertEqual(self.correr(abrir, e), [])
         self.assertEqual((e['ok'], e['mal']), ({'1': '2026-01-01'}, {}))
         self.assertEqual(e['fuentes']['p']['estado'], 'sin respuesta')
+
+    def test_un_archivo_cambia_cuando_se_ve_dos_veces(self):
+        e, firmas, tam = nuevo(), {}, {'a.pdf': '10', 'b.pdf': '20', 'c.pdf': '30'}
+
+        def dia():
+            return [c['id'] for c in r.revisar(GUIAS, e, '2026-01-02', abrir=lambda u, pdf: tam[u.rsplit('/', 1)[-1]], dormir=lambda s: None, firmas=firmas)[1]]
+        self.assertEqual(dia(), [])
+        tam['a.pdf'] = '11'
+        self.assertEqual(dia(), [])  # la primera vez solo se apunta
+        self.assertEqual(dia(), ['p0'])
+        self.assertEqual(dia(), [])
+        tam['b.pdf'] = '3'  # respuesta cortada un solo día
+        self.assertEqual(dia(), [])
+        tam['b.pdf'] = '20'
+        self.assertEqual(dia(), [])
+        self.assertEqual(firmas['p1'], ['20'])
+
+    def test_revision_hecha_aparte(self):
+        e, firmas = nuevo(), {'1': ['30', '31']}
+        lectura = {'src': 'i', 'ok': {'1': '31'}, 'mal': [], 'estado': 'completa'}
+        nuevas, cambiadas = r.aplicar(lectura, GUIAS, e, '2026-01-02', firmas)
+        self.assertEqual((nuevas, [c['id'] for c in cambiadas]), ([], ['1']))
+        self.assertEqual((e['ok'], e['fuentes']['i']['n']), ({'1': '2026-01-02'}, 1))
+        lectura = {'src': 'i', 'ok': {}, 'mal': ['1'], 'estado': 'completa'}
+        self.assertEqual(r.aplicar(lectura, GUIAS, e, '2026-01-03', firmas)[0], ['C'])
 
 
 if __name__ == '__main__':

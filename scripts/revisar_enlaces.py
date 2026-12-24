@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """Revisa cada día, despacio, que abran los enlaces oficiales de las guías.
 
+  python3 scripts/revisar_enlaces.py                    PRONAM, IMSS-Bienestar y catálogo nacional
+  python3 scripts/revisar_enlaces.py --lectura f.json   aplica una revisión hecha aparte (la del IMSS, que rechaza a GitHub)
+
 Escribe enlaces.json:
   ok       guía -> última fecha en que abrieron todos sus archivos
   mal      guía -> fecha en que el sitio respondió que un archivo ya no existe
   fuentes  resultado de la última revisión de cada sitio
+y en listas.json, `firmas`: el tamaño de los archivos de cada guía, o las secciones
+que tiene en el catálogo. Si la firma cambia en dos revisiones seguidas, el documento
+cambió y queda anotado en historial.json.
 
 Si un sitio rechaza la consulta (403 o 429) se deja de consultar y no se vuelve
 a intentar hasta que alguien lo pida a mano con --reintentar. Un sitio que falla
 nunca cuenta como enlace roto: lo que no se pudo comprobar se queda como estaba.
 """
 import argparse
-import datetime
 import json
-import pathlib
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
+import zlib
 
-RAIZ = pathlib.Path(__file__).resolve().parent.parent
+import historial as H
+
 AGENTE = 'revision-de-enlaces-de-guias/1.0'
 FUENTES = {
     # clave: (nombre, base, pausa en segundos, guías por día)
@@ -39,13 +46,14 @@ class SinRespuesta(Exception):
 
 
 def abrir(url, pdf):
-    """True si abre, False si el sitio dice que ya no existe."""
+    """Firma del documento si abre, False si el sitio dice que ya no existe."""
     pedido = urllib.request.Request(url, method='HEAD' if pdf else 'GET', headers={'User-Agent': AGENTE})
     try:
         with urllib.request.urlopen(pedido, timeout=60) as r:
             if pdf:
-                return 'pdf' in r.headers.get('Content-Type', '').lower()
-            return b'data-id=' in r.read()
+                return 'pdf' in r.headers.get('Content-Type', '').lower() and r.headers.get('Content-Length', '?')
+            secciones = re.findall(rb'data-id="(\d+)"', r.read())
+            return bool(secciones) and f'{len(secciones)}-{zlib.crc32(b",".join(secciones)):x}'
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):
             return False
@@ -63,8 +71,28 @@ def direcciones(guia):
     return [(base + f[1], True) for f in guia['f']]
 
 
-def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep):
-    nuevas = []
+def cambio(g, firma, firmas):
+    """True cuando la firma nueva se ve por segunda vez seguida: una respuesta cortada no cuenta como cambio."""
+    if '?' in firma:
+        return False
+    antes = firmas.setdefault(g['id'], [firma])
+    if firma == antes[0]:
+        del antes[1:]
+        return False
+    if antes[1:] != [firma]:
+        antes[1:] = [firma]
+        return False
+    firmas[g['id']] = [firma]
+    return True
+
+
+def anotado(g):
+    que = 'cambiaron las secciones de la guía' if g['s'] == 'n' else 'cambió el archivo'
+    return {'tipo': 'actualizada', 'src': g['s'], 'id': g['id'], 't': g['t'], 'det': que, 'g': g['id']}
+
+
+def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep, firmas=None):
+    nuevas, cambiadas, firmas = [], [], {} if firmas is None else firmas
     for clave, (nombre, _, pausa, tope) in FUENTES.items():
         previo = estado['fuentes'].get(clave, {})
         if previo.get('estado') == 'rechazado' and not reintentar:
@@ -75,11 +103,13 @@ def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep
         abiertas, final = 0, 'completa'
         try:
             for g in turno:
-                bien = True
+                partes = []
                 for url, pdf in direcciones(g):
-                    bien = abrir(url, pdf) and bien
+                    partes.append(abrir(url, pdf))
                     dormir(pausa)
-                if bien:
+                if all(partes):
+                    if cambio(g, ','.join(map(str, partes)), firmas):
+                        cambiadas.append(anotado(g))
                     estado['ok'][g['id']] = hoy
                     estado['mal'].pop(g['id'], None)
                     abiertas += 1
@@ -95,22 +125,45 @@ def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep
             print(f'{nombre}: no se pudo comprobar ({e})')
         estado['fuentes'][clave] = {'d': hoy, 'estado': final, 'n': abiertas}
         print(f'{nombre}: {abiertas} de {len(turno)} guías abrieron')
-    return nuevas
+    return nuevas, cambiadas
+
+
+def aplicar(lectura, guias, estado, hoy, firmas):
+    """Revisión hecha aparte: {"src":"i","ok":{guía: firma},"mal":[guía],"estado":"completa"}."""
+    por_id, nuevas, cambiadas = {g['id']: g for g in guias}, [], []
+    for i, firma in lectura['ok'].items():
+        estado['ok'][i] = hoy
+        estado['mal'].pop(i, None)
+        if cambio(por_id[i], firma, firmas):
+            cambiadas.append(anotado(por_id[i]))
+    for i in lectura['mal']:
+        if i not in estado['mal']:
+            nuevas.append(por_id[i]['t'])
+        estado['mal'][i] = hoy
+    estado['fuentes'][lectura['src']] = {'d': hoy, 'estado': lectura['estado'], 'n': len(lectura['ok'])}
+    return nuevas, cambiadas
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--reintentar', action='store_true', help='consulta también los sitios que rechazaron la revisión')
+    p.add_argument('--lectura', help='archivo con una revisión hecha aparte')
     args = p.parse_args()
-    archivo = RAIZ / 'enlaces.json'
-    estado = json.loads(archivo.read_text('utf-8'))
-    guias = json.loads((RAIZ / 'guias.json').read_text('utf-8'))
-    # Fecha del centro de México, UTC-6 todo el año.
-    hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date().isoformat()
-    nuevas = revisar(guias, estado, hoy, args.reintentar)
-    archivo.write_text(json.dumps(estado, ensure_ascii=False, separators=(',', ':')), 'utf-8')
+    estado, guias, hoy = H.leer('enlaces.json'), H.leer('guias.json'), H.hoy()
+    listas, hist = H.leer('listas.json', {}), H.leer('historial.json')
+    firmas = listas.setdefault('firmas', {})
+    if args.lectura:
+        nuevas, cambiadas = aplicar(json.load(open(args.lectura, encoding='utf-8')), guias, estado, hoy, firmas)
+    else:
+        nuevas, cambiadas = revisar(guias, estado, hoy, args.reintentar, firmas=firmas)
+    H.anotar(hist, cambiadas, hoy)
+    H.avisar(cambiadas)
+    for nombre, datos in (('enlaces.json', estado), ('listas.json', listas), ('historial.json', hist)):
+        H.guardar(nombre, datos)
+    for c in cambiadas:
+        print('Cambió:', c['t'])
     if nuevas:
-        (RAIZ / 'rotos.txt').write_text('\n'.join(nuevas) + '\n', 'utf-8')
+        (H.RAIZ / 'rotos.txt').write_text('\n'.join(nuevas) + '\n', 'utf-8')
         print('Enlaces que dejaron de abrir:', *nuevas, sep='\n- ')
 
 
