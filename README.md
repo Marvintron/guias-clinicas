@@ -10,6 +10,8 @@ Buscador de guías de práctica clínica mexicanas: las del IMSS, las de IMSS-Bi
 
 ## Antes de usarlo
 
+**El enlace y el documento oficial siempre tienen prioridad.** El buscador sirve para llegar más rápido a las guías, no para sustituirlas.
+
 Este es un sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Los resúmenes están hechos con IA, no tienen revisión médica y pueden contener errores. Confirma siempre en el documento oficial y con tu criterio clínico.
 
 ## Fuentes
