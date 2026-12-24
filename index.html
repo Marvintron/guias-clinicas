@@ -118,7 +118,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. Lista revisada el 24 de diciembre de 2026. Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.15',PREVIA=/*PREVIA*/null;
+const VERSION='1.16',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -306,8 +306,8 @@ function dentro(ya){const q=st.lit==nz(st.q).trim()?EF:igual(nz(EF).trim()),ws=w
     if(!R)R=m;else for(const[g,p]of[...R]){const o=m.get(g);if(!o)R.delete(g);else{const c=new Set([...p].filter(n=>o.has(n))),k=c.size?c:new Set(p.size<o.size?p:o);k.t=Math.min(p.t,o.t)*(c.size?3:1);R.set(g,k)}}}
   const L=[...R].filter(([i,p])=>G[i]&&!ya.has(G[i])&&(!st.who||G[i].p.includes(st.who))&&(!st.what||G[i].tp.includes(st.what))&&(!st.y||G[i].a==st.y)).sort((a,b)=>(G[a[0]].rep?1:0)-(G[b[0]].rep?1:0)||b[1].t-a[1].t||(G[b[0]].y||0)-(G[a[0]].y||0));
   if(!L.length)return`<h2 class="din">Dentro de las guías</h2><p class="m">Ninguna otra guía menciona «${esc(q)}».</p>`;
-  const f=st.d||12;return`<h2 class="din">${L.length==1?`1 guía${ya.size?' más':''} lo menciona`:L.length+` guías${ya.size?' más':''} lo mencionan`} por dentro</h2><p class="m">${q!=nz(EF).trim()?`Se buscó «${esc(q)}». `:''}Los números abren el PDF oficial en esa página. En el catálogo nacional solo se busca en las recomendaciones clave.</p><ul class="den">${L.slice(0,f).map(([i,p])=>{const g=G[i],P=[...p].sort((a,b)=>a-b).slice(0,6);let l;
-    if(g.s=='n'){const q=(C[g.id.slice(1)]||{sec:[]}).sec.flatMap(x=>x[1]);l=P.map(n=>q[n-1]).filter(Boolean).slice(0,3).map(x=>link('https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ObtenerContenidoSeccion?id='+(x[1]||x[2]||x[3]),x[0])).join(' ')}
+  const f=st.d||12;return`<h2 class="din">${L.length==1?`1 guía${ya.size?' más':''} lo menciona`:L.length+` guías${ya.size?' más':''} lo mencionan`} por dentro</h2><p class="m">${q!=nz(EF).trim()?`Se buscó «${esc(q)}». `:''}Los números abren el PDF oficial en esa página. En el catálogo nacional abren la recomendación, el algoritmo o el cuadro.</p><ul class="den">${L.slice(0,f).map(([i,p])=>{const g=G[i],P=[...p].sort((a,b)=>a-b).slice(0,6);let l;
+    if(g.s=='n'){const c=C[g.id.slice(1)]||{sec:[]},D='https://gpc.salud.gob.mx/DDIMBE/',q=[...c.sec.flatMap(x=>x[1]).flatMap(x=>[1,2,3].map(k=>[x[0]+['',' (recomendaciones)',' (buena práctica)'][k-1],x[k]||x[1]||x[2]||x[3]])),...[c.dia,c.cua,c.med].flatMap(x=>x||[])];l=P.map(n=>q[n-1]).filter(Boolean).slice(0,3).map(x=>link(D+(typeof x[1]=='number'?'DDIMBE/ObtenerContenidoSeccion?id=':'')+x[1],x[0])).join(' ')}
     else{const u=(g.s=='p'?PRO:g.s=='b'?BIE:PDF)+g.f[(IX.ar||{})[i]||0][1];l='Página '+P.map(n=>`<a href="${esc(u)}#page=${n}" target="_blank" rel="noopener" aria-label="Página ${n} de ${esc(g.t)}">${n}</a>`).join(' ')}
     return`<li><p><b>${esc(g.t)}</b> <span class="m">${[g.k,{i:'IMSS',n:'catálogo nacional',p:'PRONAM',b:'IMSS-Bienestar'}[g.s],g.rep?'hay una versión más nueva':''].filter(Boolean).map(esc).join(', ')}</span></p><p class="pg">${l}</p></li>`}).join('')}</ul>${L.length>f?`<button class="more" data-den>Mostrar más (faltan ${L.length-f})</button>`:''}`}
 function find(skip){const ws=words(PT||EF);
