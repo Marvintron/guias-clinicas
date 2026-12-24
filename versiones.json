@@ -1,5 +1,15 @@
 [
  {
+  "v": "1.17",
+  "d": "2026-12-24",
+  "h": "12:38",
+  "c": [
+   "Reportar un error ahora abre un formulario con el nombre de la guía ya escrito. No pide cuenta ni correo.",
+   "59 escalas que no se pueden copiar aquí ahora abren directo en la página o el cuadro de la guía oficial.",
+   "Dos tablas nuevas: Rankin modificada y la escala de isquemia de Hachinski."
+  ]
+ },
+ {
   "v": "1.16",
   "d": "2026-12-24",
   "h": "12:12",
