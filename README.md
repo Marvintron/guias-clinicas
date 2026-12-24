@@ -25,11 +25,17 @@ Referencias internacionales (pestaña aparte, no son guías mexicanas): American
 
 Los documentos pertenecen a sus instituciones.
 
-## Revisión de enlaces
+## Revisión de listas y enlaces
+
+`scripts/revisar_listas.py` corre en GitHub Actions cuando alguien lo pide desde la pestaña Actions. Compara las listas oficiales de PRONAM, del catálogo nacional y de IMSS-Bienestar con la lectura guardada en `listas.json`, y anota en `historial.json` las guías y secciones nuevas, las que cambiaron y las que ya no están. Una guía se da por retirada solo si falta en dos lecturas completas de días distintos. Si algo cambió, abre un aviso en Issues. La lista del IMSS rechaza a GitHub, así que se lee en un navegador y se aplica con `--lectura`.
 
 `scripts/revisar_enlaces.py` corre cada día en GitHub Actions. Revisa una parte de las guías, con pausas, y guarda en `enlaces.json` la última fecha en que abrió cada una. Si un sitio rechaza la revisión, deja de consultarlo.
 
 Para probar los cambios: `python3 -m unittest discover -s scripts`.
+
+## Qué cambió entre versiones
+
+`cambios_guias.json` compara cada guía anterior con la que la sustituye: tema, qué decía, qué dice ahora, por qué importa en la práctica, y la página o sección de cada documento. Las comparaciones están hechas con IA, sin revisión médica, y no copian dosis ni puntos de corte.
 
 ## Pruebas de la búsqueda
 
