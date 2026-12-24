@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+      url: ${{ steps.publicar.outputs.page_url || steps.repetir.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,4 +26,11 @@ jobs:
         with:
           path: _site
       - id: publicar
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub a veces no encuentra el paquete recién subido. Se espera y se intenta otra vez.
+      - if: steps.publicar.outcome == 'failure'
+        run: sleep 30
+      - id: repetir
+        if: steps.publicar.outcome == 'failure'
         uses: actions/deploy-pages@v5
