@@ -31,6 +31,8 @@ Los documentos pertenecen a sus instituciones.
 
 `scripts/revisar_enlaces.py` corre cada día en GitHub Actions. Revisa una parte de las guías, con pausas, y guarda en `enlaces.json` la última fecha en que abrió cada una. Si un sitio rechaza la revisión, deja de consultarlo.
 
+El portal del IMSS rechaza a GitHub. `scripts/revisar_imss.js` lee desde un navegador su lista y sus categorías los lunes, y los demás días los archivos de 12 guías, con 11 segundos o más entre consultas y sin descargar los PDF. Se detiene en el primer rechazo. `scripts/aplicar_imss.py` guarda el resultado con las mismas reglas.
+
 Para probar los cambios: `python3 -m unittest discover -s scripts`.
 
 ## Qué cambió entre versiones
