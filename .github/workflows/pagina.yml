@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - run: mkdir _site && cp index.html *.json _site/
+      - run: mkdir _site && cp -r index.html *.json idx _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
