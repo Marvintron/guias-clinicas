@@ -7,6 +7,7 @@
 Escribe enlaces.json:
   ok       guía -> última fecha en que abrieron todos sus archivos
   mal      guía -> fecha en que el sitio respondió que un archivo ya no existe
+  com      complemento (el PDF al que lleva un código QR) -> fecha en que dejó de abrir
   fuentes  resultado de la última revisión de cada sitio
 y en listas.json, `firmas`: el tamaño de los archivos de cada guía, o las secciones
 que tiene en el catálogo. Si la firma cambia en dos revisiones seguidas, el documento
@@ -22,6 +23,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 
@@ -128,6 +130,27 @@ def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep
     return nuevas, cambiadas
 
 
+def revisar_complementos(docs, estado, hoy, abrir=abrir, dormir=time.sleep):
+    """Los PDF de PRONAM a los que llevan los códigos QR de sus documentos."""
+    nuevas, mal, (_, base, pausa, _) = [], estado.setdefault('com', {}), FUENTES['p']
+    if estado['fuentes'].get('p', {}).get('estado') != 'completa':
+        return nuevas
+    for titulo, url in [(d[0], d[6]) for d in docs if d[6].startswith(base) and d[6].endswith('.pdf')]:
+        try:
+            abre = abrir(urllib.parse.quote(url, safe=':/%'), True)
+        except (Rechazo, SinRespuesta) as e:
+            print(f'Complementos: no se pudo comprobar ({e})')
+            break
+        if abre:
+            mal.pop(url, None)
+        else:
+            if url not in mal:
+                nuevas.append(titulo)
+            mal[url] = hoy
+        dormir(pausa)
+    return nuevas
+
+
 def aplicar(lectura, guias, estado, hoy, firmas):
     """Revisión hecha aparte: {"src":"i","ok":{guía: firma},"mal":[guía],"estado":"completa"}."""
     por_id, nuevas, cambiadas = {g['id']: g for g in guias}, [], []
@@ -156,6 +179,7 @@ def main():
         nuevas, cambiadas = aplicar(json.load(open(args.lectura, encoding='utf-8')), guias, estado, hoy, firmas)
     else:
         nuevas, cambiadas = revisar(guias, estado, hoy, args.reintentar, firmas=firmas)
+        nuevas += revisar_complementos(H.leer('complementos.json', {'d': []})['d'], estado, hoy)
     H.anotar(hist, cambiadas, hoy)
     H.avisar(cambiadas)
     for nombre, datos in (('enlaces.json', estado), ('listas.json', listas), ('historial.json', hist)):

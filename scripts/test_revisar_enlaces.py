@@ -76,6 +76,21 @@ class Revision(unittest.TestCase):
         lectura = {'src': 'i', 'ok': {}, 'mal': ['1'], 'estado': 'completa'}
         self.assertEqual(r.aplicar(lectura, GUIAS, e, '2026-01-03', firmas)[0], ['C'])
 
+    def test_complementos_solo_pdf_de_pronam(self):
+        base, e, vistos = r.FUENTES['p'][1], nuevo(), []
+        docs = [[t, '', '', '', 0, 0, u, '', ''] for t, u in (('A', base + 'niñas.pdf'), ('B', base + 'video.mp4'), ('C', 'https://otro.org/x.pdf'), ('D', ''))]
+
+        def abrir(u, pdf):
+            vistos.append(u)
+            return len(vistos) > 2 and '10'
+        ver = lambda dia: r.revisar_complementos(docs, e, dia, abrir=abrir, dormir=lambda s: None)
+        self.assertEqual(ver('2026-01-01'), [])  # PRONAM no respondió: no se consulta
+        e['fuentes']['p'] = {'estado': 'completa'}
+        self.assertEqual((ver('2026-01-02'), e['com']), (['A'], {base + 'niñas.pdf': '2026-01-02'}))
+        self.assertEqual(ver('2026-01-03'), [])
+        self.assertEqual((ver('2026-01-04'), e['com']), ([], {}))
+        self.assertEqual(set(vistos), {base + 'ni%C3%B1as.pdf'})
+
 
 if __name__ == '__main__':
     unittest.main()
