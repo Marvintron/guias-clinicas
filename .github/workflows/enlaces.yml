@@ -24,8 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 -m unittest discover -s scripts
-      # Las listas se comparan solo cuando alguien lo pide. La revisión diaria es de enlaces.
-      - if: inputs.que == 'todo' || inputs.que == 'listas'
+      # Cada día: primero las listas oficiales y después los enlaces.
+      - if: inputs.que != 'enlaces'
         run: python3 scripts/revisar_listas.py
       - if: inputs.que != 'listas'
         run: python3 scripts/revisar_enlaces.py ${{ inputs.reintentar && '--reintentar' || '' }}
