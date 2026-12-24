@@ -1,0 +1,342 @@
+{
+ "rev": "2026-12-24",
+ "g": [
+  {
+   "h": "Corazón y cerebro: American Heart Association",
+   "p": "En inglés, se leen gratis y sin cuenta.",
+   "v": [
+    {
+     "k": "Hipertensión",
+     "t": "2025 Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults",
+     "o": "AHA, ACC y otras 11 sociedades",
+     "y": 2025,
+     "u": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356",
+     "mx": [
+      "p1"
+     ],
+     "r": [
+      "Considera hipertensión desde 130/80 mm Hg y la divide en dos etapas. La segunda empieza en 140/90.",
+      "La meta general en adultos es menos de 130/80, con excepciones como el embarazo.",
+      "Si la presión está entre 130/80 y 140/90, la decisión de dar medicamento depende del riesgo cardiovascular y de enfermedades como diabetes o daño renal.",
+      "Con riesgo bajo, primero se prueban cambios en el estilo de vida por 3 a 6 meses.",
+      "Apoya medir en casa con técnica correcta, y no confiar en relojes ni aparatos sin brazalete."
+     ]
+    },
+    {
+     "k": "Infarto cerebral",
+     "t": "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+     "o": "AHA y American Stroke Association",
+     "y": 2026,
+     "u": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+     "r": [
+      "Cubre desde el traslado en ambulancia hasta los primeros cuidados en el hospital.",
+      "Pide una imagen cerebral en los primeros 25 minutos tras la llegada.",
+      "La trombólisis va hasta 4.5 horas desde el inicio. En casos elegidos por imagen, la ventana puede ser mayor.",
+      "La trombectomía llega hasta 24 horas en pacientes seleccionados.",
+      "Por primera vez incluye recomendaciones para niñas, niños y adolescentes."
+     ],
+     "mx": [
+      "n3028",
+      "n3051"
+     ]
+    },
+    {
+     "k": "Hemorragia cerebral",
+     "t": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage",
+     "o": "AHA y American Stroke Association",
+     "y": 2026,
+     "u": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541",
+     "r": [
+      "Se publicó el 17 de diciembre de 2026 y sustituye a la de 2022.",
+      "Propone un «código» hospitalario con tiempos fijos: imagen en 25 minutos, y en la primera hora control de presión, reversión de anticoagulantes si aplica y consulta con neurocirugía.",
+      "Da metas de presión para las primeras horas y para el largo plazo.",
+      "Precisa en quién considerar cirugía de mínima invasión.",
+      "Sugiere iniciar rehabilitación entre las 24 y 48 horas si la persona está estable."
+     ],
+     "mx": [
+      "n3051"
+     ]
+    },
+    {
+     "k": "Infarto y angina inestable",
+     "t": "2025 Guideline for the Management of Patients With Acute Coronary Syndromes",
+     "o": "ACC, AHA, ACEP, NAEMSP y SCAI",
+     "y": 2025,
+     "u": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309",
+     "r": [
+      "Reúne en un solo documento el infarto con y sin elevación del ST.",
+      "Por lo general, el doble antiagregante se mantiene al menos 12 meses. Describe opciones si hay riesgo de sangrado.",
+      "Recomienda estatina de alta intensidad para todos, y agregar otro fármaco si el colesterol LDL sigue en 70 mg/dl o más.",
+      "Prefiere el acceso por la muñeca para el cateterismo.",
+      "Recomienda tratar todas las lesiones importantes, no solo la causante. En choque cardiogénico, al inicio solo la causante."
+     ],
+     "mx": [
+      "n3053",
+      "n3034",
+      "85469"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Diabetes: American Diabetes Association",
+   "p": "Standards of Care in Diabetes 2026. En inglés, se lee gratis y sin cuenta. Aquí solo van los capítulos con su enlace, porque la asociación pide permiso escrito para usar su texto con IA.",
+   "mxh": "Sobre diabetes en México",
+   "mx": [
+    "p2",
+    "n3027",
+    "n3049",
+    "b17"
+   ],
+   "l": [
+    [
+     "Atención y salud de la población",
+     "1. Improving Care and Promoting Health in Populations, 2026",
+     "https://doi.org/10.2337/dc26-S001"
+    ],
+    [
+     "Diagnóstico y clasificación",
+     "2. Diagnosis and Classification of Diabetes, 2026",
+     "https://doi.org/10.2337/dc26-S002"
+    ],
+    [
+     "Prevención de la diabetes y sus comorbilidades",
+     "3. Prevention or Delay of Diabetes and Associated Comorbidities, 2026",
+     "https://doi.org/10.2337/dc26-S003"
+    ],
+    [
+     "Evaluación médica completa y comorbilidades",
+     "4. Comprehensive Medical Evaluation and Assessment of Comorbidities, 2026",
+     "https://doi.org/10.2337/dc26-S004"
+    ],
+    [
+     "Hábitos de salud y bienestar",
+     "5. Facilitating Positive Health Behaviors and Well-being to Improve Health Outcomes, 2026",
+     "https://doi.org/10.2337/dc26-S005"
+    ],
+    [
+     "Metas de glucosa, hipoglucemia y crisis hiperglucémicas",
+     "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises, 2026",
+     "https://doi.org/10.2337/dc26-S006"
+    ],
+    [
+     "Tecnología para la diabetes",
+     "7. Diabetes Technology, 2026",
+     "https://doi.org/10.2337/dc26-S007"
+    ],
+    [
+     "Obesidad y manejo del peso",
+     "8. Obesity and Weight Management for the Prevention and Treatment of Diabetes, 2026",
+     "https://doi.org/10.2337/dc26-S008"
+    ],
+    [
+     "Medicamentos para controlar la glucosa",
+     "9. Pharmacologic Approaches to Glycemic Treatment, 2026",
+     "https://doi.org/10.2337/dc26-S009"
+    ],
+    [
+     "Enfermedad cardiovascular y riesgo",
+     "10. Cardiovascular Disease and Risk Management, 2026",
+     "https://doi.org/10.2337/dc26-S010"
+    ],
+    [
+     "Enfermedad renal crónica y riesgo",
+     "11. Chronic Kidney Disease and Risk Management, 2026",
+     "https://doi.org/10.2337/dc26-S011"
+    ],
+    [
+     "Retina, nervios y cuidado de los pies",
+     "12. Retinopathy, Neuropathy, and Foot Care, 2026",
+     "https://doi.org/10.2337/dc26-S012"
+    ],
+    [
+     "Personas mayores",
+     "13. Older Adults, 2026",
+     "https://doi.org/10.2337/dc26-S013"
+    ],
+    [
+     "Niñas, niños y adolescentes",
+     "14. Children and Adolescents, 2026",
+     "https://doi.org/10.2337/dc26-S014"
+    ],
+    [
+     "Diabetes en el embarazo",
+     "15. Management of Diabetes in Pregnancy, 2026",
+     "https://doi.org/10.2337/dc26-S015"
+    ],
+    [
+     "Atención en el hospital",
+     "16. Diabetes Care in the Hospital, 2026",
+     "https://doi.org/10.2337/dc26-S016"
+    ],
+    [
+     "Defensa de derechos y políticas",
+     "17. Diabetes Advocacy, 2026",
+     "https://doi.org/10.2337/dc26-S017"
+    ]
+   ]
+  },
+  {
+   "h": "Cáncer: NCCN, versiones en español",
+   "p": "Son gratuitas, pero piden crear una cuenta en NCCN. Solo van los enlaces, porque sus condiciones no permiten usar el contenido con IA. La traducción puede ir atrás de la versión en inglés: revisa la vigente antes de decidir.",
+   "ex": [
+    [
+     "Versiones vigentes en inglés",
+     "https://www.nccn.org/guidelines/category_1"
+    ],
+    [
+     "Todas las traducciones",
+     "https://www.nccn.org/global/what-we-do/clinical-guidelines-translations"
+    ]
+   ],
+   "l": [
+    [
+     "Mama",
+     "Breast Cancer, versión 4.2026",
+     "https://www.nccn.org/professionals/physician_gls/pdf/breast-spanish.pdf"
+    ],
+    [
+     "Próstata",
+     "Prostate Cancer, versión 5.2026, Latinoamérica",
+     "https://www.nccn.org/professionals/physician_gls/pdf/prostate_spanish.pdf"
+    ],
+    [
+     "Estómago",
+     "Gastric Cancer, versión 3.2026",
+     "https://www.nccn.org/professionals/physician_gls/pdf/gastric-spanish.pdf"
+    ],
+    [
+     "Esófago y unión esofagogástrica",
+     "Esophageal and Esophagogastric Junction Cancers, versión 3.2026",
+     "https://www.nccn.org/professionals/physician_gls/pdf/esophageal-spanish.pdf"
+    ],
+    [
+     "Mieloma múltiple",
+     "Multiple Myeloma, versión 1.2027, Latinoamérica",
+     "https://www.nccn.org/professionals/physician_gls/pdf/myeloma-spanish-latin-america.pdf"
+    ],
+    [
+     "Cabeza y cuello",
+     "Head and Neck Cancers, versión 4.2024",
+     "https://www.nccn.org/professionals/physician_gls/pdf/head-and-neck-spanish.pdf"
+    ],
+    [
+     "Hígado",
+     "Hepatocellular Carcinoma, versión 2.2024",
+     "https://www.nccn.org/professionals/physician_gls/pdf/hcc_spanish.pdf"
+    ],
+    [
+     "Melanoma de la piel",
+     "Melanoma: Cutaneous, versión 2.2024",
+     "https://www.nccn.org/professionals/physician_gls/pdf/cutaneous_melanoma-spanish.pdf"
+    ],
+    [
+     "Pulmón, células no pequeñas",
+     "Non-Small Cell Lung Cancer, versión 7.2024",
+     "https://www.nccn.org/professionals/physician_gls/pdf/nscl-spanish.pdf"
+    ],
+    [
+     "Pulmón, células pequeñas",
+     "Small Cell Lung Cancer, versión 3.2024",
+     "https://www.nccn.org/professionals/physician_gls/pdf/sclc_spanish.pdf"
+    ],
+    [
+     "Ovario, trompas y peritoneo",
+     "Ovarian Cancer/Fallopian Tube Cancer/Primary Peritoneal Cancer, versión 2.2023",
+     "https://www.nccn.org/professionals/physician_gls/pdf/ovarian-spanish.pdf"
+    ],
+    [
+     "Leucemia linfoblástica en pediatría",
+     "Pediatric Acute Lymphoblastic Leukemia, versión 2.2023",
+     "https://www.nccn.org/professionals/physician_gls/pdf/ped_all-spanish.pdf"
+    ],
+    [
+     "Leucemia mieloide aguda",
+     "Acute Myeloid Leukemia, versión 3.2023, Latinoamérica",
+     "https://www.nccn.org/professionals/physician_gls/pdf/aml-spanish.pdf"
+    ],
+    [
+     "Leucemia linfocítica crónica",
+     "Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma, versión 3.2023",
+     "https://www.nccn.org/professionals/physician_gls/pdf/cll-spanish.pdf"
+    ],
+    [
+     "Linfoma de Hodgkin",
+     "Hodgkin Lymphoma, versión 1.2023",
+     "https://www.nccn.org/professionals/physician_gls/pdf/hodgkins-spanish.pdf"
+    ],
+    [
+     "Macroglobulinemia de Waldenström",
+     "Waldenström Macroglobulinemia, versión 1.2023",
+     "https://www.nccn.org/professionals/physician_gls/pdf/waldenstroms-spanish.pdf"
+    ]
+   ]
+  },
+  {
+   "h": "Cáncer: ESMO, sociedad europea",
+   "p": "En inglés. Cada enlace abre la lista de guías de ese grupo de tumores en el sitio de ESMO. Solo van los enlaces, sin resumen.",
+   "l": [
+    [
+     "Mama",
+     "Breast Cancer",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-breast-cancer"
+    ],
+    [
+     "Digestivo",
+     "Gastrointestinal Cancers",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-gastrointestinal-cancers"
+    ],
+    [
+     "Pulmón y tórax",
+     "Lung and Chest Tumours",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-lung-and-chest-tumours"
+    ],
+    [
+     "Riñón, vejiga, próstata y testículo",
+     "Genitourinary Cancers",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-genitourinary-cancers"
+    ],
+    [
+     "Ginecológico",
+     "Gynaecological Cancers",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-gynaecological-cancers"
+    ],
+    [
+     "Sangre y linfa",
+     "Haematological Malignancies",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-haematological-malignancies"
+    ],
+    [
+     "Cabeza y cuello",
+     "Head and Neck Cancers",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-head-and-neck-cancers"
+    ],
+    [
+     "Cerebro",
+     "Neuro-Oncology",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-neuro-oncology"
+    ],
+    [
+     "Endocrino y neuroendocrino",
+     "Endocrine and Neuroendocrine Cancers",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-endocrine-and-neuroendocrine-cancers"
+    ],
+    [
+     "Sarcoma y GIST",
+     "Sarcoma and GIST",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-sarcoma-and-gist"
+    ],
+    [
+     "Origen desconocido",
+     "Cancers of Unknown Primary Site",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-cancers-of-unknown-primary-site"
+    ],
+    [
+     "Cuidados de apoyo y paliativos",
+     "Supportive and Palliative Care",
+     "https://www.esmo.org/guidelines/esmo-clinical-practice-guidelines-supportive-and-palliative-care"
+    ]
+   ]
+  }
+ ]
+}

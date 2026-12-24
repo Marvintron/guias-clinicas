@@ -21,6 +21,8 @@ Este es un sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Sec
 - [Catálogo nacional de guías](https://gpc.salud.gob.mx/DDIMBE)
 - [PRONAM, Consejo de Salubridad General](https://pronamsalud.csg.gob.mx/)
 
+Referencias internacionales (pestaña aparte, no son guías mexicanas): American Heart Association, American Diabetes Association, NCCN y ESMO. Se enlaza a sus documentos, sin copiarlos.
+
 Los documentos pertenecen a sus instituciones.
 
 ## Revisión de enlaces
