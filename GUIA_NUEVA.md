@@ -88,6 +88,6 @@ python3 -m unittest discover -s scripts
 python3 pruebas/probar_busqueda.py
 ```
 
-`incorporar` no escribe nada si la ficha tiene problemas. Abrir la guía, su comparación y su escala en la página, en computadora y en teléfono. Subir la versión en `index.html` y agregar el renglón en `versiones.json`.
+`incorporar` no escribe nada si la ficha tiene problemas. También recalcula las páginas clave (`claves.json`) y quita de `comparadas.json` las comparaciones de la guía que cambió. Si la nueva convive con otra vigente del mismo tema, se puede escribir otra comparación ahí. Abrir la guía, su comparación y su escala en la página, en computadora y en teléfono. Subir la versión en `index.html` y agregar el renglón en `versiones.json`.
 
 Todo lo que se escribe así aparece como hecho con IA y sin revisión médica. Las calculadoras conservan esa marca hasta que un médico las compare con el documento oficial.

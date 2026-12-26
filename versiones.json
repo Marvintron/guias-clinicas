@@ -1,5 +1,18 @@
 [
  {
+  "v": "1.30",
+  "d": "2026-12-26",
+  "h": "14:22",
+  "c": [
+   "Las calculadoras siguen activas y ya hay una pantalla para que un médico las revise: cada tabla junto a su página original, con «Está bien» o «Tiene un error». Está en «Escalas».",
+   "«Cuándo referir» junta por tema los criterios para enviar u hospitalizar de 420 guías, con el enlace a su página.",
+   "Cada guía tiene «Ir directo a»: diagnóstico, tratamiento, referencia, algoritmos y medicamentos, en la página exacta.",
+   "«Mis guías» muestra en una sola pantalla el resumen, las escalas y las páginas clave, y la lista se puede compartir con un enlace.",
+   "Diez temas tienen dos guías vigentes a la vez: ahora se puede ver en qué se distinguen, por ejemplo en diabetes, hipertensión y pancreatitis.",
+   "Si la búsqueda no trae lo que necesitas, «Avísanos» abre un formulario con lo que buscaste. Nada se envía solo."
+  ]
+ },
+ {
   "v": "1.29",
   "d": "2026-12-26",
   "h": "13:46",

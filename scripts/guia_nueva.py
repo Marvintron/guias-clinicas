@@ -34,6 +34,7 @@ import urllib.request
 
 import historial as H
 import indice
+from claves import claves
 from indice import plano, sin_acentos
 
 AGENTE = 'revision-de-enlaces-de-guias/1.0'
@@ -776,6 +777,15 @@ def incorporar(f, pags, raiz=None, antes=None, otras=None):
     (raiz / 'fechas.json').write_text(json.dumps(fechas, ensure_ascii=False, indent=0), 'utf-8')
     poner_escalas(escalas, f, guias)
     pon('escalas.json', escalas)
+    if e['s'] != 'n':
+        kp = lee('claves.json')
+        kp.pop(e['id'], None)
+        if k := claves(pags):
+            kp[e['id']] = k
+        pon('claves.json', kp)
+    # Una comparación entre vigentes deja de valer si uno de los dos documentos cambió o fue reemplazado.
+    fuera = set(f['reemplaza']) | ({e['id']} if e['id'] in f['cambios'] else set())
+    pon('comparadas.json', [x for x in lee('comparadas.json') if not fuera & {x['a'], x['b']}])
     pon('guias.json', guias)
     indexar(raiz, guias.index(e), pags, principal(e) if e['s'] != 'n' else 0, otras)
     return e

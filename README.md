@@ -47,6 +47,16 @@ Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo
 
 `cambios_guias.json` compara cada guía anterior con la que la sustituye: tema, qué decía, qué dice ahora, por qué importa en la práctica, y la página o sección de cada documento. Las comparaciones están hechas con IA, sin revisión médica, y no copian dosis ni puntos de corte.
 
+## Páginas clave y comparación entre vigentes
+
+`claves.json` dice en qué página empieza el diagnóstico, el tratamiento, la referencia, los algoritmos y los medicamentos de cada documento. Lo calcula `scripts/claves.py` a partir del índice del PDF, y solo guarda una página si el título está de verdad en ella.
+
+`comparadas.json` tiene los temas con dos guías vigentes a la vez y en qué se distinguen, con las páginas de las dos. Las escribe una IA sin revisión médica y no copian dosis ni puntos de corte. Cuando una de las dos se reemplaza o cambia, `guia_nueva.py incorporar` quita la comparación, porque deja de valer.
+
+## Revisión médica de las calculadoras
+
+`#revision` muestra cada tabla junto al enlace a su página original. Lo que el médico marca se guarda solo en su aparato y se envía por un formulario cuando toca «Enviar resultado». Al confirmarse, se agrega `"ok": 1` a la escala en `escalas.json` y deja de decir que no tiene revisión.
+
 ## Pruebas de la búsqueda
 
 `pruebas/busquedas.txt` tiene búsquedas reales con lo que debe salir en cada una: nombres, siglas, frases comunes, faltas de ortografía, claves y escalas. `pruebas/probar_busqueda.py` las hace en tamaño de computadora y de celular, y corre en GitHub Actions con cada cambio.

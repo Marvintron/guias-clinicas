@@ -89,7 +89,8 @@ class Incorporar(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.raiz = pathlib.Path(t.name)
         (self.raiz / 'idx').mkdir()
-        for nombre, x in {'guias.json': GUIAS, 'escalas.json': ESCALAS, 'contenido.json': {}, 'cambios_guias.json': {}, 'resumenes.json': {}, 'fechas.json': {}}.items():
+        for nombre, x in {'guias.json': GUIAS, 'escalas.json': ESCALAS, 'contenido.json': {}, 'cambios_guias.json': {}, 'resumenes.json': {}, 'fechas.json': {},
+                          'claves.json': {'3': {'d': 9}}, 'comparadas.json': [{'a': '1', 'b': '2'}, {'a': '2', 'b': '5'}]}.items():
             (self.raiz / nombre).write_text(json.dumps(x), 'utf-8')
         indice.construir(self.raiz / 'idx', [(0, 0, 0, ['Demencia', 'Demencia leve']), (1, 0, 0, ['Caídas'])])
 
@@ -108,6 +109,9 @@ class Incorporar(unittest.TestCase):
             self.assertEqual(e['nueva']['v'][0]['mx'], [0, 3])
             self.assertNotIn('ok', e['nueva'])
             self.assertEqual(indice.donde(self.raiz / 'idx', 'demencia'), {(0, 0): [1, 2], (2, 0): [1], (2, 1): [3]})
+            # Sin índice no hay páginas clave, y la comparación con la guía reemplazada se quita.
+            self.assertEqual(self.lee('claves.json'), {})
+            self.assertEqual(self.lee('comparadas.json'), [{'a': '2', 'b': '5'}])
 
     def test_documento_que_cambio_en_su_lugar(self):
         f = ficha()
@@ -121,6 +125,7 @@ class Incorporar(unittest.TestCase):
         self.assertEqual(self.lee('guias.json')[0]['vv'], [['2026-03-01', 1]])
         self.assertNotIn('rep', self.lee('guias.json')[0])
         self.assertEqual(list(self.lee('cambios_guias.json')), ['1@2026-03-01'])
+        self.assertEqual(self.lee('comparadas.json'), [{'a': '2', 'b': '5'}])
         f['cambios'] = {}
         self.assertIn('falta qué cambió', ' '.join(n.comprobar(f, PAGS, GUIAS, ESCALAS, {}, antes=antes)))
 

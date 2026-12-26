@@ -1,0 +1,60 @@
+import json
+import pathlib
+import re
+import unittest
+
+from claves import claves
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+INDICE = '''Índice
+1. Preguntas a responder ........ 3
+2. Diagnóstico clínico .......... 4
+3. Tratamiento farmacológico .... 5
+4. Criterios de referencia ...... 6
+5. Días de incapacidad .......... 7
+6. Algoritmos ................... 8'''
+
+
+def paginas(corrido):
+    cuerpo = ['1. Preguntas a responder', '2. Diagnóstico clínico\nTexto', '3. Tratamiento farmacológico', '4. Criterios de referencia', 'Otra cosa', '6. Algoritmos']
+    return ['Portada', INDICE, *['Relleno'] * corrido, *cuerpo]
+
+
+class Claves(unittest.TestCase):
+    def test_solo_guarda_lo_que_esta_en_la_pagina(self):
+        # "Días de incapacidad" viene en el índice, pero no en su página.
+        self.assertEqual(claves(paginas(0)), {'d': 4, 't': 5, 'r': 6, 'a': 8})
+
+    def test_numeracion_corrida(self):
+        self.assertEqual(claves(paginas(2)), {'d': 6, 't': 7, 'r': 8, 'a': 10})
+
+    def test_sin_indice(self):
+        self.assertEqual(claves(['Diagnóstico', 'Tratamiento']), {})
+
+
+class Datos(unittest.TestCase):
+    def setUp(self):
+        self.lee = lambda n: json.loads((REPO / n).read_text('utf-8'))
+        self.guias = {g['id']: g for g in self.lee('guias.json')}
+
+    def test_claves_publicadas(self):
+        for i, k in self.lee('claves.json').items():
+            self.assertIn(i, self.guias)
+            self.assertLessEqual(set(k), set('riamcsdt'), i)
+            self.assertTrue(all(isinstance(p, int) and p > 0 for p in k.values()), i)
+
+    def test_comparaciones_publicadas(self):
+        for p in self.lee('comparadas.json'):
+            for i in (p['a'], p['b']):
+                self.assertIn(i, self.guias)
+                self.assertNotIn('rep', self.guias[i], p['t'])
+            for tema, a, b, practica, ra, rb in p['x']:
+                self.assertTrue(tema and a and b, p['t'])
+                self.assertFalse(re.search(r'\d\s*(mg|mcg|µg|ml|g|UI)\b', a + b + practica), tema)
+                for ref, i in ((ra, p['a']), (rb, p['b'])):
+                    catalogo = self.guias[i]['s'] == 'n'
+                    self.assertTrue(all(isinstance(r, list) if catalogo else isinstance(r, int) for r in ref), tema)
+
+
+if __name__ == '__main__':
+    unittest.main()
