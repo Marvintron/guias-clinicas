@@ -45,6 +45,21 @@ class Textos(unittest.TestCase):
         t.revisar(t.secciones(CONTENIDO, GUIAS), {}, 'd', abrir=no, dormir=lambda s: None)
         self.assertEqual(len(n), 1)
 
+    def test_solo_tres_fallas_seguidas_detienen(self):
+        def correr(malas):
+            n = []
+
+            def leer(s):
+                n.append(s)
+                if len(n) in malas:
+                    raise t.SinRespuesta('certificado vencido')
+                return P.format(s)
+            todas = {str(k): (GUIAS[0], 'x', 'evidencias') for k in range(20)}
+            t.revisar(todas, {}, '2027-01-01', abrir=leer, dormir=lambda s: None)
+            return len(n)
+        self.assertEqual(correr({2, 4, 6, 8, 9}), 20)
+        self.assertEqual(correr({2, 4, 5, 6}), 6)
+
     def test_primero_las_atrasadas(self):
         n = []
         x = {'11': ['a', '2027-01-05'], '12': ['a', '2027-01-01'], '13': ['a', '2027-01-04'], '14': ['a', '2027-01-05', 'b']}

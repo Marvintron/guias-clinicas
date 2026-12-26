@@ -68,13 +68,14 @@ def revisar(todas, textos, hoy, abrir=abrir, dormir=time.sleep, tope=POR_DIA):
             break
         except SinRespuesta as e:
             print(f'Textos del catálogo: no se pudo leer {n} ({e})')
-            fallas += 1
+            fallas += 1  # el certificado del sitio falla a ratos: solo tres seguidas detienen la revisión
             if fallas == 3:
                 break
             dormir(60)
             continue
         finally:
             dormir(PAUSA)
+        fallas = 0
         if not nueva:
             continue
         leidas += 1
