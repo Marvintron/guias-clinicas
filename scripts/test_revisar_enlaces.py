@@ -24,6 +24,13 @@ class Revision(unittest.TestCase):
         self.assertEqual(e['mal'], {'p1': '2026-01-02'})
         self.assertEqual(self.correr(lambda u, pdf: not u.endswith('b.pdf'), e), [])
 
+    def test_lo_que_se_revisa_aparte_no_se_consulta(self):
+        e, pedidas = nuevo(), []
+        e['fuentes']['i'] = {'d': '2026-01-01', 'estado': 'completa', 'n': 1}
+        self.correr(lambda u, pdf: pedidas.append(u) or '10', e, aparte=('i',))
+        self.assertFalse([u for u in pedidas if 'imss.gob' in u])
+        self.assertEqual(e['fuentes']['i'], {'d': '2026-01-01', 'estado': 'completa', 'n': 1})
+
     def test_rechazo_se_detiene_y_no_se_repite(self):
         e, pedidas = nuevo(), []
 

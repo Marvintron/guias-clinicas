@@ -13,6 +13,9 @@ y en listas.json, `firmas`: el tamaño de los archivos de cada guía, o las secc
 que tiene en el catálogo. Si la firma cambia en dos revisiones seguidas, el documento
 cambió y queda anotado en historial.json.
 
+El IMSS rechaza a GitHub y se revisa aparte, desde un navegador: aquí no se consulta, para
+no insistir ni borrar el resultado de esa otra revisión.
+
 Si un sitio rechaza la consulta (403 o 429) se deja de consultar y no se vuelve
 a intentar hasta que alguien lo pida a mano con --reintentar. Un sitio que falla
 nunca cuenta como enlace roto: lo que no se pudo comprobar se queda como estaba.
@@ -104,9 +107,11 @@ def anotado(g):
     return {'tipo': 'actualizada', 'src': g['s'], 'id': g['id'], 't': g['t'], 'det': que, 'g': g['id']}
 
 
-def revisar(guias, estado, hoy, reintentar=False, abrir=insistir, dormir=time.sleep, firmas=None):
+def revisar(guias, estado, hoy, reintentar=False, abrir=insistir, dormir=time.sleep, firmas=None, aparte=()):
     nuevas, cambiadas, firmas = [], [], {} if firmas is None else firmas
     for clave, (nombre, _, pausa, tope) in FUENTES.items():
+        if clave in aparte:
+            continue
         previo = estado['fuentes'].get(clave, {})
         if previo.get('estado') == 'rechazado' and not reintentar:
             print(f'{nombre}: rechazó la revisión el {previo["d"]}; no se consulta')
@@ -190,7 +195,7 @@ def main():
     if args.lectura:
         nuevas, cambiadas = aplicar(json.load(open(args.lectura, encoding='utf-8')), guias, estado, hoy, firmas)
     else:
-        nuevas, cambiadas = revisar(guias, estado, hoy, args.reintentar, firmas=firmas)
+        nuevas, cambiadas = revisar(guias, estado, hoy, args.reintentar, firmas=firmas, aparte=() if args.reintentar else ('i',))
         nuevas += revisar_complementos(H.leer('complementos.json', {'d': []})['d'], estado, hoy)
     H.anotar(hist, cambiadas, hoy)
     H.avisar(cambiadas)
