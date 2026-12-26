@@ -71,7 +71,7 @@ class Comparacion(unittest.TestCase):
         nueva = lambda t, k, y=2026, s='n': r.anteriores({'id': 'x', 's': s, 't': t, 'k': k, 'y': y}, guias)
         self.assertEqual(nueva('Rehabilitación cardiovascular en adultos', 'SS-429-26'), {'sus': ['n2']})  # la ya reemplazada no se repite
         self.assertEqual(nueva('Tumores anexiales benignos', 'SS-511-26'), {'pos': ['3']})  # mismo número, otro alcance
-        self.assertEqual(nueva('Rehabilitación cardiovascular', 'SS-430-26'), {})  # otro número
+        self.assertEqual(nueva('Rehabilitación cardiovascular', 'SS-430-26'), {'tem': ['n2']})  # otro número: solo mismo tema
         self.assertEqual(nueva('Rehabilitación cardiovascular', 'SS-429-22', 2022), {})  # más antigua
         self.assertEqual(nueva('Guía para la atención del dolor 2026', '', s='b'), {'pos': ['b4']})
 

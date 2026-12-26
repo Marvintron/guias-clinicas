@@ -16,7 +16,7 @@ TABLA = {'pob': 'Adulto', 'it': [['Caídas previas', [['No', 0], ['Sí', 1]]], [
 
 
 def ficha():
-    return {'dia': '2026-01-02', 'reemplaza': ['1'], 'por_confirmar': ['1'], 'no_reemplaza': [],
+    return {'dia': '2026-01-02', 'nueva': True, 'reemplaza': ['1'], 'por_confirmar': ['1'], 'no_reemplaza': [],
             'entrada': {'id': '3', 's': 'i', 't': 'Demencia en el adulto mayor', 'tp': ['cerebro'], 'p': ['may'], 'k': 'IMSS-393-24', 'y': 2024, 'f': [['GRR', '393GRR.pdf'], ['GER', '393GER_1.pdf']], 'c': []},
             'resumen': {'de': 'Detección y tratamiento.', 'dx': ['Prueba de tamizaje.'], 'tx': [], 'ref': []}, 'fechas': {'pub': '2024'},
             'cambios': {'1': {'r': 'Cambia el tamizaje.', 'i': 'El tratamiento.', 'x': [['Detección', 'c', 'Tamizaje', 'Una prueba.', 'Dos pruebas.', '', [4], [2], 1]]}},
@@ -109,6 +109,21 @@ class Incorporar(unittest.TestCase):
             self.assertEqual(self.lee('idx/dem.json')['demencia'], '0.4.1.2 2.1.3')
             self.assertEqual(self.lee('idx/_.json')['ar'], {'2': 1})
             self.assertEqual(self.lee('idx/_.json')['ok'], {'i': 3})
+
+    def test_documento_que_cambio_en_su_lugar(self):
+        f = ficha()
+        f.update(nueva=False, reemplaza=[], por_confirmar=[], entrada={**GUIAS[0]}, dia='2026-03-01')
+        f['cambios'] = {'1': f['cambios']['1']}
+        f['escalas'] = {'menciona': {}, 'tablas': [], 'sin_tabla': 'prueba'}
+        antes = {'1': ['a', 'b', 'c', 'd']}
+        self.assertEqual(n.comprobar(f, PAGS, GUIAS, ESCALAS, {}, antes=antes), [])
+        for _ in range(2):
+            n.incorporar(copy.deepcopy(f), PAGS, self.raiz, antes)
+        self.assertEqual(self.lee('guias.json')[0]['vv'], [['2026-03-01', 1]])
+        self.assertNotIn('rep', self.lee('guias.json')[0])
+        self.assertEqual(list(self.lee('cambios_guias.json')), ['1@2026-03-01'])
+        f['cambios'] = {}
+        self.assertIn('falta qué cambió', ' '.join(n.comprobar(f, PAGS, GUIAS, ESCALAS, {}, antes=antes)))
 
     def test_con_problemas_no_escribe(self):
         f = ficha()

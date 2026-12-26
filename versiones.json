@@ -1,5 +1,18 @@
 [
  {
+  "v": "1.28",
+  "d": "2026-12-26",
+  "h": "12:15",
+  "c": [
+   "La página ya funciona sin internet después de abrirla una vez, y se puede agregar a la pantalla de inicio. Sin conexión sirven la búsqueda por título y tema, los resúmenes y las calculadoras.",
+   "Las calculadoras tienen un botón para copiar el resultado y pegarlo en la nota, sin datos del paciente.",
+   "«Cambios» muestra cuántas guías cambiaron desde la última vez que lo abriste en este aparato.",
+   "La búsqueda dentro de las guías ya lee 270 páginas que son solo imagen. Tres guías escaneadas del IMSS ahora también se buscan por dentro.",
+   "Cada día se revisa si cambió la redacción de las recomendaciones del catálogo nacional.",
+   "Si un documento cambia sin cambiar de clave, se puede ver qué cambió."
+  ]
+ },
+ {
   "v": "1.27",
   "d": "2026-12-26",
   "h": "11:54",

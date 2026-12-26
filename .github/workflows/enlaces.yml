@@ -29,11 +29,14 @@ jobs:
         run: python3 scripts/revisar_listas.py
       - if: inputs.que != 'listas'
         run: python3 scripts/revisar_enlaces.py ${{ inputs.reintentar && '--reintentar' || '' }}
+      # La redacción de las recomendaciones del catálogo, 62 secciones por día.
+      - if: inputs.que != 'listas'
+        run: python3 scripts/revisar_textos.py
       - name: Guardar el resultado
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add enlaces.json listas.json historial.json
+          git add enlaces.json listas.json historial.json textos.json
           git diff --cached --quiet && exit 0
           git commit -m 'Actualizar la revisión de enlaces y listas'
           git pull --rebase

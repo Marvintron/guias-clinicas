@@ -83,11 +83,13 @@ def pendientes(guias, hist):
             if g and g.get('rv', '') >= revision['d']:
                 continue
             p = salida.setdefault(i, {'id': i, 'src': todas[i]['s'], 'k': todas[i].get('k', ''), 't': todas[i]['t'], 'desde': revision['d'],
-                                      'nueva': g is None, 'que': [], 'sus': [], 'pos': []})
+                                      'nueva': g is None, 'que': [], 'sus': [], 'pos': [], 'secs': []})
             p['hasta'] = revision['d']
             p['que'].append(c['tipo'] + (': ' + c['det'] if c.get('det') else ''))
-            for lista in ('sus', 'pos'):
-                p[lista] += [x for x in c.get(lista, []) if x not in p[lista]]
+            p['sus'] += [x for x in c.get('sus', []) if x not in p['sus']]
+            # Las dudosas y las del mismo tema: hay que leerlas para decidir.
+            p['pos'] += [x for x in c.get('pos', []) + c.get('tem', []) if x not in p['pos']]
+            p['secs'] += [x for x in c.get('secs', []) if x not in p['secs']]
     return list(salida.values())
 
 
@@ -399,24 +401,37 @@ def traer(i, d):
     return pags
 
 
+def cuerpo(h):
+    """(pregunta oficial, texto) de una sección, solo con párrafos, listas y el grado de cada recomendación."""
+    titulo = re.search(r'<h2>(.*?)</h2>', h, re.S)
+    limpio = lambda x: html.escape(re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip())
+    partes = []
+    for m in re.finditer(r'<div class="separador">(.*?)</div>|<(p|li|a)\b[^>]*>(.*?)(?=</p>|</li>|</a>\s*<|<p\b|<li\b|<div|<hr|$)', h[titulo.end() if titulo else 0:], re.S):
+        x = limpio(m[1] or m[3] or '')
+        if x:
+            partes.append(f'<p class="g">{x}</p>' if m[1] else f'<{m[2]}>{x}</{m[2]}>' if m[2] != 'a' else f'<p>{x}</p>')
+    return limpio(re.split(r'<br', titulo[1], flags=re.I)[0]) if titulo else '', ''.join(partes)
+
+
 def copia(d):
     """Guarda en un PDF las secciones y figuras ya bajadas de una guía del catálogo."""
     f = json.loads((d / 'ficha.json').read_text('utf-8'))
     e, c, h = f['entrada'], f.get('contenido'), html.escape
     if not c:
         raise NoSePuede('esta guía ya es un PDF: está en ' + str(d / 'pdf'))
-    leer = lambda n: ''.join(f'<p>{h(x)}</p>' for x in texto_seccion((d / 'sec' / f'{n}.html').read_text('utf-8', 'replace')).split('\n') if x.strip())
+    leer = lambda n: cuerpo((d / 'sec' / f'{n}.html').read_text('utf-8', 'replace'))
     p = [f'<h1>{h(e["t"])}</h1><p>{h(e["k"])}. Copia de consulta hecha el {H.hoy()} de {NAC}DDIMBE/ContenidoGuia?DocumentoID={e["id"][1:]}. Vale lo que diga la página oficial.</p>']
     for t, qs in c['sec']:
         p.append(f'<h2>{h(t)}</h2>')
         for q in qs:
-            p += [f'<h3>{h(q[0])}</h3>', *(f'<h4>{SECCIONES[k]}</h4>{leer(n)}' for k, n in enumerate(q[1:5]) if n)]
+            partes = [(SECCIONES[k], *leer(n)) for k, n in enumerate(q[1:5]) if n]
+            p += [f'<h3>{h(q[0])}</h3><p class="o">{partes[0][1]}</p>', *(f'<h4>{t}</h4>{x}' for t, _, x in partes)]
     for clase, t in (('dia', 'Algoritmos'), ('cua', 'Cuadros y figuras'), ('med', 'Medicamentos')):
         if c.get(clase):
             p.append(f'<h2>{t}</h2>')
         for x in c.get(clase, []):
-            p.append(f'<h3>{h(x[0])}</h3>' + (leer(x[1]) if isinstance(x[1], int) else f'<img src="img/{h(x[1].rsplit("/", 1)[-1])}">'))
-    estilo = 'body{font:11pt sans-serif;line-height:1.4}img{max-width:100%;max-height:24cm}h2:not(:first-of-type){break-before:page}h3,h4{break-after:avoid}'
+            p.append(f'<h3>{h(x[0])}</h3>' + (leer(x[1])[1] if isinstance(x[1], int) else f'<img src="img/{h(x[1].rsplit("/", 1)[-1])}">'))
+    estilo = 'body{font:11pt sans-serif;line-height:1.4}img{max-width:100%;max-height:24cm}h2:not(:first-of-type){break-before:page}h3,h4,.g{break-after:avoid}.g{font-weight:bold;margin:1em 0 0}.g+p{margin-top:.2em}li{margin-left:1.5em}.o{font-size:9pt;color:#555}'
     pagina, pdf = d / 'copia.html', d / (re.sub(r'[^A-Za-z0-9-]+', '_', e['k'] + ' ' + plano(e['t']))[:90] + '.pdf')
     pagina.write_text(f'<!doctype html><html lang="es"><meta charset="utf-8"><title>{h(e["t"])}</title><style>{estilo}</style><body>{"".join(p)}', 'utf-8')
     chrome = next((x for x in ('google-chrome', 'chromium') if shutil.which(x)), None)
@@ -582,7 +597,7 @@ def comprobar(f, pags, guias, escalas, contenido, cambios=None, antes=None):
         # Si el catálogo cambia una guía, las comparaciones que ya la citan tienen que seguir abriendo.
         hay = {n for _, qs in c['sec'] for q in qs for n in q[1:5]} | {x[1] for k in ('dia', 'cua', 'med') for x in c.get(k, [])}
         for i, x in (cambios or {}).items():
-            if por_id[i].get('rep') == e['id'] and i not in f['cambios']:
+            if (i.startswith(e['id'] + '@') or por_id.get(i, {}).get('rep') == e['id']) and i not in f['cambios']:
                 mal += [f'la comparación con {i} cita una sección que ya no existe: {n}' for y in x['x'] for _, n in y[7] if n not in hay]
     dudosas = set(f['por_confirmar']) - set(f['reemplaza']) - set(f['no_reemplaza'])
     if dudosas:
@@ -592,8 +607,10 @@ def comprobar(f, pags, guias, escalas, contenido, cambios=None, antes=None):
             mal.append(f'reemplaza a una guía que no existe: {i}')
         elif i not in f['cambios']:
             mal.append(f'falta qué cambió respecto a {i}')
+    if not f['nueva'] and (antes or {}).get(e['id']) and e['id'] not in f['cambios']:
+        mal.append('hay copia de la versión anterior: falta qué cambió, o quitar DIR/antes si es el mismo documento')
     for i, x in f['cambios'].items():
-        if i not in f['reemplaza']:
+        if i not in f['reemplaza'] and (i != e['id'] or f['nueva']):
             mal.append(f'cambios de una guía que no se reemplaza: {i}')
             continue
         if not x.get('r') or not x.get('i') or not x.get('x'):
@@ -754,19 +771,24 @@ def incorporar(f, pags, raiz=None, antes=None):
         # Siempre al final: el índice de palabras usa la posición de cada guía.
         guias.append(e)
         por_id[e['id']] = e
-    cambios = lee('cambios_guias.json')
+    cambios, viejo = lee('cambios_guias.json'), dict(cont)
     if e['s'] == 'n':
         cont[e['id'][1:]] = f['contenido']
         pon('contenido.json', cont)
+    comparada = lambda x, o: {'r': x['r'], 'i': x['i'], 'f': H.hoy(), 'x': [
+        [y[2], y[1], y[0], y[3], y[4], y[5], referencias(y[6], o, None, viejo.get(o['id'][1:]))[0], referencias(y[7], e, pags, f.get('contenido'))[0], *([1] if len(y) > 8 and y[8] else [])]
+        for y in x['x']]}
+    if e['id'] in f['cambios']:
+        # El documento cambió en su lugar: se compara con la copia guardada de su versión anterior.
+        cambios[f'{e["id"]}@{f["dia"]}'] = comparada(f['cambios'][e['id']], e)
+        e['vv'] = [*(v for v in e.get('vv', []) if v[0] != f['dia']), [f['dia'], len(f['cambios'][e['id']]['x'])]]
     for i in f['reemplaza']:
         x, o = f['cambios'][i], por_id[i]
         o['rep'], o['q'] = e['id'], len(x['x'])
         o['rel'] = [r for r in o.get('rel', []) if r != e['id']]
         if not o['rel']:
             del o['rel']
-        cambios[i] = {'r': x['r'], 'i': x['i'], 'f': H.hoy(), 'x': [
-            [y[2], y[1], y[0], y[3], y[4], y[5], referencias(y[6], o, None, cont.get(i[1:]))[0], referencias(y[7], e, pags, f.get('contenido'))[0], *([1] if len(y) > 8 and y[8] else [])]
-            for y in x['x']]}
+        cambios[i] = comparada(x, o)
     pon('cambios_guias.json', cambios)
     resumenes = lee('resumenes.json')
     resumenes[e['id']] = {k: v for k, v in f['resumen'].items() if v}

@@ -55,5 +55,5 @@ def avisar(cambios, guias=()):
     with open(RAIZ / 'cambios.txt', 'a', encoding='utf-8') as f:
         for c in cambios:
             f.write(f"- {TIPO[c['tipo']]}, {NOMBRE[c['src']]}: {c['t']}" + (f" ({c['det']})" if c.get('det') else '') + '\n')
-            for que, lista in (('Reemplaza a', c.get('sus', [])), ('Puede reemplazar a, falta confirmarlo:', c.get('pos', []))):
+            for que, lista in (('Reemplaza a', c.get('sus', [])), ('Puede reemplazar a, falta confirmarlo:', c.get('pos', [])), ('Del mismo tema, hay que ver si la reemplaza:', c.get('tem', []))):
                 f.writelines(f'  {que} {nombre(i)}\n' for i in lista if i in por_id)

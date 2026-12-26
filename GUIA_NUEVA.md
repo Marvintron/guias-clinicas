@@ -48,7 +48,7 @@ Las copias nuevas van a la carpeta privada, no al repositorio. Una versión nuev
 
 ## 4. Decidir si reemplaza a otra
 
-`reemplaza` trae las que tienen la misma clave, son anteriores y tratan del mismo tema. `por_confirmar` trae las dudosas: comparar el alcance de las dos y ponerlas en `reemplaza` o en `no_reemplaza`.
+`reemplaza` trae las que tienen la misma clave, son anteriores y tratan del mismo tema. `por_confirmar` trae las dudosas y las que solo coinciden en el tema, como un PRONAM y una guía del IMSS con otra clave: comparar el alcance de las dos y ponerlas en `reemplaza` o en `no_reemplaza`.
 
 ## 5. Escribir qué cambió
 
@@ -59,6 +59,7 @@ Por cada guía reemplazada, en `cambios`:
   "x": [["Diagnóstico", "c", "tema", "antes", "ahora", "en la práctica", [23, 58], [26495, "algoritmo_1"], 1]]}
 ```
 
+- Si el documento cambió sin cambiar de clave, se compara con su versión anterior guardada: en `cambios` va su propio identificador. La página enseña las páginas de antes sin enlace, porque esa versión ya no está en línea. En el catálogo, `pendientes` dice en `secs` qué secciones cambiaron.
 - El tipo es `c` (cambió), `n` (nuevo) o `x` (ya no aparece). El 1 final marca lo más importante.
 - Van las páginas del documento anterior y luego las del nuevo. Si es del catálogo, se pone el número de sección o el nombre de la imagen.
 - Leer las dos guías. `DIR/antes.json` trae el texto de la anterior por página. Antes de escribir «nuevo» o «ya no aparece», buscar la palabra y sus sinónimos en los dos textos.

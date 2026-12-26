@@ -189,14 +189,14 @@ def tema(t):
 
 
 def anteriores(ficha, guias):
-    """Guías a las que una nueva reemplaza (sus) o puede reemplazar (pos).
+    """Guías a las que una nueva reemplaza (sus), puede reemplazar (pos) o que tratan del mismo tema (tem).
 
     El catálogo conserva el número de una guía cuando la actualiza: IMSS-028-22 es la versión
     2022 de IMSS-028-08. Pero a veces usa el mismo número con otro alcance, así que solo se da
     por reemplazada si además coincide el tema. Lo dudoso queda como posible, para revisarlo.
     """
     numero = lambda g: (re.search(r'-(\d+)-\d\d$', g.get('k') or '') or [0, 0])[1]
-    a, sus, pos = tema(ficha['t']), [], []
+    a, sus, pos, tem = tema(ficha['t']), [], [], []
     for g in guias:
         if g['id'] == ficha['id'] or g.get('rep'):
             continue
@@ -204,9 +204,15 @@ def anteriores(ficha, guias):
         if numero(ficha):
             if numero(g) and int(numero(g)) == int(numero(ficha)) and (g['y'] < ficha['y'] or g['k'] == ficha['k']):
                 (sus if len(a & b) >= .5 * min(len(a), len(b)) > 0 else pos).append(g['id'])
+                continue
         elif g['s'] == ficha['s'] and a and a == b:
             pos.append(g['id'])
-    return {**({'sus': sus} if sus else {}), **({'pos': pos} if pos else {})}
+            continue
+        # Del mismo tema con otra clave, como un PRONAM y una guía del IMSS. En una prueba, solo una de cada
+        # cuatro tenía que ver, así que no se enseña en la página: es una lista para decidir al incorporarla.
+        if a & b and len(a & b) >= .4 * len(a | b) and (g.get('y') or 0) <= (ficha.get('y') or 9999):
+            tem.append(g['id'])
+    return {k: v for k, v in (('sus', sus), ('pos', pos), ('tem', tem)) if v}
 
 
 def comparar(src, antes, ahora, dia, guias=()):

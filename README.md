@@ -35,6 +35,10 @@ El portal del IMSS rechaza a GitHub. `scripts/revisar_imss.js` lee desde un nave
 
 Para probar los cambios: `python3 -m unittest discover -s scripts`.
 
+`scripts/revisar_textos.py` revisa cada día 62 secciones del catálogo nacional para notar si cambió su redacción. `textos.json` solo guarda una firma de cada sección, no su texto. Todo el catálogo se recorre en un mes.
+
+`sw.js` guarda en el aparato una copia de la página para usarla sin internet. Siempre se pide primero la versión en línea. No guarda documentos oficiales.
+
 Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo se completa con `scripts/guia_nueva.py`: descarga, resumen, texto para la búsqueda, comparación con la versión anterior y escalas.
 
 ## Qué cambió entre versiones
