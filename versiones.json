@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.27",
+  "d": "2026-12-26",
+  "h": "11:54",
+  "c": [
+   "Si un lunes no se puede leer la lista del IMSS, se lee el primer día que se pueda, en lugar de esperar al lunes siguiente."
+  ]
+ },
+ {
   "v": "1.26",
   "d": "2026-12-26",
   "h": "11:43",

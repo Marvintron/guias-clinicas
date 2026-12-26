@@ -1,6 +1,7 @@
 /* Revisión diaria del portal del IMSS, que rechaza a GitHub. Se pega en una pestaña de
    https://www.imss.gob.mx/guias_practicaclinica y corre sola, una consulta cada 11 segundos o más.
-   Los lunes lee la lista completa (27 páginas) y el menú de categorías. Los demás días revisa los
+   Los lunes lee la lista completa (27 páginas) y el menú de categorías; si un lunes no se pudo, la
+   lee el primer día que corra con una semana o más desde la última lectura. Los demás días revisa los
    archivos de 12 guías, las que llevan más tiempo sin revisarse, sin descargarlos (HEAD).
    Si el portal rechaza una consulta o la desvía a otra página, se detiene y no vuelve a intentar.
    El avance queda en window.__imss; al final, scripts/aplicar_imss.py guarda el resultado. */
@@ -59,9 +60,14 @@
       v.every(Boolean) ? R.ok[g.id] = v.join(',') : R.mal.push(g.id);
     }
   };
+  // Una vez por semana: el lunes, o en cuanto se pueda si pasó una semana sin leerla.
+  const tocaLista = (ultima, hoy = new Date()) => {
+    const dias = Math.round((new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - new Date(ultima + 'T00:00')) / 864e5);
+    return !(dias < 7) || hoy.getDay() == 1 && dias > 0;
+  };
   (async () => {
-    const [G, E, L] = await Promise.all(['guias.json', 'enlaces.json', 'listas.json'].map(leer));
-    if (new Date().getDay() == 1) await leerLista(L.i.docs);
+    const [G, E, L, H] = await Promise.all(['guias.json', 'enlaces.json', 'listas.json', 'historial.json'].map(leer));
+    if (tocaLista(H.fuentes?.i?.d)) await leerLista(L.i.docs);
     else await leerArchivos(G, E);
     R.fin = 'completa';
   })().catch(e => { R.fin = 'detenida: ' + e.message; });

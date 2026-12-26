@@ -119,7 +119,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. <span id="pief"></span> Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.26',PREVIA=/*PREVIA*/null;
+const VERSION='1.27',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -407,7 +407,7 @@ function draw(){prepara();years();const v=view(),M=$('#main'),ws=words(PT||EF);
   else if(v=='cambios'){const K={nueva:'Nueva',actualizada:'Actualizada',retirada:'Ya no está en la lista'},SR={p:'PRONAM',n:'Catálogo nacional',b:'IMSS-Bienestar',i:'Portal del IMSS'},f=d=>+d.slice(8)+' '+fecha(d);
     if(!HI)M.innerHTML='<p class="lead">No se pudo cargar el historial. Recarga la página.</p>';
     else{const R=[...HI.revisiones].reverse(),all=R.flatMap(r=>junta(r.cambios)),b=HI.base,F=HI.fuentes||{};
-    M.innerHTML=`<h2>${all.length?n('cambio',all.length)+' desde el '+f(b.d):'Todavía no se ha detectado ningún cambio'}</h2><p class="lead">Cada día se comparan las listas oficiales con la lectura anterior. La del IMSS, cada lunes. Una guía nueva aparece en la búsqueda con su enlace oficial y el resumen pendiente. Si reemplaza a otra, la anterior pasa a <a href="#archivo">Archivo</a>, con las diferencias entre las dos cuando ya se compararon. Nada se borra de este historial.</p>
+    M.innerHTML=`<h2>${all.length?n('cambio',all.length)+' desde el '+f(b.d):'Todavía no se ha detectado ningún cambio'}</h2><p class="lead">Cada día se comparan las listas oficiales con la lectura anterior. La del IMSS, una vez por semana. Una guía nueva aparece en la búsqueda con su enlace oficial y el resumen pendiente. Si reemplaza a otra, la anterior pasa a <a href="#archivo">Archivo</a>, con las diferencias entre las dos cuando ya se compararon. Nada se borra de este historial.</p>
       ${vigia(R,SR,F)}
       ${R.map(r=>`<section class="sec"><h4>${f(r.d)}</h4><div>${junta(r.cambios).map(c=>{const g=by[c.g||c.e?.id];return `<div class="q"><p><b class="tag ${esc(c.tipo)}">${c.tipo=='seccion'?c.det=='es nueva'?'Sección nueva':c.det=='se retiró'?'Sección retirada':'Sección con otro nombre':K[c.tipo]||''}</b> ${g?link(main(g),g.t):esc(c.t)}</p><p class="m">${esc([SR[c.src],...c.dets].filter(Boolean).join(', '))}</p>${[['Reemplaza a',c.sus],['Puede reemplazar, falta confirmarlo, a',c.pos]].map(([t,l])=>(l||[]).filter(i=>by[i]).map(i=>`<p class="m">${t} ${link(main(by[i]),[by[i].k,by[i].t].filter(Boolean).join(', '))}</p>`).join('')).join('')}</div>`}).join('')}</div></section>`).join('')}
       <section class="sec"><h4>${f(b.d)}</h4><div><div class="q"><p>Punto de partida</p><p class="m">Se registraron ${b.n.i} guías del IMSS, ${b.n.n} del catálogo nacional, ${b.n.p} temas PRONAM y ${b.n.b} documentos de IMSS-Bienestar. Los cambios anteriores a esta fecha no aparecen aquí; las versiones previas localizadas están en <a href="#archivo">Archivo</a>.</p></div></div></section>`}}

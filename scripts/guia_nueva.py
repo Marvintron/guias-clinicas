@@ -422,7 +422,7 @@ def copia(d):
     chrome = next((x for x in ('google-chrome', 'chromium') if shutil.which(x)), None)
     if not chrome:
         raise NoSePuede('hace falta Chrome para hacer el PDF')
-    subprocess.run([chrome, '--headless', '--no-sandbox', '--no-pdf-header-footer', f'--print-to-pdf={pdf.resolve()}', pagina.resolve().as_uri()], check=True, capture_output=True, timeout=120)
+    subprocess.run([chrome, '--headless', '--no-sandbox', '--no-pdf-header-footer', '--generate-pdf-document-outline', f'--print-to-pdf={pdf.resolve()}', pagina.resolve().as_uri()], check=True, capture_output=True, timeout=120)
     print('Copia:', pdf)
     return pdf
 
