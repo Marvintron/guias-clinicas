@@ -35,6 +35,8 @@ El portal del IMSS rechaza a GitHub. `scripts/revisar_imss.js` lee desde un nave
 
 Para probar los cambios: `python3 -m unittest discover -s scripts`.
 
+Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo se completa con `scripts/guia_nueva.py`: descarga, resumen, texto para la búsqueda, comparación con la versión anterior y escalas.
+
 ## Qué cambió entre versiones
 
 `cambios_guias.json` compara cada guía anterior con la que la sustituye: tema, qué decía, qué dice ahora, por qué importa en la práctica, y la página o sección de cada documento. Las comparaciones están hechas con IA, sin revisión médica, y no copian dosis ni puntos de corte.

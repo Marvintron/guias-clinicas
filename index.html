@@ -119,7 +119,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. <span id="pief"></span> Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.24',PREVIA=/*PREVIA*/null;
+const VERSION='1.25',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -227,16 +227,16 @@ pideC=()=>{if(CG)return 1;pideJ('cambios_guias.json').then(d=>{CG=d||{};if(['cam
 function cambio(){const id=location.hash.slice(8),o=by[id],w=o&&by[o.rep];
   if(!o?.q||!w)return'<p class="lead">Esta comparación no está en la lista.</p><a class="more b" href="#archivo">Ver las guías con versión nueva</a>';
   if(!pideC())return'<p>Cargando la comparación…</p>';const d=CG[id];if(!d)return'<p class="lead">No se pudo cargar la comparación. Recarga la página.</p>';
-  const ya=anio(o),yn=w.y,I='https://gpc.salud.gob.mx/DDIMBE/',u=main(o),
-    ant=p=>p.length?`<span class="m">${p.length>1?'Páginas':'Página'} ${p.map(n=>`<a href="${esc(u)}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</span>`:'',
-    act=l=>l.length?`<span class="m">${l.map(([t,x])=>link(typeof x=='number'?I+'DDIMBE/ObtenerContenidoSeccion?id='+x:I+x,t)).join(', ')}</span>`:'',
-    fila=([te,ti,,an,ah,pr,po,rn])=>`<li class="cb"><div><h4>${esc(te)}</h4><b class="tag t${ti}">${CT[ti]}</b></div><p data-l="${ya}">${esc(an)} ${ant(po)}</p><p data-l="${yn}">${esc(ah)} ${act(rn)}</p>${pr?`<p class="pr"><b>En la práctica.</b> ${esc(pr)}</p>`:''}</li>`,
+  const ya=anio(o),yn=w.y,I='https://gpc.salud.gob.mx/DDIMBE/',ofi=g=>g.s=='n'?NAC+g.id.slice(1):main(g),
+    // Un número es una página del PDF; un par es una sección o imagen del catálogo.
+    sitio=(g,l)=>l.length?`<span class="m">${typeof l[0]=='number'?`${l.length>1?'Páginas':'Página'} ${l.map(n=>`<a href="${esc(main(g))}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ')}`:l.map(([t,x])=>link(typeof x=='number'?I+'DDIMBE/ObtenerContenidoSeccion?id='+x:I+x,t)).join(', ')}</span>`:'',
+    fila=([te,ti,,an,ah,pr,po,rn])=>`<li class="cb"><div><h4>${esc(te)}</h4><b class="tag t${ti}">${CT[ti]}</b></div><p data-l="${ya}">${esc(an)} ${sitio(o,po)}</p><p data-l="${yn}">${esc(ah)} ${sitio(w,rn)}</p>${pr?`<p class="pr"><b>En la práctica.</b> ${esc(pr)}</p>`:''}</li>`,
     X=ct?d.x.filter(x=>x[1]==ct):d.x,A=ct?[]:X.filter(x=>x[8]),B=X.filter(x=>ct||!x[8]),E=[...new Set(d.x.map(x=>x[2]))].sort((a,b)=>OE(a)-OE(b)),
     cab=`<div class="cb ca" aria-hidden="true"><span></span><b>Antes, ${ya}</b><b>Ahora, ${yn}</b></div>`;
-  return`<article class="dc"><a class="back" href="${main(w)}">Volver a la guía de ${yn}</a><h2>Qué cambió: ${esc(w.t)}</h2><p class="m">${link(u,o.k)}${ya!=o.y?`, actualizada en ${ya}`:''}, comparada con ${link(NAC+w.id.slice(1),w.k)}. Hecha con IA, sin revisión médica.</p>
+  return`<article class="dc">${w.s=='n'?`<a class="back" href="${main(w)}">Volver a la guía de ${yn}</a>`:'<a class="back" href="#archivo">Volver a las guías con versión nueva</a>'}<h2>Qué cambió: ${esc(w.t)}</h2><p class="m">${link(ofi(o),o.k||o.t)}${ya!=o.y?`, actualizada en ${ya}`:''}, comparada con ${link(ofi(w),w.k||w.t)}. Hecha con IA, sin revisión médica.</p>
   <div class="dl"><p>${esc(d.r)}</p><p><b>Sigue igual.</b> ${esc(d.i)}</p></div>
   <div class="ins" role="group" aria-label="Tipo de cambio">${[['','Todo'],...Object.entries(CT)].map(([k,t])=>[k,t,k?d.x.filter(x=>x[1]==k).length:d.x.length]).filter(x=>x[2]).map(([k,t,c])=>`<button data-ct="${k}" aria-pressed="${ct==k}">${t}<span>${c}</span></button>`).join('')}</div>
-  ${A.length?`<h3>Lo más importante</h3>${cab}<ul class="cs">${A.map(fila).join('')}</ul><h3>Los demás cambios, por etapa</h3>`:''}
+  ${A.length?`<h3>Lo más importante</h3>${cab}<ul class="cs">${A.map(fila).join('')}</ul>${B.length?'<h3>Los demás cambios, por etapa</h3>':''}`:''}
   ${E.map(e=>{const L=B.filter(x=>x[2]==e);return L.length?ct?`<h3>${esc(e)}</h3><ul class="cs">${L.map(fila).join('')}</ul>`:`<details class="ce"><summary>${esc(e)} <span>${L.length}</span></summary>${cab}<ul class="cs">${L.map(fila).join('')}</ul></details>`:''}).join('')}
   <p class="m fin">Las dosis y los puntos de corte no se copian: ábrelos en cada documento. Que un tema ya no aparezca no significa que la guía lo descarte.</p><p class="pie"><button class="lk rep" data-err="${esc(w.id)}">Reportar un error</button></p></article>`}
 const EO=['Alcance','Prevención','Detección','Diagnóstico','Tratamiento','Cirugía','Hospital','Vigilancia','Complicaciones','Parto','Después del parto','Rehabilitación','Seguimiento','Referencia'],OE=e=>{const i=EO.indexOf(e);return i<0?50:i};
