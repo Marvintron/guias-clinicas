@@ -1,5 +1,6 @@
 import copy
 import unittest
+import unittest.mock
 
 import historial as H
 import revisar_listas as r
@@ -59,6 +60,27 @@ class Comparacion(unittest.TestCase):
         self.assertEqual([(x['tipo'], x['t']) for x in c], [('nueva', 'Guía tres'), ('seccion', 'Psiquiatría')])
         self.assertEqual(c[0]['e'], {'id': 'n9', 's': 'n', 't': 'Guía tres', 'k': 'SS-010-26', 'y': 2026, 'lv': '123', 'c': ['Pediatría'], 'tp': [], 'p': []})
         self.assertEqual(self.dia('n', a, listas, '2027-01-03'), [])
+
+    def test_version_nueva_reemplaza_a_la_anterior(self):
+        guias = [
+            {'id': '1', 's': 'i', 't': 'Rehabilitación Cardiaca', 'k': 'IMSS-429-10', 'y': 2010, 'rep': 'n2'},
+            {'id': 'n2', 's': 'n', 't': 'Rehabilitación cardiovascular', 'k': 'IMSS-429-24', 'y': 2024},
+            {'id': '3', 's': 'i', 't': 'Tumor pélvico con sospecha de malignidad', 'k': 'IMSS-511-11', 'y': 2011},
+            {'id': 'b4', 's': 'b', 't': 'Guía para la atención del dolor 2024', 'f': []},
+        ]
+        nueva = lambda t, k, y=2026, s='n': r.anteriores({'id': 'x', 's': s, 't': t, 'k': k, 'y': y}, guias)
+        self.assertEqual(nueva('Rehabilitación cardiovascular en adultos', 'SS-429-26'), {'sus': ['n2']})  # la ya reemplazada no se repite
+        self.assertEqual(nueva('Tumores anexiales benignos', 'SS-511-26'), {'pos': ['3']})  # mismo número, otro alcance
+        self.assertEqual(nueva('Rehabilitación cardiovascular', 'SS-430-26'), {})  # otro número
+        self.assertEqual(nueva('Rehabilitación cardiovascular', 'SS-429-22', 2022), {})  # más antigua
+        self.assertEqual(nueva('Guía para la atención del dolor 2026', '', s='b'), {'pos': ['b4']})
+
+    def test_clave_nueva_en_la_misma_ficha(self):
+        listas, a = {}, r.leer_catalogo(lambda u: CATALOGO)
+        self.dia('n', a, listas, '2027-01-01')
+        a['docs']['7'] = {**a['docs']['7'], 'k': 'IMSS-028-26'}
+        c = self.dia('n', a, listas, '2027-01-02')
+        self.assertEqual((c[0]['tipo'], c[0]['g'], c[0]['n']), ('actualizada', 'n7', {'k': 'IMSS-028-26', 'y': 2026, 'ay': 2025}))
 
     def test_retirada_solo_en_dos_dias(self):
         listas = {}
@@ -127,7 +149,22 @@ class Comparacion(unittest.TestCase):
         self.assertEqual(c[0]['e'], {'id': '999', 's': 'i', 'k': 'IMSS-900-26', 'y': 2026, 't': 'Dolor lumbar', 'f': [['GER', '900GER.pdf'], ['GRR', '900GRR.pdf']], 'c': ['Pediatría'], 'tp': [], 'p': []})
 
 
+class Conexion(unittest.TestCase):
+    def test_un_fallo_pasajero_se_repite_y_un_rechazo_no(self):
+        for error, veces in ((r.urllib.error.URLError('certificado vencido'), 3), (r.urllib.error.HTTPError('u', 403, 'no', {}, None), 1)):
+            with unittest.mock.patch.object(r.urllib.request, 'urlopen', side_effect=error) as pedido, self.assertRaises(r.SinLectura):
+                r.pedir('https://ejemplo.test', dormir=lambda s: None)
+            self.assertEqual(pedido.call_count, veces)
+
+
 class Historial(unittest.TestCase):
+    def test_las_detectadas_se_siguen_vigilando(self):
+        e = {'id': 'p-lupus', 's': 'p', 't': 'Lupus', 'f': [['Protocolo', 'a.pdf', '']]}
+        h = {'revisiones': [{'d': '2027-01-01', 'cambios': [{'e': e}, {'g': 'p-lupus', 'mas': ['Infografía', 'b.pdf', '']}, {'g': 'p1', 'mas': ['Infografía', 'c.pdf', '']}]}]}
+        t = H.con_detectadas(GUIAS, h)
+        self.assertEqual([len(t), t[-1]['id'], len(t[-1]['f']), len(t[1]['f'])], [5, 'p-lupus', 2, 1])
+        self.assertEqual(len(e['f']), 1)
+
     def test_un_solo_renglon_por_dia_y_nada_se_borra(self):
         h = {'revisiones': [{'d': '2027-01-01', 'cambios': [{'t': 'x'}]}]}
         H.anotar(h, [{'t': 'y'}], '2027-01-01')

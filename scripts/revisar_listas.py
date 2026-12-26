@@ -20,6 +20,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -35,6 +36,13 @@ CLINICO = re.compile(r'\b(guia|lineamientos?|protocolo|procedimiento|mecanismo)\
 NO_CLINICO = re.compile(r'\b(uniforme|indumentaria|capacitacion|citas|telemedicina|subcomite|documentos normativos|laboratorio|criaderos|red social|polivalente)\b')
 
 
+# Palabras que no dicen de qué tema es una guía.
+COMUNES = set('abordaje actualizacion adolescente adolescentes adulta adultas adulto adultos anos atencion clinica con cuidados del desde deteccion diagnostico '
+              'edad enfermedad enfermedades enfermeria entre evaluacion guia hasta infantil inicial integral intervencion intervenciones las los manejo mayor mayores medica medico '
+              'menor menores mexicana multidisciplinario nacional nino ninos nivel niveles oportuna oportuno paciente pacientes para persona personas poblacion por practica '
+              'pediatria pediatrico pediatrica prevencion primer primero segundo seguimiento sin sindrome sobre tercer terapia tratamiento una unidad'.split())
+
+
 class SinLectura(Exception):
     """La lista no se pudo leer o llegó incompleta."""
 
@@ -48,12 +56,16 @@ def texto(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
 
 
-def pedir(url):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENTE}), timeout=60) as r:
-            return r.read().decode('utf-8', 'replace')
-    except OSError as e:
-        raise SinLectura(str(getattr(e, 'reason', e))) from e
+def pedir(url, intentos=3, dormir=time.sleep):
+    """Lee una página. Si falla la conexión o el certificado, espera y repite; si el sitio contesta con un error, no insiste."""
+    for n in range(intentos):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENTE}), timeout=60) as r:
+                return r.read().decode('utf-8', 'replace')
+        except OSError as e:
+            if isinstance(e, urllib.error.HTTPError) or n == intentos - 1:
+                raise SinLectura(str(getattr(e, 'reason', e))) from e
+        dormir(60)
 
 
 def leer_pronam(pedir=pedir):
@@ -143,11 +155,17 @@ def en_el_buscador(src, i, guias):
     return next((g for g in guias if g['s'] == src and any(urllib.parse.unquote(f[1]).rsplit('/', 1)[-1] == i for f in g['f'])), None)
 
 
+def del_catalogo(doc):
+    """Clave y año. El año es el de la clave; si el catálogo muestra otro, va aparte."""
+    y = 2000 + int(doc['k'][-2:]) if re.search(r'-\d\d$', doc['k']) else doc['y']
+    return {'k': doc['k'], 'y': y, **({'ay': doc['y']} if doc['y'] and doc['y'] != y else {})}
+
+
 def entrada(src, i, doc):
     """Ficha provisional para que la guía nueva aparezca de inmediato, sin resumen."""
     g = {'s': src, 't': doc['t'], 'tp': [], 'p': [], 'c': doc.get('c', [])}
     if src == 'n':
-        return {**g, 'id': 'n' + i, 'k': doc['k'], 'y': doc['y'], 'lv': doc['lv'] or '123'}
+        return {**g, 'id': 'n' + i, **del_catalogo(doc), 'lv': doc['lv'] or '123'}
     if src == 'i':
         m = re.match(r'(?:GPC-)?([A-Z]+-\d+-(\d\d)),?\s*(.+)', doc['t'])
         fs = sorted(doc['f'], key=lambda f: 'GRR' in f.upper())
@@ -163,6 +181,32 @@ def entrada(src, i, doc):
         return None
     return {**g, 'id': 'b-' + plano(i.rsplit('.', 1)[0]).replace(' ', '-'),
             'f': [['Documento', urllib.parse.quote(doc['u']), '']], 'c': [doc['c'][0] if doc['c'] else '', doc['t']]}
+
+
+def tema(t):
+    """Palabras que distinguen el tema de un título, cortadas para que coincidan sus variantes."""
+    return {w[:6] for w in plano(t).split() if len(w) > 3 and w not in COMUNES and not w.isdigit()}
+
+
+def anteriores(ficha, guias):
+    """Guías a las que una nueva reemplaza (sus) o puede reemplazar (pos).
+
+    El catálogo conserva el número de una guía cuando la actualiza: IMSS-028-22 es la versión
+    2022 de IMSS-028-08. Pero a veces usa el mismo número con otro alcance, así que solo se da
+    por reemplazada si además coincide el tema. Lo dudoso queda como posible, para revisarlo.
+    """
+    numero = lambda g: (re.search(r'-(\d+)-\d\d$', g.get('k') or '') or [0, 0])[1]
+    a, sus, pos = tema(ficha['t']), [], []
+    for g in guias:
+        if g['id'] == ficha['id'] or g.get('rep'):
+            continue
+        b = tema(g['t'])
+        if numero(ficha):
+            if numero(g) and int(numero(g)) == int(numero(ficha)) and (g['y'] < ficha['y'] or g['k'] == ficha['k']):
+                (sus if len(a & b) >= .5 * min(len(a), len(b)) > 0 else pos).append(g['id'])
+        elif g['s'] == ficha['s'] and a and a == b:
+            pos.append(g['id'])
+    return {**({'sus': sus} if sus else {}), **({'pos': pos} if pos else {})}
 
 
 def comparar(src, antes, ahora, dia, guias=()):
@@ -191,7 +235,7 @@ def comparar(src, antes, ahora, dia, guias=()):
         mas, ficha = {}, None if en_el_buscador(src, i, guias) else entrada(src, i, B[i])
         if ficha:
             vecina = next((g for j in A if src == 'p' and set(A[j]['c']) & set(B[i]['c']) for g in [en_el_buscador(src, j, guias)] if g), None)
-            mas = {'g': vecina['id'], 'mas': ficha['f'][0]} if vecina else {'e': ficha}
+            mas = {'g': vecina['id'], 'mas': ficha['f'][0]} if vecina else {'e': ficha, **anteriores(ficha, guias)}
         det = ', '.join(x for x in (B[i].get('k'), ', '.join(B[i].get('c', []))) if x)
         anota('nueva', i, B[i], det, **mas)
         A[i] = B[i]
@@ -205,7 +249,11 @@ def comparar(src, antes, ahora, dia, guias=()):
         if x.get('f') and y.get('f') and x['f'] != y['f']:
             d.append('cambió el archivo ' + ', '.join(sorted(f for f in x['f'].keys() | y['f'].keys() if x['f'].get(f) != y['f'].get(f))))
         if d:
-            anota('actualizada', i, y, '; '.join(d))
+            # Lo que cambió en la ficha, para que el buscador muestre el dato nuevo.
+            n = {}
+            if src == 'n':
+                n = {**({'t': y['t']} if x['t'] != y['t'] else {}), **(del_catalogo(y) if y['k'] and x['k'] != y['k'] else {})}
+            anota('actualizada', i, y, '; '.join(d), **({'n': n} if n else {}))
         A[i] = y
     viejas, nuevas = [s for s in antes['secs'] if s not in ahora['secs']], [s for s in ahora['secs'] if s not in antes['secs']]
     for s in viejas:
@@ -239,7 +287,8 @@ def main():
     p.add_argument('--lectura', help='archivo con una lista leída aparte: {"src":"i","docs":{…},"secs":[…]}')
     p.add_argument('--base', action='store_true', help='guarda la lectura como punto de partida')
     args = p.parse_args()
-    listas, hist, guias, dia = H.leer('listas.json', {}), H.leer('historial.json'), H.leer('guias.json'), H.hoy()
+    listas, hist, dia = H.leer('listas.json', {}), H.leer('historial.json'), H.hoy()
+    guias = H.con_detectadas(H.leer('guias.json'), hist)
     if args.lectura:
         leido = json.load(open(args.lectura, encoding='utf-8'))
         lectores = {leido['src']: lambda: leido}
@@ -257,7 +306,7 @@ def main():
             print(f'{H.NOMBRE[src]}: no se pudo leer la lista ({e})')
         time.sleep(0 if args.lectura else 5)
     H.anotar(hist, todos, dia)
-    H.avisar(todos)
+    H.avisar(todos, guias)
     H.guardar('listas.json', listas)
     H.guardar('historial.json', hist)
     for c in todos:

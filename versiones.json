@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.23",
+  "d": "2026-12-26",
+  "h": "09:56",
+  "c": [
+   "Cuando una lista oficial publica la versión nueva de una guía, la anterior pasa sola al archivo y las dos quedan unidas. Si solo coincide el número de clave, se marca como posible reemplazo.",
+   "Cambios muestra una tabla con la última revisión de cada fuente: lista, enlaces y último cambio detectado.",
+   "Cada guía dice cuándo se revisó su lista oficial, y las recién detectadas también se vigilan.",
+   "La revisión automática se puede adelantar a mano, y vuelve a intentar cuando el catálogo nacional falla por un momento."
+  ]
+ },
+ {
   "v": "1.22",
   "d": "2026-12-26",
   "h": "09:25",

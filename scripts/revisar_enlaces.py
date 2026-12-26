@@ -47,6 +47,17 @@ class SinRespuesta(Exception):
     """No se pudo comprobar: caída, certificado, tiempo agotado."""
 
 
+def insistir(url, pdf, intentos=3, dormir=time.sleep):
+    """Igual que abrir, pero repite si falla la conexión o el certificado, que en el catálogo va y viene."""
+    for n in range(intentos):
+        try:
+            return abrir(url, pdf)
+        except SinRespuesta:
+            if n == intentos - 1:
+                raise
+        dormir(60)
+
+
 def abrir(url, pdf):
     """Firma del documento si abre, False si el sitio dice que ya no existe."""
     pedido = urllib.request.Request(url, method='HEAD' if pdf else 'GET', headers={'User-Agent': AGENTE})
@@ -93,7 +104,7 @@ def anotado(g):
     return {'tipo': 'actualizada', 'src': g['s'], 'id': g['id'], 't': g['t'], 'det': que, 'g': g['id']}
 
 
-def revisar(guias, estado, hoy, reintentar=False, abrir=abrir, dormir=time.sleep, firmas=None):
+def revisar(guias, estado, hoy, reintentar=False, abrir=insistir, dormir=time.sleep, firmas=None):
     nuevas, cambiadas, firmas = [], [], {} if firmas is None else firmas
     for clave, (nombre, _, pausa, tope) in FUENTES.items():
         previo = estado['fuentes'].get(clave, {})
@@ -174,6 +185,7 @@ def main():
     args = p.parse_args()
     estado, guias, hoy = H.leer('enlaces.json'), H.leer('guias.json'), H.hoy()
     listas, hist = H.leer('listas.json', {}), H.leer('historial.json')
+    guias = H.con_detectadas(guias, hist)
     firmas = listas.setdefault('firmas', {})
     if args.lectura:
         nuevas, cambiadas = aplicar(json.load(open(args.lectura, encoding='utf-8')), guias, estado, hoy, firmas)
