@@ -258,7 +258,7 @@ comun|niño que no crece|talla baja
 comun|no puede dormir|sueno
 comun|hernia en el ombligo|umbilical
 comun|sangrado de nariz|epistaxis
-nada|picadura de alacrán|
+dentro|picadura de alacrán|bolsillo
 comun|parálisis de la cara|facial
 aviso|temblor de manos|parkinson.*anterior.*parkinson
 comun|convulsión por fiebre|convulsi

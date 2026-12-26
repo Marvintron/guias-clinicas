@@ -1,5 +1,17 @@
 [
  {
+  "v": "1.29",
+  "d": "2026-12-26",
+  "h": "13:46",
+  "c": [
+   "La búsqueda ya lee todas las páginas de todos los documentos, también las guías rápidas. Antes guardaba hasta seis páginas por palabra y omitía las palabras poco comunes.",
+   "Cada resultado dice en qué documento está la palabra y en qué páginas. Si la palabra solo sale en la bibliografía, lo avisa.",
+   "Con varias palabras, primero se muestran las páginas donde salen juntas.",
+   "En «Acerca» se puede guardar la búsqueda completa para usarla sin internet. Ocupa unos 5 MB y se pone al día sola.",
+   "También se puede buscar dentro de 130 guías antiguas, en una lista aparte marcada como no vigente."
+  ]
+ },
+ {
   "v": "1.28",
   "d": "2026-12-26",
   "h": "12:15",

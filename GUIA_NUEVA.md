@@ -39,7 +39,7 @@ Las copias nuevas van a la carpeta privada, no al repositorio. Una versión nuev
 
 ## 3. Escribir la ficha
 
-`traer` deja `DIR/ficha.json`. Leer el documento completo (`DIR/paginas.json`, y la página en imagen cuando haya cuadros o un escaneo) y llenar:
+`traer` deja `DIR/ficha.json` y el texto de todos los archivos: el principal en `DIR/paginas.json` y los demás, como la guía rápida, en `DIR/otras.json`. `incorporar` agrega todos a la búsqueda por dentro. Leer el documento completo (`DIR/paginas.json`, y la página en imagen cuando haya cuadros o un escaneo) y llenar:
 
 - **entrada:** título en minúsculas, temas (`tp`), pacientes (`p`: `rn`, `ped`, `emb`, `may`), clave, año. `rel` es para guías del mismo tema.
 - **resumen:** `de` (de qué trata), `dx` (diagnóstico), `tx` (tratamiento), `ref` (cuándo referir), o `util` si no trata de una enfermedad. Palabras propias, frases cortas con punto final, sin dosis y sin rayas.

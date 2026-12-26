@@ -39,6 +39,8 @@ Para probar los cambios: `python3 -m unittest discover -s scripts`.
 
 `sw.js` guarda en el aparato una copia de la página para usarla sin internet. Siempre se pide primero la versión en línea. No guarda documentos oficiales.
 
+`idx/` dice en qué páginas sale cada palabra, en todas las páginas de todos los archivos de cada guía. No guarda frases ni texto. `scripts/indice.py` explica el formato y es lo único que lo escribe. `idx/ant.json` es el índice aparte de las guías antiguas, que solo se buscan si se pide. En «Acerca» se puede guardar el índice completo en el aparato para buscar por dentro sin internet; después solo se bajan los archivos que cambian.
+
 Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo se completa con `scripts/guia_nueva.py`: descarga, resumen, texto para la búsqueda, comparación con la versión anterior y escalas.
 
 ## Qué cambió entre versiones

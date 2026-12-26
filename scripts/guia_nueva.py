@@ -28,12 +28,13 @@ import shutil
 import subprocess
 import sys
 import time
-import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 
 import historial as H
+import indice
+from indice import plano, sin_acentos
 
 AGENTE = 'revision-de-enlaces-de-guias/1.0'
 PRO = 'https://pronamsalud.csg.gob.mx/'
@@ -51,10 +52,6 @@ RAYA = re.compile(r'[—–→]|->')
 
 class NoSePuede(Exception):
     """Falta algo para seguir. El mensaje dice qué."""
-
-
-def plano(t):
-    return unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode()
 
 
 def oracion(t):
@@ -233,7 +230,15 @@ def traer_catalogo(g, d):
     for _, qs in secs:
         for q in qs:
             for n in filter(None, q[1:5]):
-                seccion(n)
+                for _, u in imagenes(seccion(n)):
+                    f = d / 'img' / u.rsplit('/', 1)[-1]
+                    if not f.exists():
+                        try:
+                            f.write_bytes(bajar(NAC + u))
+                        except NoSePuede as e:
+                            if ' 404' not in str(e):
+                                raise
+                            print(f'La página oficial cita una figura que no abre: {u}')
     for clase, t, n in figs:
         ims = imagenes(seccion(n))
         for letrero, u in ims:
@@ -250,20 +255,27 @@ def paginas_catalogo(cont, d):
     """Mismo orden que usa la búsqueda del buscador: por pregunta y luego algoritmos, cuadros y medicamentos."""
     p = []
     sec = lambda n: texto_seccion((d / 'sec' / f'{n}.html').read_text('utf-8', 'replace')) if n else ''
+
+    def leer(f):
+        o = f.with_suffix('.txt')
+        if not o.exists():
+            o.write_text(leer_imagen(f), 'utf-8')
+        return o.read_text('utf-8')
+
+    def dibujos(n):
+        # Las figuras que van dentro del texto se buscan junto con su sección.
+        figuras = [d / 'img' / u.rsplit('/', 1)[-1] for _, u in imagenes((d / 'sec' / f'{n}.html').read_text('utf-8', 'replace'))] if n else []
+        return ''.join('\n' + leer(f) for f in figuras if f.exists())
     for _, qs in cont['sec']:
         for q in qs:
-            for k in (1, 2, 3):
-                p.append(sec(q[k]) + (f' {q[0]} {q[5]}' if k == 1 or not any(q[1:k]) else ''))
+            for k in (1, 2, 3, 4):
+                p.append(sec(q[k]) + dibujos(q[k]) + (f' {q[0]} {q[5]}' if k == 1 or not any(q[1:k]) else ''))
     for clase in ('dia', 'cua', 'med'):
         for t, u, *x in cont.get(clase, []):
             if isinstance(u, int):
                 leido = sec(u)
             else:
-                f = d / 'img' / u.rsplit('/', 1)[-1]
-                o = f.with_suffix('.txt')
-                if not o.exists():
-                    o.write_text(leer_imagen(f), 'utf-8')
-                leido = o.read_text('utf-8')
+                leido = leer(d / 'img' / u.rsplit('/', 1)[-1])
             p.append(f'{t} {" ".join(x)} {leido if clase != "med" else ""}')
     return p
 
@@ -383,6 +395,9 @@ def traer(i, d):
                     raise NoSePuede(f'falta {q}: bájalo con el navegador desde {BASE[g["s"]]}{f[1]}')
                 q.write_bytes(bajar(PRO + f[1]))
         pags = paginas_pdf(d / 'pdf' / nombre(g['f'][principal(g)]))
+        # La guía rápida y los demás archivos también se buscan por dentro.
+        otras = {k: paginas_pdf(d / 'pdf' / nombre(f)) for k, f in enumerate(g['f']) if k != principal(g)}
+        (d / 'otras.json').write_text(json.dumps(otras, ensure_ascii=False), 'utf-8')
     leer_anteriores(g, p, por_id, d)
     (d / 'paginas.json').write_text(json.dumps(pags, ensure_ascii=False), 'utf-8')
     ficha = d / 'ficha.json'
@@ -444,18 +459,24 @@ def copia(d):
 
 # ---------------------------------------------------------------- escalas
 
-def sin_bibliografia(pags):
+def bibliografia(pags):
+    """Página donde empieza la bibliografía, o 0."""
     for n in range(len(pags) - 1, int(len(pags) * .6), -1):
         if re.search(r'(?mi)^\s*(\d+[.]?\d*\s*)?(bibliograf[ií]a|referencias bibliogr[aá]ficas)\s*$', pags[n]):
-            return pags[:n]
-    return pags
+            return n + 1
+    return 0
+
+
+def sin_bibliografia(pags):
+    n = bibliografia(pags)
+    return pags[:n - 1] if n else pags
 
 
 def menciones(pags, patrones):
     """Escalas conocidas que nombra el documento, con sus páginas. No cuenta la bibliografía."""
     salida = {}
     for n, p in enumerate(sin_bibliografia(pags), 1):
-        t = re.sub(r'\s+', ' ', ''.join(c for c in unicodedata.normalize('NFD', p) if not unicodedata.combining(c)))
+        t = re.sub(r'\s+', ' ', sin_acentos(p))
         for i, patron in patrones.items():
             if re.search(patron, t, re.I):
                 salida.setdefault(i, []).append(n)
@@ -671,55 +692,11 @@ def referencias(refs, g, pags, cont):
 
 # ---------------------------------------------------------------- escribir
 
-VACIAS = set('para como este esta estos estas entre desde hasta sobre cuando donde tambien pero sino cada otro otra otros otras mismo misma segun durante dentro ante bajo cual cuales quien sean sera debe deben puede pueden the and for with from that were was are this which have has than not between among study using treatment patients clinical'.split())
-CORTAS = {'pie', 'ojo', 'tos', 'voz', 'sed', 'sal', 'luz', 'gen'}
-
-
-def palabras(pags):
-    """palabra -> {página: veces}. Solo palabras sueltas: el índice nunca guarda frases."""
-    cuenta = collections.defaultdict(collections.Counter)
-    for n, p in enumerate(pags, 1):
-        for w in re.findall(r'[a-z][a-z0-9]{2,}', re.sub(r'-\n\s*', '', plano(p))):
-            if len(w) < 26 and w not in VACIAS and (len(w) > 3 or w in CORTAS or re.search(r'\b' + w.upper() + r'\b', p)):
-                cuenta[w][n] += 1
-    return cuenta
-
-
-def indexar(raiz, k, pags, archivo=0, clase='n'):
-    """Agrega (o cambia) la guía número k de guias.json en el índice de palabras."""
-    idx = raiz / 'idx'
-    general = json.loads((idx / '_.json').read_text('utf-8'))
-    comunes, nuevas = set(general['com']), collections.defaultdict(dict)
-    for w, c in palabras(sin_bibliografia(pags)).items():
-        if w not in comunes:
-            nuevas[w[:3]][w] = '.'.join([str(k), str(sum(c.values())), *(str(n) for n, _ in sorted(c.most_common(6)))])
-    antes = False
-    for f in idx.glob('*.json'):
-        if f.stem in ('_', 'palabras'):
-            continue
-        d = json.loads(f.read_text('utf-8'))
-        cambio = False
-        for w in list(d):
-            quedan = [x for x in d[w].split(' ') if not x.startswith(f'{k}.')]
-            if len(quedan) != len(d[w].split(' ')):
-                antes = cambio = True
-                d[w] = ' '.join(quedan)
-        for w, x in nuevas.pop(f.stem, {}).items():
-            # Una palabra que solo sale una o dos veces en una sola guía suele ser un error de lectura.
-            if d.get(w) or int(x.split('.')[1]) >= 3:
-                d[w] = (d.get(w, '') + ' ' + x).strip()
-                cambio = True
-        if cambio:
-            f.write_text(json.dumps({w: x for w, x in d.items() if x}, ensure_ascii=False, separators=(',', ':')), 'utf-8')
-    for raizp, d in nuevas.items():
-        d = {w: x for w, x in d.items() if int(x.split('.')[1]) >= 3}
-        if d:
-            (idx / f'{raizp}.json').write_text(json.dumps(d, separators=(',', ':')), 'utf-8')
-    if archivo:
-        general['ar'][str(k)] = archivo
-    if not antes:
-        general['ok'][clase] = general['ok'].get(clase, 0) + 1
-    (idx / '_.json').write_text(json.dumps(general, ensure_ascii=False, separators=(',', ':')), 'utf-8')
+def indexar(raiz, k, pags, principal=0, otras=None):
+    """Agrega (o cambia) la guía número k de guias.json en el índice de palabras, con todos sus archivos."""
+    todas = {principal: pags, **{int(a): p for a, p in (otras or {}).items()}}
+    textos = [(a, bibliografia(p), p) for a, p in sorted(todas.items())]
+    indice.agregar(raiz / 'idx', k, textos)
 
 
 def poner_escalas(escalas, f, guias):
@@ -752,7 +729,7 @@ def poner_escalas(escalas, f, guias):
     escalas.sort(key=lambda x: (x['m'], plano(x['n'])))
 
 
-def incorporar(f, pags, raiz=None, antes=None):
+def incorporar(f, pags, raiz=None, antes=None, otras=None):
     """Escribe la ficha en los datos del buscador. Repetirlo no duplica nada."""
     raiz = raiz or H.RAIZ
     lee = lambda n: json.loads((raiz / n).read_text('utf-8'))
@@ -800,7 +777,7 @@ def incorporar(f, pags, raiz=None, antes=None):
     poner_escalas(escalas, f, guias)
     pon('escalas.json', escalas)
     pon('guias.json', guias)
-    indexar(raiz, guias.index(e), pags, principal(e) if e['s'] != 'n' else 0, e['s'])
+    indexar(raiz, guias.index(e), pags, principal(e) if e['s'] != 'n' else 0, otras)
     return e
 
 
@@ -831,7 +808,8 @@ def main():
                 mal = comprobar(f, pags, H.leer('guias.json'), H.leer('escalas.json'), H.leer('contenido.json'), H.leer('cambios_guias.json'), antes)
                 print('\n'.join('- ' + m for m in mal) or 'Sin problemas.')
                 return bool(mal)
-            e = incorporar(f, pags, antes=antes)
+            otras = json.loads((d / 'otras.json').read_text('utf-8')) if (d / 'otras.json').exists() else {}
+            e = incorporar(f, pags, antes=antes, otras=otras)
             print('Incorporada:', e.get('k', ''), e['t'])
     except NoSePuede as e:
         print('No se puede:', e)

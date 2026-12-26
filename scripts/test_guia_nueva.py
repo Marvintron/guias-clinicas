@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 import guia_nueva as n
+import indice
 
 GUIAS = [
     {'id': '1', 's': 'i', 't': 'Demencia', 'tp': ['cerebro'], 'p': ['may'], 'k': 'IMSS-393-10', 'y': 2010, 'f': [['GER', '393GER.pdf']], 'c': []},
@@ -88,16 +89,16 @@ class Incorporar(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.raiz = pathlib.Path(t.name)
         (self.raiz / 'idx').mkdir()
-        for nombre, x in {'guias.json': GUIAS, 'escalas.json': ESCALAS, 'contenido.json': {}, 'cambios_guias.json': {}, 'resumenes.json': {}, 'fechas.json': {},
-                          'idx/_.json': {'com': ['total'], 'ar': {}, 'ok': {'i': 2}}, 'idx/dem.json': {'demencia': '0.4.1.2'}}.items():
+        for nombre, x in {'guias.json': GUIAS, 'escalas.json': ESCALAS, 'contenido.json': {}, 'cambios_guias.json': {}, 'resumenes.json': {}, 'fechas.json': {}}.items():
             (self.raiz / nombre).write_text(json.dumps(x), 'utf-8')
+        indice.construir(self.raiz / 'idx', [(0, 0, 0, ['Demencia', 'Demencia leve']), (1, 0, 0, ['Caídas'])])
 
     def lee(self, nombre):
         return json.loads((self.raiz / nombre).read_text('utf-8'))
 
     def test_escribe_todo_y_repetir_no_duplica(self):
         for _ in range(2):
-            n.incorporar(ficha(), PAGS, self.raiz)
+            n.incorporar(ficha(), PAGS, self.raiz, otras={'0': ['Guía rápida de demencia']})
             g = self.lee('guias.json')
             self.assertEqual([x['id'] for x in g], ['1', '2', '3'])
             self.assertEqual((g[0]['rep'], g[0]['q'], g[2]['rv']), ('3', 1, '2026-01-02'))
@@ -106,9 +107,7 @@ class Incorporar(unittest.TestCase):
             self.assertEqual([x[0] for x in e['downton']['g']], ['3', '2'])
             self.assertEqual(e['nueva']['v'][0]['mx'], [0, 3])
             self.assertNotIn('ok', e['nueva'])
-            self.assertEqual(self.lee('idx/dem.json')['demencia'], '0.4.1.2 2.1.3')
-            self.assertEqual(self.lee('idx/_.json')['ar'], {'2': 1})
-            self.assertEqual(self.lee('idx/_.json')['ok'], {'i': 3})
+            self.assertEqual(indice.donde(self.raiz / 'idx', 'demencia'), {(0, 0): [1, 2], (2, 0): [1], (2, 1): [3]})
 
     def test_documento_que_cambio_en_su_lugar(self):
         f = ficha()
