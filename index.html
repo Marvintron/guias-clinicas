@@ -122,7 +122,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. <span id="pief"></span> Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.30',PREVIA=/*PREVIA*/null;
+const VERSION='1.31',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -266,7 +266,7 @@ function revisionM(){const T=TB();if(!T.length)return'<h2>Revisión médica</h2>
   <div class="pr1"><progress max="${T.length}" value="${h}" aria-label="Avance"></progress><span>${h} de ${T.length} revisadas${m?`, ${m} con error`:''}</span></div>
   <article class="rm"><p class="m">Tabla ${ri+1} de ${T.length}${y.r?y.r=='b'?', marcada como correcta':', marcada con error':''}</p><h3 id="rmt" tabindex="-1">${esc(e.nom||e.n)}${d.t?', '+esc(d.t):''}</h3><p class="m">${esc(d.pob||'')}</p>
   <div class="a">${link(base(g)+g.f[f][1]+'#page='+p,'Abrir la original, página '+p)}<a href="#escala-${e.id}">Probar la calculadora</a></div><p class="m">${esc(g.t)}${g.k?', '+esc(g.k):''}</p>
-  ${d.pre?`<p class="pre">${esc(d.pre)}</p>`:''}${herramienta(d,false)}${d.no?`<ul class="no">${d.no.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${d.pre?`<p class="pre">${esc(d.pre)}</p>`:''}${herramienta(d,false)}${(N=>N.length?`<ul class="no">${N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')([...new Set(d.it.flatMap(x=>(x[1]||[]).filter(o=>o[2]).map(o=>'Con «'+o[0]+'» no se da resultado (?). '+o[2]))),...(d.no||[])])}
   <label class="nt">Si hay un error, ¿cuál es? <textarea id="rmn" rows="2" placeholder="Por ejemplo: el tercer renglón vale 2, no 1">${esc(y.n||'')}</textarea></label>
   <div class="bt"><button data-rm="b" aria-pressed="${y.r=='b'}">Está bien</button><button data-rm="m" aria-pressed="${y.r=='m'}">Tiene un error</button><span></span><button class="lk" data-ri="-1" ${ri?'':'disabled'}>Anterior</button><button class="lk" data-ri="1" ${ri<T.length-1?'':'disabled'}>Saltar</button></div></article>
   <section class="en"><h3>${h==T.length?'Terminaste':'Enviar lo que lleves'}</h3><p>${h?'Se abre un formulario con el resultado ya escrito. No pide tu nombre. Puedes enviar una parte hoy y seguir otro día.':'Cuando marques la primera, podrás enviarla desde aquí.'}</p>${h?`<div class="a"><a id="rme" href="${esc(formulario('Revisión médica de las calculadoras',`${h} de ${T.length} revisadas`,corto()))}" target="_blank" rel="noopener">Enviar resultado</a><button data-rmc>Copiar resultado</button></div>`:''}</section>
