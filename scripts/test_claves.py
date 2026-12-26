@@ -68,6 +68,18 @@ class Datos(unittest.TestCase):
             puestos = {c['d'][k][6]: donde for k, donde in c['g'][guia]}
             self.assertIn([n, pagina], puestos.get(u, []), f'{archivo}, página {pagina}: {u}')
 
+    def test_materiales_de_referencia(self):
+        c = self.lee('complementos.json')
+        base = 'https://pronamsalud.csg.gob.mx/'
+        fichas = {d[6].removeprefix(base): d for d in c['d']}
+        for archivo, _, _, paginas in self.lee('idx/ref.json')['docs']:
+            self.assertIn(archivo, fichas)
+            self.assertEqual(paginas, fichas[archivo][4], archivo)
+        citados = {k for l in c['g'].values() for k, _ in l}
+        for i, d in enumerate(c['d']):
+            if len(d) > 9:  # para pacientes: se puede mandar el enlace y se sabe de qué protocolo viene
+                self.assertTrue(d[9] and d[6].startswith('https://') and i in citados, d[0])
+
 
 if __name__ == '__main__':
     unittest.main()

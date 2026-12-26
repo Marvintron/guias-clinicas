@@ -37,6 +37,8 @@ def buscar(pag, texto):
         'escalas': ' '.join(pag.locator('.enc').all_inner_texts()),
         'aviso': plano(' '.join(pag.locator('.nota').all_inner_texts())),
         'dentro': [plano(t) for t in pag.locator('.den li b').all_inner_texts()],
+        'materiales': [plano(t) for t in pag.locator('.mat li b').all_inner_texts()],
+        'antiguas': plano(' '.join(pag.locator('.nota, .vj').all_inner_texts())),
         'ancho': pag.evaluate('document.documentElement.scrollWidth - innerWidth'),
     }
 
@@ -48,6 +50,10 @@ def revisar(tipo, esperado, r):
         return bool(re.search(esperado, r['escalas']))
     if tipo == 'aviso':  # el catálogo anterior tenía una guía que ya no está, o es el nombre de una fuente
         return bool(re.search(esperado, r['aviso']))
+    if tipo == 'material':  # documento al que lleva un código QR
+        return any(re.search(esperado, t) for t in r['materiales'])
+    if tipo == 'antigua':  # guía del catálogo anterior, aunque haya otra vigente del tema
+        return bool(re.search(esperado, r['antiguas']))
     if tipo == 'dentro':
         return any(re.search(esperado, t) for t in r['dentro'] + r['titulos'])
     return not (r['titulos'] or r['dentro'] or r['escalas'])

@@ -431,3 +431,11 @@ nombre|tos|tos cronica
 nombre|ojo seco|ojo seco
 dentro|oclusión intestinal|abdomen|intestin|hernia|volvulo|laparo|poliarteritis
 dentro|úlcera en el pie|diabet
+material|capeados|comida no saludable
+material|bi-rads|clasificacion bi-rads
+material|perimetro cefalico|perimetro cefalico
+material|autoexploracion mamaria|autoexploracion
+material|técnica correcta de lactancia|tecnica correcta
+antigua|SSA-151-08|ssa-151-08
+antigua|depresión en personas mayores|issste-131-08
+antigua|asma en menores de 18 años, edición 2020|gpc-ss-009-20

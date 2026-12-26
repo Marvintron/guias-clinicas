@@ -1,6 +1,6 @@
 """Índice de palabras de las guías: en qué páginas de cada documento sale cada palabra. No guarda frases ni texto.
 
-idx/_.json (y idx/ant.json, el de las guías anteriores) dice qué hay:
+idx/_.json (y idx/ant.json, el de las guías anteriores, e idx/ref.json, el de los materiales de referencia) dice qué hay:
   docs   [[guía, archivo, primera página de la bibliografía o 0, páginas], ...]; 0 si ese documento ya se cambió
   cubos  [[primera palabra, archivo], ...]: las palabras en orden alfabético, repartidas en archivos parecidos
   mas    archivos con las guías agregadas después; la búsqueda los lee junto con los cubos
@@ -101,7 +101,8 @@ def decodificar(b):
 
 def _guardar(idx, b, cual='_'):
     # Los de las guías anteriores empiezan con «a-»: no forman parte de la copia para usar sin internet.
-    nombre = ('a-' if cual == 'ant' else '') + hashlib.sha1(b).hexdigest()[:10]
+    # Los de los materiales de referencia empiezan con «r-» y sí forman parte.
+    nombre = {'ant': 'a-', 'ref': 'r-'}.get(cual, '') + hashlib.sha1(b).hexdigest()[:10]
     (idx / f'{nombre}.bin').write_bytes(gzip.compress(b, 9, mtime=0))
     return nombre
 
@@ -125,7 +126,7 @@ def _poner(idx, cual, g):
 
 def limpiar(idx):
     """Borra los archivos que ningún índice usa."""
-    usa = {n for c in ('_', 'ant') if (idx / f'{c}.json').exists() for n in _archivos(_general(idx, c))}
+    usa = {n for c in ('_', 'ant', 'ref') if (idx / f'{c}.json').exists() for n in _archivos(_general(idx, c))}
     for f in idx.glob('*.bin'):
         if f.stem not in usa:
             f.unlink()

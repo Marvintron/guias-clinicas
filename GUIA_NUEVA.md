@@ -88,7 +88,7 @@ python3 -m unittest discover -s scripts
 python3 pruebas/probar_busqueda.py
 ```
 
-Si es de PRONAM, leer sus códigos QR con `python3 scripts/leer_qr.py salida.json 'carpeta/*.pdf'`, abrir cada destino, ponerlos en `complementos.json` y agregarlos a `pruebas/codigos_qr.json`. Una prueba comprueba que ninguno se quede sin enlace.
+Si es de PRONAM, leer sus códigos QR con `python3 scripts/leer_qr.py salida.json 'carpeta/*.pdf'`, abrir cada destino, ponerlos en `complementos.json` y agregarlos a `pruebas/codigos_qr.json`. Una prueba comprueba que ninguno se quede sin enlace. El texto de cada material nuevo se agrega a la búsqueda con `indice.agregar(idx, archivo, [(0, 0, [texto de cada página])], 'ref')`. Si está escrito para pacientes, su ficha en `complementos.json` lleva al final un renglón que dice de qué trata.
 
 `incorporar` no escribe nada si la ficha tiene problemas. También recalcula las páginas clave (`claves.json`) y quita de `comparadas.json` las comparaciones de la guía que cambió. Si la nueva convive con otra vigente del mismo tema, se puede escribir otra comparación ahí. Abrir la guía, su comparación y su escala en la página, en computadora y en teléfono. Subir la versión en `index.html` y agregar el renglón en `versiones.json`.
 
