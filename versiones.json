@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.32",
+  "d": "2026-12-26",
+  "h": "14:57",
+  "c": [
+   "Se volvieron a leer los 63 códigos QR de las 10 infografías y los de los protocolos. Todos llevan al documento que dice su letrero.",
+   "Retinoblastoma: faltaba decir que la clasificación internacional tiene su código en la página 19 del protocolo.",
+   "La calculadora de riesgo HEARTS sale en blanco con algunos bloqueadores de anuncios: ahora se explica qué hacer.",
+   "Se avisa en dos materiales cuyo código impreso puede fallar en algunos teléfonos. Los enlaces de aquí sí abren."
+  ]
+ },
+ {
   "v": "1.31",
   "d": "2026-12-26",
   "h": "14:24",

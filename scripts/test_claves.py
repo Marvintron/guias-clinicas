@@ -55,6 +55,19 @@ class Datos(unittest.TestCase):
                     catalogo = self.guias[i]['s'] == 'n'
                     self.assertTrue(all(isinstance(r, list) if catalogo else isinstance(r, int) for r in ref), tema)
 
+    def test_cada_codigo_qr_tiene_su_enlace(self):
+        q, c = self.lee('pruebas/codigos_qr.json'), self.lee('complementos.json')
+        base = 'https://pronamsalud.csg.gob.mx/'
+        lugar = {f[1]: (g['id'], i) for g in self.guias.values() if g['s'] == 'p' for i, f in enumerate(g['f'])}
+        for archivo, pagina, texto in q['codigos']:
+            u = texto.lstrip('\ufeff')
+            u = base + q['cortos'][u] if u in q['cortos'] else u if u.startswith('http') else 'https://' + u
+            guia, n = lugar[archivo]
+            if lugar.get(u.removeprefix(base), ('',))[0] == guia:
+                continue  # el código que lleva al protocolo de la misma infografía
+            puestos = {c['d'][k][6]: donde for k, donde in c['g'][guia]}
+            self.assertIn([n, pagina], puestos.get(u, []), f'{archivo}, página {pagina}: {u}')
+
 
 if __name__ == '__main__':
     unittest.main()
