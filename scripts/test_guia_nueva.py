@@ -45,6 +45,9 @@ class Comprobar(unittest.TestCase):
     def test_pagina_que_no_existe(self):
         self.assertIn('página 9 no existe', self.problemas(lambda f: f['cambios']['1']['x'][0].__setitem__(7, [9])))
 
+    def test_pagina_del_documento_anterior(self):
+        self.assertIn('página 4 no existe', ' '.join(n.comprobar(ficha(), PAGS, GUIAS, ESCALAS, {}, antes={'1': ['una', 'dos']})))
+
     def test_reemplazo_dudoso_hay_que_decidirlo(self):
         self.assertIn('falta decidir', self.problemas(lambda f: f['por_confirmar'].append('2')))
 
@@ -66,6 +69,17 @@ class Comprobar(unittest.TestCase):
 
     def test_tabla_de_puntos_sin_atender(self):
         self.assertIn('parecen tener una tabla', self.problemas(lambda f: f['escalas'].update(tablas=[])))
+
+
+class Tablas(unittest.TestCase):
+    def test_formas_de_tabla_que_traen_las_guias(self):
+        p = ['Cuadro 1. Clasificación de Child-Pugh\nPuntuación\n   1      2      3\nAscitis  Ninguna  Leve  A tensión',
+             'Cuadro 3. Valoración de Apgar\n  Cero   Uno   Dos\nTono  Ausente  Regular  Bueno',
+             'Tabla 5. Índice pronóstico\nUn punto por cada una\n1. Edad mayor de 60 años',
+             'Anexo 34. Batería corta de desempeño físico\nNombre: CURP: Edad:',
+             'Contenido\nEscala de Norton ........ 12\nEscala de Braden ........ 13\nCuadro 3 ........ 14\nCuadro 4 ........ 15\nTotal de puntos ........ 16',
+             'El tratamiento se ajusta en cada consulta.']
+        self.assertEqual(sorted(x[0] for x in n.tablas_de_puntos(p)), [1, 2, 3, 4])
 
 
 class Incorporar(unittest.TestCase):
@@ -125,6 +139,21 @@ class Pendientes(unittest.TestCase):
         g = [GUIAS[0], {**GUIAS[1], 'rv': '2026-01-05'}, {'id': '3', 's': 'i', 't': 'X', 'rv': '2026-01-02'}]
         self.assertEqual(n.pendientes(g, self.HIST), [])
 
+    def test_retirada_no_queda_pendiente(self):
+        h = {'revisiones': [*self.HIST['revisiones'], {'d': '2026-01-09', 'cambios': [{'tipo': 'retirada', 'g': '2'}]}]}
+        self.assertEqual([x['id'] for x in n.pendientes(GUIAS, h)], ['3'])
+
+    def test_archivo_con_otro_nombre(self):
+        h = {'revisiones': [{'d': '2026-01-09', 'cambios': [{'tipo': 'actualizada', 'g': '2', 'id': '100GER.pdf', 'f': '100GER_1.pdf'}]}]}
+        self.assertEqual(n.al_dia(GUIAS[1], h)['f'], [['GER', '100GER_1.pdf']])
+        self.assertEqual(GUIAS[1]['f'], [['GER', '100GER.pdf']])
+
+    def test_documentos_anteriores(self):
+        por_id = {g['id']: g for g in GUIAS}
+        nueva = {'nueva': True, 'sus': ['1'], 'pos': []}
+        self.assertEqual([(v['id'], a) for v, a in n.anteriores({'id': '3'}, nueva, por_id)], [('1', '393GER.pdf')])
+        self.assertEqual([(v['id'], a) for v, a in n.anteriores(GUIAS[1], {'nueva': False, 'sus': [], 'pos': []}, por_id)], [('2', '100GER.pdf')])
+
     def test_clave_nueva_de_una_actualizada(self):
         self.assertEqual(n.al_dia(GUIAS[1], self.HIST)['k'], 'IMSS-100-25')
 
@@ -138,6 +167,14 @@ class Lectura(unittest.TestCase):
 
     def test_estructura_del_catalogo(self):
         self.assertEqual(n.estructura(self.PAGINA), ([['Evidencias y recomendaciones', [['Pregunta 1', 12, 0, 0, 11]]]], [('dia', 'Algoritmo 1', 13)]))
+
+    def test_pdf_incompleto_o_que_no_es_pdf(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = pathlib.Path(t) / 'x.pdf'
+            for datos, aviso in ((b'<html>', 'no es un PDF'), (b'%PDF-1.4 cortado', 'incompleto')):
+                f.write_bytes(datos)
+                with self.assertRaisesRegex(n.NoSePuede, aviso):
+                    n.paginas_pdf(f)
 
     def test_un_rechazo_detiene(self):
         import unittest.mock as m

@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.26",
+  "d": "2026-12-26",
+  "h": "11:43",
+  "c": [
+   "Si el IMSS cambia la clave, el título o el archivo de una guía sin cambiarla de página, el buscador ya muestra los datos nuevos y el enlace que abre.",
+   "Al agregar una guía nueva se encuentran más de sus escalas, también las que vienen en una página que es solo imagen."
+  ]
+ },
+ {
   "v": "1.25",
   "d": "2026-12-26",
   "h": "10:36",

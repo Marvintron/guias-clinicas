@@ -148,6 +148,14 @@ class Comparacion(unittest.TestCase):
             ('seccion', 'Neumología pediátrica', 'antes se llamaba «Neumología»')])
         self.assertEqual(c[0]['e'], {'id': '999', 's': 'i', 'k': 'IMSS-900-26', 'y': 2026, 't': 'Dolor lumbar', 'f': [['GER', '900GER.pdf'], ['GRR', '900GRR.pdf']], 'c': ['Pediatría'], 'tp': [], 'p': []})
 
+    def test_imss_cambia_clave_o_nombre_de_archivo_en_la_misma_pagina(self):
+        listas = {}
+        self.dia('i', IMSS, listas, '2027-01-01')
+        b = copy.deepcopy(IMSS)
+        b['docs']['850'] = {'t': 'GPC-IMSS-009-27, Asma en adultos', 'f': {'009GER_1.pdf': 12}}
+        c = self.dia('i', b, listas, '2027-01-04')
+        self.assertEqual(c[0]['n'], {'t': 'Asma en adultos', 'k': 'IMSS-009-27', 'y': 2027, 'f': [['GER', '009GER_1.pdf']]})
+
 
 class Conexion(unittest.TestCase):
     def test_un_fallo_pasajero_se_repite_y_un_rechazo_no(self):

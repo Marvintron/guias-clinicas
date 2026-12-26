@@ -2,6 +2,7 @@
 """Incorpora al buscador las guías que detecta la revisión diaria. El procedimiento está en GUIA_NUEVA.md.
 
   python3 scripts/guia_nueva.py pendientes          qué falta por incorporar
+  python3 scripts/guia_nueva.py copias ID           qué archivos hacen falta, para buscarlos primero entre los ya guardados
   python3 scripts/guia_nueva.py traer ID DIR        baja el documento, saca su texto y prepara DIR/ficha.json
   python3 scripts/guia_nueva.py escalas DIR         escalas que menciona y páginas que parecen tener una tabla de puntos
   python3 scripts/guia_nueva.py copia DIR           PDF de una guía del catálogo, que solo existe en línea, para guardarla
@@ -10,11 +11,13 @@
 
 El catálogo nacional y PRONAM se bajan de su sitio oficial. Los PDF del IMSS y de IMSS-Bienestar se
 bajan con un navegador y se dejan en DIR/pdf antes de `traer`. Lo que se escribe a mano va en
-ficha.json. Aquí se comprueba lo que se puede comprobar solo: que cada página y sección citada exista,
+ficha.json. Un archivo que ya está en DIR no se vuelve a pedir: DIR/pdf es para el documento nuevo y
+DIR/antes para el de la guía que se reemplaza, o la versión anterior del mismo. Aquí se comprueba lo que se puede comprobar solo: que cada página y sección citada exista,
 que no haya dosis copiadas, y que los renglones y puntos de una escala salgan en su página.
 """
 import argparse
 import collections
+import concurrent.futures
 import html
 import html.parser
 import json
@@ -71,6 +74,10 @@ def pendientes(guias, hist):
         for c in revision['cambios']:
             i = c.get('g') or c.get('e', {}).get('id')
             if not i or i not in todas or c['tipo'] == 'seccion':
+                continue
+            if c['tipo'] == 'retirada':
+                # Ya no está en su lista: el buscador lo avisa solo y no hay documento que leer.
+                salida.pop(i, None)
                 continue
             g = por_id.get(i)
             if g and g.get('rv', '') >= revision['d']:
@@ -260,20 +267,34 @@ def paginas_catalogo(cont, d):
 
 
 def paginas_pdf(ruta):
-    """Texto por página. Si el PDF es un escaneo sin texto, se lee con tesseract."""
+    """Texto por página. Las páginas que son una imagen se leen con tesseract."""
     cabeza = ruta.read_bytes()[:5]
     if cabeza != b'%PDF-':
         raise NoSePuede(f'{ruta.name} no es un PDF')
-    t = subprocess.run(['pdftotext', '-layout', str(ruta), '-'], capture_output=True, check=True).stdout.decode('utf-8', 'replace').split('\f')[:-1]
-    if sum(map(len, t)) >= 120 * len(t):
-        return t
-    salida = []
-    for n in range(1, len(t) + 1):
-        base = ruta.with_name(f'{ruta.stem}-{n}')
-        subprocess.run(['pdftoppm', '-r', '200', '-gray', '-png', '-singlefile', '-f', str(n), '-l', str(n), str(ruta), str(base)], check=True)
-        salida.append(subprocess.run(['tesseract', f'{base}.png', '-', '-l', 'spa', '--psm', '6'], capture_output=True).stdout.decode('utf-8', 'replace'))
+    if b'%%EOF' not in ruta.read_bytes()[-2048:]:
+        raise NoSePuede(f'{ruta.name} llegó incompleto: bórralo y bájalo otra vez')
+    leido = subprocess.run(['pdftotext', '-layout', str(ruta), '-'], capture_output=True)
+    if leido.returncode:
+        raise NoSePuede(f'{ruta.name} no se puede leer: ' + leido.stderr.decode('utf-8', 'replace')[:200].strip())
+    t = leido.stdout.decode('utf-8', 'replace').split('\f')[:-1]
+    # Una página casi sin letras es una imagen: un escaneo, o una hoja con una escala dentro de un PDF normal.
+    faltan = [n for n, texto in enumerate(t, 1) if len(re.sub(r'[\W_]+', '', texto)) < 60]
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as hilos:
+        for n, leido in zip(faltan, hilos.map(lambda n: leer_pagina(ruta, n), faltan)):
+            t[n - 1] = max(t[n - 1], leido, key=len)
+    return t
+
+
+def leer_pagina(ruta, n):
+    """Texto de una página que es imagen. Se guarda, para seguir donde se quedó si se corta."""
+    base = ruta.with_name(f'{ruta.stem}-{n}')
+    listo = pathlib.Path(f'{base}.txt')
+    if not listo.exists():
+        subprocess.run(['pdftoppm', '-r', '150', '-gray', '-png', '-singlefile', '-f', str(n), '-l', str(n), str(ruta), str(base)], check=True)
+        r = subprocess.run(['tesseract', f'{base}.png', '-', '-l', 'spa', '--psm', '6'], capture_output=True, env={**os.environ, 'OMP_THREAD_LIMIT': '1'})
         os.remove(f'{base}.png')
-    return salida
+        listo.write_text(r.stdout.decode('utf-8', 'replace'), 'utf-8')
+    return listo.read_text('utf-8')
 
 
 def principal(g):
@@ -287,7 +308,9 @@ def al_dia(g, hist):
     for revision in hist['revisiones']:
         for c in revision['cambios']:
             if (c.get('g') or c.get('e', {}).get('id')) == g['id'] and revision['d'] > g.get('rv', ''):
-                g.update(c.get('n', {}))
+                g.update({k: list(v) if k == 'f' else v for k, v in c.get('n', {}).items()})
+                if c.get('f'):
+                    g['f'] = [[f[0], c['f'], *f[2:]] if nombre(f) == c['id'] else f for f in g['f']]
                 g['f'] += [f for f in [c.get('mas')] if f and f not in g['f']]
     # La página abre el primer archivo: el documento va antes que su infografía.
     g['f'].sort(key=lambda f: f[0] == 'Infografía')
@@ -298,13 +321,52 @@ def nombre(f):
     return urllib.parse.unquote(f[1]).rsplit('/', 1)[-1]
 
 
-def traer(i, d):
+def buscar(i):
+    """La guía al día y lo que hay pendiente de ella."""
     guias, hist = H.leer('guias.json'), H.leer('historial.json')
     g = next((g for g in H.con_detectadas(guias, hist) if g['id'] == i), None)
     if not g:
         raise NoSePuede(f'{i} no está entre las guías del buscador ni entre las detectadas')
-    g = al_dia(g, hist)
     p = next((p for p in pendientes(guias, hist) if p['id'] == i), {'sus': [], 'pos': [], 'hasta': H.hoy(), 'nueva': i not in {g['id'] for g in guias}, 'que': []})
+    return al_dia(g, hist), p, {x['id']: x for x in guias}
+
+
+def anteriores(g, p, por_id):
+    """Documentos con los que hay que comparar: [(guía, archivo)]. Una guía que cambió en su lugar se compara consigo misma."""
+    viejas = [por_id[x] for x in p['sus'] + p['pos'] if x in por_id]
+    if not p['nueva']:
+        viejas.append(por_id[g['id']])
+    return [(v, nombre(v['f'][principal(v)])) for v in viejas if v['s'] != 'n']
+
+
+def ver_copias(i):
+    g, p, por_id = buscar(i)
+    print('Primero se busca cada archivo entre las copias guardadas. Solo lo que falte se pide al sitio oficial.')
+    if g['s'] != 'n':
+        for f in g['f']:
+            ya = any(nombre(f) == nombre(x) for x in por_id.get(i, {}).get('f', []))
+            nota = 'la copia guardada es la versión anterior: va en DIR/antes, y la nueva se baja' if ya else 'si ya está guardado, no se baja'
+            print(f'  DIR/pdf/{nombre(f)}: {nota}. {BASE[g["s"]]}{f[1]}')
+    for v, archivo in anteriores(g, p, por_id):
+        print(f'  DIR/antes/{archivo}: {v.get("k") or v["t"]}, para comparar. Si no está guardado: {BASE[v["s"]]}{v["f"][principal(v)][1]}')
+    for x in p['sus'] + p['pos'] + ([] if p['nueva'] else [i]):
+        if x in por_id and por_id[x]['s'] == 'n':
+            print(f'  {por_id[x]["k"]} es del catálogo: su versión anterior solo existe en las copias guardadas (secciones y figuras).')
+
+
+def leer_anteriores(g, p, por_id, d):
+    """Texto de los documentos anteriores que haya en DIR/antes, para comparar y comprobar las páginas que se citan."""
+    leidos = {}
+    for v, archivo in anteriores(g, p, por_id):
+        if (d / 'antes' / archivo).exists():
+            leidos[v['id']] = paginas_pdf(d / 'antes' / archivo)
+        else:
+            print(f'Falta el documento anterior: DIR/antes/{archivo}. Primero se busca entre las copias guardadas.')
+    (d / 'antes.json').write_text(json.dumps(leidos, ensure_ascii=False), 'utf-8')
+
+
+def traer(i, d):
+    g, p, por_id = buscar(i)
     d.mkdir(parents=True, exist_ok=True)
     cont = None
     if g['s'] == 'n':
@@ -319,6 +381,7 @@ def traer(i, d):
                     raise NoSePuede(f'falta {q}: bájalo con el navegador desde {BASE[g["s"]]}{f[1]}')
                 q.write_bytes(bajar(PRO + f[1]))
         pags = paginas_pdf(d / 'pdf' / nombre(g['f'][principal(g)]))
+    leer_anteriores(g, p, por_id, d)
     (d / 'paginas.json').write_text(json.dumps(pags, ensure_ascii=False), 'utf-8')
     ficha = d / 'ficha.json'
     if not ficha.exists():
@@ -384,16 +447,29 @@ def menciones(pags, patrones):
     return salida
 
 
+FILA = re.compile(r'[a-z)][^\n]*?[ \t]{2,}[+-]?\d{1,2}(?:\s*(?:puntos?|pts?))?[ \t]*$|[a-z)] ?[+-]?\d{1,2} puntos?\b', re.M)
+COLUMNAS = re.compile(r'^[^\n]{0,60}?(?:\b0\s+1\s+2\b|\b1\s{2,}2\s{2,}3\b|\bcero\s+uno\s+dos\b)', re.M)
+TITULO = re.compile(r'^[^\n]{0,40}\b(?:cuadro|tabla|anexo|figura|escala|cuestionario|test|indice)\b[^\n]{0,80}', re.M)
+MIDE = re.compile(r'\b(?:escala|indice|puntajes?|puntuacion|score|cuestionario|test|bateria|valoracion|clasificacion)\b')
+
+
 def tablas_de_puntos(pags):
-    """Páginas que parecen traer una tabla de puntos: habla de puntaje y tiene varios renglones que terminan en número."""
+    """Páginas que parecen traer una escala. Se señalan de más a propósito: cada una se mira en imagen.
+
+    Se señala una página si habla de puntos y tiene renglones que terminan en número, o si tiene el título
+    de una escala y además columnas 0, 1, 2, habla de puntos o es un formato para llenar. Los índices del documento no cuentan.
+    """
     salida = []
     for n, p in enumerate(sin_bibliografia(pags), 1):
         t = plano(p)
         habla = len(re.findall(r'\b(puntos?|puntajes?|puntuacion|score|escala|total|valoracion)\b', t))
-        filas = len(re.findall(r'(?m)[a-z)][^\n]*?[ \t]{2,}[+-]?\d{1,2}(?:\s*(?:puntos?|pts?))?[ \t]*$|[a-z)] ?[+-]?\d{1,2} puntos?\b', t))
-        if habla >= 2 and filas >= 3:
+        if habla == 0 and not MIDE.search(t) or len(re.findall(r'\.{5,}', t)) > 4:
+            continue
+        filas = len(FILA.findall(t))
+        titulo = any(MIDE.search(x) for x in TITULO.findall(t))
+        if habla >= 2 and filas >= 3 or titulo and (COLUMNAS.search(t) or re.search(r'\b(un punto|puntuacion|puntaje|puntos|curp|expediente)\b', t)):
             salida.append((n, filas, habla))
-    return sorted(salida, key=lambda x: -x[1])
+    return sorted(salida, key=lambda x: (-x[1], -x[2]))
 
 
 def ver_escalas(d):
@@ -407,7 +483,7 @@ def ver_escalas(d):
         print(f'  {i}: páginas {ps[:12]}; {"con tabla" if e.get("v") else "sin tabla"}{", tiene dueño: no se copia" if e.get("l") == "D" else ""}{"" if e else ", todavía no está en la lista"}')
     print('Páginas que parecen tener una tabla de puntos (ver la imagen de cada una):')
     for n, filas, habla in tablas_de_puntos(pags):
-        print(f'  página {n}: {filas} renglones con número; {re.sub(chr(92) + "s+", " ", pags[n - 1])[:110].strip()}')
+        print(f'  página {n}: {re.sub(chr(92) + "s+", " ", pags[n - 1])[:110].strip()}')
     return m
 
 
@@ -469,7 +545,7 @@ def revisar_escala(e, pags, conocidas):
     return mal
 
 
-def comprobar(f, pags, guias, escalas, contenido, cambios=None):
+def comprobar(f, pags, guias, escalas, contenido, cambios=None, antes=None):
     """Todos los problemas de una ficha. Vacío si se puede incorporar."""
     mal, e = [], f['entrada']
     por_id = {g['id']: g for g in guias}
@@ -535,7 +611,7 @@ def comprobar(f, pags, guias, escalas, contenido, cambios=None):
             if y[1] != 'x' and not y[7]:
                 mal.append(f'{y[2]}: falta dónde lo dice la nueva')
             mal += [f'{y[2]}: {m}' for m in referencias(y[7], e, pags, c)[1]]
-            mal += [f'{y[2]}: {m}' for m in referencias(y[6], por_id.get(i), None, contenido.get(i[1:]))[1]]
+            mal += [f'{y[2]}: {m}' for m in referencias(y[6], por_id.get(i), (antes or {}).get(i), contenido.get(i[1:]))[1]]
     s = f['escalas']
     conocidas = {x['id']: x for x in escalas}
     for i, ps in s['menciona'].items():
@@ -659,13 +735,13 @@ def poner_escalas(escalas, f, guias):
     escalas.sort(key=lambda x: (x['m'], plano(x['n'])))
 
 
-def incorporar(f, pags, raiz=None):
+def incorporar(f, pags, raiz=None, antes=None):
     """Escribe la ficha en los datos del buscador. Repetirlo no duplica nada."""
     raiz = raiz or H.RAIZ
     lee = lambda n: json.loads((raiz / n).read_text('utf-8'))
     pon = lambda n, x: (raiz / n).write_text(json.dumps(x, ensure_ascii=False, separators=(',', ':')), 'utf-8')
     guias, escalas, cont = lee('guias.json'), lee('escalas.json'), lee('contenido.json')
-    mal = comprobar(f, pags, guias, escalas, cont, lee('cambios_guias.json'))
+    mal = comprobar(f, pags, guias, escalas, cont, lee('cambios_guias.json'), antes)
     if mal:
         raise NoSePuede('la ficha tiene problemas:\n- ' + '\n- '.join(mal))
     por_id = {g['id']: g for g in guias}
@@ -708,13 +784,15 @@ def incorporar(f, pags, raiz=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('orden', choices=['pendientes', 'traer', 'escalas', 'copia', 'revisar', 'incorporar'])
+    p.add_argument('orden', choices=['pendientes', 'copias', 'traer', 'escalas', 'copia', 'revisar', 'incorporar'])
     p.add_argument('datos', nargs='*')
     a = p.parse_args()
     try:
         if a.orden == 'pendientes':
             L = pendientes(H.leer('guias.json'), H.leer('historial.json'))
             print(json.dumps(L, ensure_ascii=False, indent=1) if L else 'Nada pendiente.')
+        elif a.orden == 'copias':
+            ver_copias(a.datos[0])
         elif a.orden == 'traer':
             traer(a.datos[0], pathlib.Path(a.datos[1]))
         elif a.orden == 'escalas':
@@ -724,13 +802,14 @@ def main():
         else:
             d = pathlib.Path(a.datos[0])
             f, pags = json.loads((d / 'ficha.json').read_text('utf-8')), json.loads((d / 'paginas.json').read_text('utf-8'))
+            antes = json.loads((d / 'antes.json').read_text('utf-8')) if (d / 'antes.json').exists() else {}
             if f['entrada']['s'] == 'n':
                 pags = paginas_catalogo(f['contenido'], d)
             if a.orden == 'revisar':
-                mal = comprobar(f, pags, H.leer('guias.json'), H.leer('escalas.json'), H.leer('contenido.json'), H.leer('cambios_guias.json'))
+                mal = comprobar(f, pags, H.leer('guias.json'), H.leer('escalas.json'), H.leer('contenido.json'), H.leer('cambios_guias.json'), antes)
                 print('\n'.join('- ' + m for m in mal) or 'Sin problemas.')
                 return bool(mal)
-            e = incorporar(f, pags)
+            e = incorporar(f, pags, antes=antes)
             print('Incorporada:', e.get('k', ''), e['t'])
     except NoSePuede as e:
         print('No se puede:', e)

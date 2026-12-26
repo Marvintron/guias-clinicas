@@ -253,6 +253,14 @@ def comparar(src, antes, ahora, dia, guias=()):
             n = {}
             if src == 'n':
                 n = {**({'t': y['t']} if x['t'] != y['t'] else {}), **(del_catalogo(y) if y['k'] and x['k'] != y['k'] else {})}
+            elif src == 'i':
+                # El IMSS puede cambiar el título, la clave o el nombre de los archivos sin cambiar de página.
+                g, e = en_el_buscador(src, i, guias) or {}, entrada(src, i, y)
+                if x['t'] != y['t']:
+                    n = {k: e[k] for k in ('t', 'k', 'y') if k in e}
+                if x['f'].keys() != y['f'].keys():
+                    rotulo = {urllib.parse.unquote(f[1]): f[0] for f in g.get('f', [])}
+                    n['f'] = [[rotulo.get(urllib.parse.unquote(f[1]), f[0]), f[1]] for f in e['f']]
             anota('actualizada', i, y, '; '.join(d), **({'n': n} if n else {}))
         A[i] = y
     viejas, nuevas = [s for s in antes['secs'] if s not in ahora['secs']], [s for s in ahora['secs'] if s not in antes['secs']]

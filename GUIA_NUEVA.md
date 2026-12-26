@@ -12,19 +12,36 @@ python3 scripts/guia_nueva.py pendientes
 
 Si dice «Nada pendiente», no hay más que hacer. Si hay varias, terminar una antes de empezar la siguiente.
 
-## 2. Bajar el documento
+## 2. Reunir los documentos
+
+Primero lo que ya está guardado. Al sitio oficial solo se le pide lo que falte.
+
+```
+python3 scripts/guia_nueva.py copias ID
+```
+
+Dice qué archivos hacen falta. Buscar cada uno por su nombre entre las copias guardadas y ponerlo donde indica:
+
+- `DIR/pdf`: el documento nuevo. Si la guía ya estaba y cambió su archivo, la copia guardada es la versión anterior y no sirve aquí.
+- `DIR/antes`: el documento de la guía que se reemplaza, o la versión anterior de la misma. Con él se compara y se comprueba que existan las páginas que se citan.
+
+Lo que no esté guardado se baja del sitio oficial:
 
 - **Catálogo nacional y PRONAM:** `python3 scripts/guia_nueva.py traer ID DIR`. Una guía del catálogo tarda unos 8 minutos. Si se corta, el mismo comando sigue donde se quedó. `copia DIR` hace un PDF de la guía del catálogo, que solo existe en línea.
 - **IMSS e IMSS-Bienestar:** bajar los PDF con el navegador desde su enlace oficial, uno por uno y con 11 segundos o más entre cada uno. Dejarlos en `DIR/pdf` con su nombre original y correr `traer`.
+
+Reglas con los sitios:
+
+- Seguir el `robots.txt` de cada uno. El del IMSS pide 10 segundos entre consultas y permite las páginas de las guías y sus PDF. El del Diario Oficial pide que ningún programa lea sus notas: la fecha se toma del propio documento, y si no la trae se deja vacía.
 - Si un sitio rechaza la descarga, parar y avisar. No se insiste, no se cambia el ritmo y no se busca otra forma de entrar.
 
-Las copias van a la carpeta privada, no al repositorio.
+Las copias nuevas van a la carpeta privada, no al repositorio. Una versión nueva nunca se guarda encima de la anterior: se guarda junto a ella, con la fecha en el nombre.
 
 ## 3. Escribir la ficha
 
 `traer` deja `DIR/ficha.json`. Leer el documento completo (`DIR/paginas.json`, y la página en imagen cuando haya cuadros o un escaneo) y llenar:
 
-- **entrada:** título en minúsculas, temas (`tp`), pacientes (`p`: `rn`, `ped`, `emb`, `may`), clave, año. En PRONAM, revisar el Diario Oficial. `rel` es para guías del mismo tema.
+- **entrada:** título en minúsculas, temas (`tp`), pacientes (`p`: `rn`, `ped`, `emb`, `may`), clave, año. `rel` es para guías del mismo tema.
 - **resumen:** `de` (de qué trata), `dx` (diagnóstico), `tx` (tratamiento), `ref` (cuándo referir), o `util` si no trata de una enfermedad. Palabras propias, frases cortas con punto final, sin dosis y sin rayas.
 - **fechas:** las que dice el documento: `pub`, `act`, y en PRONAM `dof`, `dofa` y `ed`. Si no dice, se deja vacío.
 - **contenido** (catálogo): título propio y una línea para cada pregunta, algoritmo, cuadro y tabla de medicamentos. Ver la imagen de cada figura antes de describirla.
@@ -44,7 +61,7 @@ Por cada guía reemplazada, en `cambios`:
 
 - El tipo es `c` (cambió), `n` (nuevo) o `x` (ya no aparece). El 1 final marca lo más importante.
 - Van las páginas del documento anterior y luego las del nuevo. Si es del catálogo, se pone el número de sección o el nombre de la imagen.
-- Leer las dos guías. Antes de escribir «nuevo» o «ya no aparece», buscar la palabra y sus sinónimos en los dos textos.
+- Leer las dos guías. `DIR/antes.json` trae el texto de la anterior por página. Antes de escribir «nuevo» o «ya no aparece», buscar la palabra y sus sinónimos en los dos textos.
 - Si cambió una dosis o un punto de corte, decir que cambió, sin copiar la cifra.
 
 ## 6. Escalas
@@ -52,6 +69,8 @@ Por cada guía reemplazada, en `cambios`:
 ```
 python3 scripts/guia_nueva.py escalas DIR
 ```
+
+La segunda lista señala páginas de más a propósito. Hay que ver todas en imagen, y aun así puede faltar alguna: en una prueba con 43 tablas conocidas encontró 41.
 
 - **menciona:** las escalas conocidas que usa la guía, con sus páginas. Quitar las que solo salen en una referencia.
 - **tablas:** si la guía trae una tabla de puntos, transcribirla con la imagen de la página a la vista y comparar renglón por renglón: opciones, puntos y niveles. Anotar en `imagen` qué página se comparó. Si la escala ya existe, la versión nueva queda aparte con su año. Nunca se mezclan dos versiones.

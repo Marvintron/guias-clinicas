@@ -119,7 +119,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. <span id="pief"></span> Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.25',PREVIA=/*PREVIA*/null;
+const VERSION='1.26',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -179,7 +179,7 @@ function detectado(){const m=new Map(G.map(g=>[g.id,g])),pon=(g,f)=>{if(!g.f.som
     if(c.e&&!g){g={...c.e,nv:r.d};G.push(g);m.set(g.id,g)}else if(c.e&&g.nv&&g.s!='n')c.e.f.forEach(f=>pon(g,f));
     if(!g||g.rv>=r.d)continue;
     if(c.mas)pon(g,c.mas);if(c.f){const v=g.f.find(f=>decodeURIComponent(f[1]).split('/').pop()==c.id);if(v)v[1]=c.f}
-    if(c.tipo=='retirada')g.ret=r.d;if(c.tipo=='nueva')delete g.ret;if(c.tipo=='actualizada'){g.act=r.d;g.que=c.det;if(c.n?.k)delete g.ay;Object.assign(g,c.n)}
+    if(c.tipo=='retirada')g.ret=r.d;if(c.tipo=='nueva')delete g.ret;if(c.tipo=='actualizada'){g.act=r.d;g.que=c.det;if(c.n?.k)delete g.ay;Object.assign(g,structuredClone(c.n))}
     // La versión anterior pasa al archivo. Si solo coincide el número o el título, se avisa sin afirmarlo.
     for(const i of c.sus||[]){const o=m.get(i);if(o&&!o.rep&&o!=g){o.rep=g.id;o.repd=r.d}}
     for(const i of c.pos||[]){const o=m.get(i);if(o&&!o.rep&&o!=g){(o.pos??=[]).push([g.id,r.d]);(g.pde??=[]).push(i)}}}}
