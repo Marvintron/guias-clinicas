@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.40",
+  "d": "2026-12-26",
+  "h": "20:29",
+  "c": [
+   "Avisos en «Mis guías»: al abrir el sitio, dice cuáles de tus guías guardadas cambiaron, tienen otra versión, salieron de la lista oficial o tienen un enlace que no abre.",
+   "Con un botón cambias la guía anterior por la nueva. Todo se queda en tu aparato."
+  ]
+ },
+ {
   "v": "1.39",
   "d": "2026-12-26",
   "h": "20:10",
