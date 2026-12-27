@@ -94,3 +94,11 @@ Si es de PRONAM, leer sus códigos QR con `python3 scripts/leer_qr.py salida.jso
 `incorporar` no escribe nada si la ficha tiene problemas. También recalcula las páginas clave (`claves.json`) y quita de `comparadas.json` las comparaciones de la guía que cambió. Si la nueva convive con otra vigente del mismo tema, se puede escribir otra comparación ahí. Abrir la guía, su comparación y su escala en la página, en computadora y en teléfono. Subir la versión en `index.html` y agregar el renglón en `versiones.json`.
 
 Todo lo que se escribe así aparece como hecho con IA y sin revisión médica. Las calculadoras conservan esa marca hasta que un médico las compare con el documento oficial.
+
+## Si cambia una guía con fechas o una lista por servicio
+
+`herramientas.json` guarda las fechas del embarazo (`emb`, `emx`), el calendario infantil (`nin`), las listas por servicio (`serv`) y los factores de unidades (`uni`).
+
+- Si cambia PRONAM Vacunación (`p4`), PRONAM 1000 días (`p5`), IMSS-028-22 (`n3079`), IMSS-320 (`n3027`) o la guía técnica de IMSS-Bienestar (`b12`), la página avisa sola. Compara cada renglón con la imagen de la página nueva, corrige lo que cambió y el número de página, y pon la fecha de hoy en `d` para quitar el aviso.
+- Nunca se infieren semanas ni edades que el documento no diga.
+- En `serv`, una guía sustituida se cambia sola por la nueva. Si llega una guía nueva importante para un servicio, agrégala. Revisa el título completo: algunas son solo para menores de 18 años.
