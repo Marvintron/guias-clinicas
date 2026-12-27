@@ -5,7 +5,7 @@ const COPIA = 'guias-2';
 // El índice de palabras va aparte: cada archivo lleva su huella en el nombre, así que una vez guardado no se vuelve a pedir.
 const CAJON = 'guias-idx';
 const BASE = ['./', 'guias.json', 'contenido.json', 'historial.json', 'fechas.json', 'resumenes.json', 'enlaces.json', 'revisados.json', 'escalas.json',
-  'versiones.json', 'sistema.json', 'complementos.json', 'cambios_guias.json', 'internacional.json', 'claves.json', 'comparadas.json', 'idx/_.json', 'idx/ref.json', 'idx/palabras.json', 'manifest.webmanifest', 'icono-192.png'];
+  'versiones.json', 'sistema.json', 'complementos.json', 'cambios_guias.json', 'internacional.json', 'claves.json', 'comparadas.json', 'idx/_.json', 'idx/ref.json', 'idx/palabras.json', 'manifest.webmanifest', 'icono-192.png', 'letra.woff2'];
 // Sin lo que va después del «?», para guardar una sola copia de cada archivo.
 const clave = u => { const x = new URL(u, self.registration.scope); return x.origin + x.pathname; };
 const guardar = async (u, r) => { if (r.ok && r.type == 'basic') await (await caches.open(COPIA)).put(clave(u), r.clone()); return r; };

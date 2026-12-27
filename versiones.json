@@ -1,5 +1,17 @@
 [
  {
+  "v": "1.39",
+  "d": "2026-12-26",
+  "h": "20:10",
+  "c": [
+   "La página ya no se queda en blanco cuando la red del hospital bloquea a Google: la letra ahora viene con el sitio, que no pide nada a otros servidores.",
+   "Los colores se ven bien en iPhone con sistema anterior a iOS 17.5.",
+   "Si una parte de la página no carga o llega dañada, lo demás sigue funcionando y sale un aviso con el botón «Volver a cargar».",
+   "Los navegadores muy antiguos ven un aviso con los enlaces a los sitios oficiales, en vez de «Cargando».",
+   "Más protección: aunque alguien lograra meter código en la página, no podría mandar datos a otro sitio."
+  ]
+ },
+ {
   "v": "1.38",
   "d": "2026-12-26",
   "h": "18:52",

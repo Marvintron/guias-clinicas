@@ -31,7 +31,8 @@ def servir():
 def buscar(pag, texto):
     pag.fill('#q', texto)
     pag.wait_for_timeout(250)
-    pag.wait_for_function("!document.querySelector('#main').innerText.includes('Buscando dentro')", timeout=15000)
+    # Sin wait_for_function: la página prohíbe convertir texto en código, y esa espera lo necesita.
+    pag.locator('#main:not(:has-text("Buscando dentro"))').wait_for(timeout=15000)
     return {
         'titulos': [plano(t) for t in pag.locator('.g h3').all_inner_texts()],
         'escalas': ' '.join(pag.locator('.enc').all_inner_texts()),
