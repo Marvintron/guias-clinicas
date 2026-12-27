@@ -77,8 +77,21 @@ class Datos(unittest.TestCase):
             self.assertEqual(paginas, fichas[archivo][4], archivo)
         citados = {k for l in c['g'].values() for k, _ in l}
         for i, d in enumerate(c['d']):
-            if len(d) > 9:  # para pacientes: se puede mandar el enlace y se sabe de qué protocolo viene
-                self.assertTrue(d[9] and d[6].startswith('https://') and i in citados, d[0])
+            enlaces = [d[6]] if d[6] else [u for _, u in d[10]] if len(d) > 10 else []
+            self.assertTrue(all(u.startswith('https://') for u in enlaces), d[0])
+            self.assertIn(i, citados, d[0])
+            if len(d) > 9 and d[9]:  # para pacientes: se puede mandar el enlace
+                self.assertTrue(enlaces, d[0])
+        # Los códigos que vienen dentro de esos materiales también tienen su enlace.
+        puestos = {d[6] for d in c['d']}
+        for archivo, pagina, u in self.lee('pruebas/codigos_qr.json')['dentro']:
+            self.assertIn(u, puestos, f'{archivo}, página {pagina}')
+        for guia, lista in c['g'].items():
+            self.assertIn(guia, self.guias)
+            self.assertEqual(len({k for k, _ in lista}), len(lista), guia)
+            for _, donde in lista:
+                for lugar in donde if isinstance(donde, list) else []:
+                    self.assertEqual(isinstance(lugar[0], str), self.guias[guia]['s'] == 'n', guia)
 
 
 if __name__ == '__main__':

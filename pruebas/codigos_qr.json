@@ -1,336 +1,368 @@
 {
-"leidos": "2026-12-26",
-"cortos": {
-"https://bit.ly/42quJfn?r=qr": "infografia-sobrepeso-y-obesidad.pdf",
-"https://bit.ly/4wfF2R2?r=qr": "infografia-hipertension-arterial-sistemica.pdf",
-"https://bit.ly/4dxNe7P?r=qr": "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-"https://bit.ly/3QPlXoL?r=qr": "infografia-enfermedad-cronica-renal.pdf"
-},
-"codigos": [
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/aprendiendo-amamantar.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/calculadora-IMC"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/guia-alimentaria-mujeres-embarazadas.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/indice-de-coopland.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/lactancia-materna.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/graficas-de-crecimiento-cdc.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/manual-prueba-edi.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/puntuacion-z-graficas-oms.pdf"
-],
-[
-"infografia-1000-dias-de-vida.pdf",
-2,
-"﻿https://pronamsalud.csg.gob.mx/guia-alimentaria-niñasyniños.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/clasificacion-bi-rads.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/diagnostico-y-tratamiento-mamario.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/lineamientos-prevencion-diagnostico-tratamiento-control-cancer-de-mama.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf"
-],
-[
-"infografia-cancer-de-mama.pdf",
-2,
-"pronamsalud.csg.gob.mx/autoexploracion-mamaria.mp4"
-],
-[
-"infografia-dengue.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-dengue.pdf"
-],
-[
-"infografia-dengue.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-dengue.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/guia-de-actividad-fisica.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/guia-de-alimentacion.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/manual-viviendo-con-diabetes-viviendo-bien.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/medicamentos-antidiabeticos.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
-],
-[
-"infografia-diabetes-tipo2-sindrome-metabolico.pdf",
-3,
-"https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
-],
-[
-"infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/datos-radiologicos-de-tumor-oseo-maligno.pdf"
-],
-[
-"infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/perimetro-cefalico.pdf"
-],
-[
-"infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pupila-blanca.pdf"
-],
-[
-"infografia-enfermedad-cronica-renal.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/calculadora-TFGe"
-],
-[
-"infografia-enfermedad-cronica-renal.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf"
-],
-[
-"infografia-enfermedad-cronica-renal.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
-],
-[
-"infografia-enfermedad-cronica-renal.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf"
-],
-[
-"infografia-enfermedad-cronica-renal.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/escala-fragilidad-rockwood.pdf"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-1,
-"https://www.paho.org/cardioapp/web/#/cvrisk"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
-],
-[
-"infografia-hipertension-arterial-sistemica.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/actividad-fisica-oms.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/calculadora-IMC"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/guia-de-alimentacion.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/actividad-fisica-oms.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/calculadora-IMC"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/comida-no-saludable.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/eoss-p.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/graficas-de-crecimiento-cdc.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
-],
-[
-"infografia-sobrepeso-y-obesidad.pdf",
-2,
-"https://pronamsalud.csg.gob.mx/puntuacion-z-graficas-oms.pdf"
-],
-[
-"infografia-sx-cardio-renal-metabolico.pdf",
-1,
-"https://bit.ly/3QPlXoL?r=qr"
-],
-[
-"infografia-sx-cardio-renal-metabolico.pdf",
-1,
-"https://bit.ly/42quJfn?r=qr"
-],
-[
-"infografia-sx-cardio-renal-metabolico.pdf",
-1,
-"https://bit.ly/4dxNe7P?r=qr"
-],
-[
-"infografia-sx-cardio-renal-metabolico.pdf",
-1,
-"https://bit.ly/4wfF2R2?r=qr"
-],
-[
-"infografia-sx-cardio-renal-metabolico.pdf",
-1,
-"https://www.paho.org/cardioapp/web/#/cvrisk"
-],
-[
-"infografia-vacunacion-a-lo-largo-de-la-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/lineamientos-generales-programa-universal-vacunacion-2025.pdf"
-],
-[
-"infografia-vacunacion-a-lo-largo-de-la-vida.pdf",
-1,
-"https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
-],
-[
-"pronam-hipertension-arterial-sistemica.pdf",
-10,
-"https://www.paho.org/cardioapp/web/#/cvrisk"
-],
-[
-"pronam-retinoblastoma.pdf",
-19,
-"https://pronamsalud.csg.gob.mx/tabla-de-clasificacion-internacional-de-retinoblastoma-intraocular.pdf"
-]
-]
+ "leidos": "2026-12-26",
+ "cortos": {
+  "https://bit.ly/42quJfn?r=qr": "infografia-sobrepeso-y-obesidad.pdf",
+  "https://bit.ly/4wfF2R2?r=qr": "infografia-hipertension-arterial-sistemica.pdf",
+  "https://bit.ly/4dxNe7P?r=qr": "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+  "https://bit.ly/3QPlXoL?r=qr": "infografia-enfermedad-cronica-renal.pdf"
+ },
+ "codigos": [
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/aprendiendo-amamantar.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/calculadora-IMC"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/guia-alimentaria-mujeres-embarazadas.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/indice-de-coopland.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/lactancia-materna.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/graficas-de-crecimiento-cdc.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/manual-prueba-edi.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/puntuacion-z-graficas-oms.pdf"
+  ],
+  [
+   "infografia-1000-dias-de-vida.pdf",
+   2,
+   "﻿https://pronamsalud.csg.gob.mx/guia-alimentaria-niñasyniños.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/clasificacion-bi-rads.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/diagnostico-y-tratamiento-mamario.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/lineamientos-prevencion-diagnostico-tratamiento-control-cancer-de-mama.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf"
+  ],
+  [
+   "infografia-cancer-de-mama.pdf",
+   2,
+   "pronamsalud.csg.gob.mx/autoexploracion-mamaria.mp4"
+  ],
+  [
+   "infografia-dengue.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-dengue.pdf"
+  ],
+  [
+   "infografia-dengue.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-dengue.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/guia-de-actividad-fisica.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/guia-de-alimentacion.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/manual-viviendo-con-diabetes-viviendo-bien.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/medicamentos-antidiabeticos.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+  ],
+  [
+   "infografia-diabetes-tipo2-sindrome-metabolico.pdf",
+   3,
+   "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+  ],
+  [
+   "infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/datos-radiologicos-de-tumor-oseo-maligno.pdf"
+  ],
+  [
+   "infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/perimetro-cefalico.pdf"
+  ],
+  [
+   "infografia-diagnostico-temprano-de-cancer-en-ninas-ninos-y-adolescentas.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pupila-blanca.pdf"
+  ],
+  [
+   "infografia-enfermedad-cronica-renal.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/calculadora-TFGe"
+  ],
+  [
+   "infografia-enfermedad-cronica-renal.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf"
+  ],
+  [
+   "infografia-enfermedad-cronica-renal.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+  ],
+  [
+   "infografia-enfermedad-cronica-renal.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf"
+  ],
+  [
+   "infografia-enfermedad-cronica-renal.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/escala-fragilidad-rockwood.pdf"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   1,
+   "https://www.paho.org/cardioapp/web/#/cvrisk"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
+  ],
+  [
+   "infografia-hipertension-arterial-sistemica.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/actividad-fisica-oms.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/calculadora-IMC"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/guia-de-alimentacion.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/actividad-fisica-oms.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/calculadora-IMC"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/comida-no-saludable.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/eoss-p.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/graficas-de-crecimiento-cdc.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf"
+  ],
+  [
+   "infografia-sobrepeso-y-obesidad.pdf",
+   2,
+   "https://pronamsalud.csg.gob.mx/puntuacion-z-graficas-oms.pdf"
+  ],
+  [
+   "infografia-sx-cardio-renal-metabolico.pdf",
+   1,
+   "https://bit.ly/3QPlXoL?r=qr"
+  ],
+  [
+   "infografia-sx-cardio-renal-metabolico.pdf",
+   1,
+   "https://bit.ly/42quJfn?r=qr"
+  ],
+  [
+   "infografia-sx-cardio-renal-metabolico.pdf",
+   1,
+   "https://bit.ly/4dxNe7P?r=qr"
+  ],
+  [
+   "infografia-sx-cardio-renal-metabolico.pdf",
+   1,
+   "https://bit.ly/4wfF2R2?r=qr"
+  ],
+  [
+   "infografia-sx-cardio-renal-metabolico.pdf",
+   1,
+   "https://www.paho.org/cardioapp/web/#/cvrisk"
+  ],
+  [
+   "infografia-vacunacion-a-lo-largo-de-la-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/lineamientos-generales-programa-universal-vacunacion-2025.pdf"
+  ],
+  [
+   "infografia-vacunacion-a-lo-largo-de-la-vida.pdf",
+   1,
+   "https://pronamsalud.csg.gob.mx/pronam-vacunacion-a-lo-largo-de-la-vida.pdf"
+  ],
+  [
+   "pronam-hipertension-arterial-sistemica.pdf",
+   10,
+   "https://www.paho.org/cardioapp/web/#/cvrisk"
+  ],
+  [
+   "pronam-retinoblastoma.pdf",
+   19,
+   "https://pronamsalud.csg.gob.mx/tabla-de-clasificacion-internacional-de-retinoblastoma-intraocular.pdf"
+  ]
+ ],
+ "dentro": [
+  [
+   "guia-alimentaria-mujeres-embarazadas.pdf",
+   95,
+   "https://www.dropbox.com/scl/fo/6qzrl1d5z94nik19tpv62/APj2GbTfAWl0urR4yFdU9MI?rlkey=se66soie6bb61ha8pbkm8le8s&dl=0"
+  ],
+  [
+   "guia-alimentaria-mujeres-embarazadas.pdf",
+   98,
+   "https://www.dropbox.com/scl/fo/cnanbxr1pygywgdk64ncc/AByWfVg47m9UZhfibvzO_No?rlkey=fr2xwxfv7chkc37jllot2rc8b&dl=0"
+  ],
+  [
+   "guia-alimentaria-mujeres-embarazadas.pdf",
+   114,
+   "https://www.dropbox.com/scl/fo/w81m4pl5vtju2xkqbvjoc/ANtE4H-kvIx0m3RRrVOkyaw?rlkey=nfd3v3raiy5l8ndecrp8s6r5e&dl=0"
+  ],
+  [
+   "guia-alimentaria-niñasyniños.pdf",
+   140,
+   "https://www.dropbox.com/scl/fo/w81m4pl5vtju2xkqbvjoc/ANtE4H-kvIx0m3RRrVOkyaw?rlkey=nfd3v3raiy5l8ndecrp8s6r5e&dl=0"
+  ],
+  [
+   "diagnostico-y-tratamiento-mamario.pdf",
+   62,
+   "https://drive.google.com/file/d/1fV_SQ5bhQfL4Wg8bnNfn8SXjeFSnY03O/view?usp=sharing"
+  ],
+  [
+   "Protocolo Diabetes.pdf",
+   15,
+   "https://gqr.sh/SkWb"
+  ]
+ ]
 }
