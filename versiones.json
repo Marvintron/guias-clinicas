@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.37",
+  "d": "2026-12-26",
+  "h": "18:40",
+  "c": [
+   "Cuatro calculadoras nuevas, hechas con las tablas de las guías: anemia fetal por velocidad de la arteria cerebral media (MoM), y para tumor de ovario las reglas simples de IOTA, el índice de riesgo de malignidad (RMI) y ROMA.",
+   "Aviso en IOTA: la guía imprime «más de 7 mm» en la regla B2 y la regla original dice menos de 7 mm. Con «Sí» en ese renglón no se da resultado.",
+   "Las guías de aloinmunización y de tumores anexiales enlazan también las calculadoras de Perinatology.com y MDCalc, marcadas como no oficiales.",
+   "Revisión de los enlaces a otros sitios. Se corrigió uno que ya no abría, el cuestionario de Australia previo al ejercicio."
+  ]
+ },
+ {
   "v": "1.36",
   "d": "2026-12-26",
   "h": "18:01",
