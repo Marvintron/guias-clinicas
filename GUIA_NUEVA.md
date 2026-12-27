@@ -32,6 +32,7 @@ Lo que no esté guardado se baja del sitio oficial:
 
 Reglas con los sitios:
 
+- En un PRONAM, `dof` es [ruta, MB, páginas]: compara el PDF del Diario Oficial con el de PRONAM. Pon 0 si el texto es el mismo, o el número de páginas si trae más. Si no se comparó, deja solo dos valores.
 - Seguir el `robots.txt` de cada uno. El del IMSS pide 10 segundos entre consultas y permite las páginas de las guías y sus PDF. El del Diario Oficial pide que ningún programa lea sus notas: la fecha se toma del propio documento, y si no la trae se deja vacía.
 - Si un sitio rechaza la descarga, parar y avisar. No se insiste, no se cambia el ritmo y no se busca otra forma de entrar.
 

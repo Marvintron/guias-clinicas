@@ -131,7 +131,7 @@ details>summary{display:none}
 <footer><div class="w">Sitio no oficial, sin relación con el IMSS, IMSS-Bienestar ni la Secretaría de Salud. <span id="pief"></span> Los resúmenes están hechos con IA y no tienen revisión médica. El enlace y el documento oficial siempre tienen prioridad sobre lo que se lee aquí.</div></footer>
 <script>
 {
-const VERSION='1.37',PREVIA=/*PREVIA*/null;
+const VERSION='1.38',PREVIA=/*PREVIA*/null;
 const pideJ=u=>PREVIA?Promise.resolve(PREVIA[u]??null):fetch(u+'?v='+VERSION).then(r=>r.ok?r.json():null).catch(()=>null);
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -239,7 +239,7 @@ function row(g,ws=[]){
   const cel=CEL.matches,src=cel?NF[g.s]:g.s=='i'?'Portal del IMSS':g.s=='n'?'Catálogo nacional de Medicina Basada en la Evidencia':g.s=='b'?'IMSS-Bienestar':'Protocolo nacional (PRONAM)';
   const m=[g.k,src,g.lv&&(cel?'nivel ':'Nivel ')+[...g.lv].join(', ').replace(/, (\d)$/,' y $1')+(cel?'':' de atención'),!cel&&g.old&&'antes en '+g.old].filter(Boolean);
   const file=g.y?(g.s=='b'?'año de publicación':'año de la clave'):'';
-  const links=g.s=='n'?(g.nv?'':link(main(g),'Ver por secciones',g))+link(NAC+g.id.slice(1),'Abrir en el catálogo',g):g.f.map(f=>[...f]).sort((a,b)=>(b[0]=='GRR')-(a[0]=='GRR')).map(f=>link((g.s=='p'?PRO:g.s=='b'?BIE:PDF)+f[1],FT[f[0]]||f[0],g)).join('')+(g.dof?link('https://dof.gob.mx/'+g.dof[0]+'.pdf','Diario Oficial'+(g.dof[1]>9?`, ${g.dof[1]} MB`:''),g):'');
+  const links=g.s=='n'?(g.nv?'':link(main(g),'Ver por secciones',g))+link(NAC+g.id.slice(1),'Abrir en el catálogo',g):g.f.map(f=>[...f]).sort((a,b)=>(b[0]=='GRR')-(a[0]=='GRR')).map(f=>link((g.s=='p'?PRO:g.s=='b'?BIE:PDF)+f[1],FT[f[0]]||f[0],g)).join('')+(g.dof?link('https://dof.gob.mx/'+g.dof[0]+'.pdf','Diario Oficial'+(g.dof[2]===0?', mismo documento':g.dof[2]?`, más páginas (${g.dof[2]})`:'')+(g.dof[1]>9?`, ${g.dof[1]} MB`:''),g):'');
   let x='';
   x+=relevo(g)+envv(g)+anosa(g);
   for(const id of g.rel||[]){const r=by[id];x+=`<p class="x">${r.s=='p'?'Hay un protocolo nacional':`También hay una guía de ${r.y}`} sobre este tema: ${link(main(r),r.t)}${deParejas(g,r)}</p>`}
