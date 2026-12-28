@@ -1,5 +1,17 @@
 [
  {
+  "v": "1.43",
+  "d": "2026-12-27",
+  "h": "22:09",
+  "c": [
+   "Las guías antiguas ahora muestran las escalas que mencionan, con sus páginas, y cada escala dice en qué guías antiguas sale.",
+   "71 escalas nuevas, 223 en total. 45 traen su tabla y 26 son enlaces, porque tienen dueño o ya hay una versión más reciente.",
+   "11 calculadoras nuevas, entre ellas Bishop, Khorana y TLICS. Todas están sin revisión médica y ya aparecen en la lista para revisarlas.",
+   "Las tablas que vienen de una guía antigua dicen que ya no está vigente. Cuando una guía actual trae la misma tabla, se usó esa.",
+   "Filtro «Solo en guías antiguas» en Escalas. En la búsqueda, las escalas de guías vigentes salen primero."
+  ]
+ },
+ {
   "v": "1.42",
   "d": "2026-12-27",
   "h": "20:45",

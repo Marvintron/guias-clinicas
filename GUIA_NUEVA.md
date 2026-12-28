@@ -78,6 +78,7 @@ La segunda lista señala páginas de más a propósito. Hay que ver todas en ima
 - **tablas:** si la guía trae una tabla de puntos, transcribirla con la imagen de la página a la vista y comparar renglón por renglón: opciones, puntos y niveles. Anotar en `imagen` qué página se comparó. Si la escala ya existe, la versión nueva queda aparte con su año. Nunca se mezclan dos versiones.
 - No se copian las escalas con dueño o licencia: solo se enlazan. Ante la duda, no se copia y se explica en `sin_tabla`.
 - Si la tabla parece tener una errata, se transcribe como está y se avisa en `av`.
+- En `escalas.json`, `ga` dice en qué guías antiguas sale cada escala, con la clave de `sistema.json`. Si `g` está vacío, la escala solo sale en guías antiguas y la página avisa que ya no está vigente. Al incorporar una guía que la usa, `g` se llena y el aviso se quita solo en la lista. Si la guía nueva trae la tabla, transcribirla aparte y ponerla primero.
 - `leida_a_ojo` es solo para tablas escaneadas en las que el texto no se puede comprobar solo.
 
 ## 7. Comprobar, incorporar y publicar
