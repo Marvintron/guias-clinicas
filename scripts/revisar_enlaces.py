@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Revisa cada día, despacio, que abran los enlaces oficiales de las guías.
 
-  python3 scripts/revisar_enlaces.py                    PRONAM, IMSS-Bienestar y catálogo nacional
+  python3 scripts/revisar_enlaces.py                    PRONAM, IMSS-Bienestar, catálogo nacional y guías antiguas
   python3 scripts/revisar_enlaces.py --lectura f.json   aplica una revisión hecha aparte (la del IMSS, que rechaza a GitHub)
 
 Escribe enlaces.json:
@@ -16,6 +16,11 @@ cambió y queda anotado en historial.json.
 El IMSS rechaza a GitHub y se revisa aparte, desde un navegador: aquí no se consulta, para
 no insistir ni borrar el resultado de esa otra revisión.
 
+Las guías antiguas, ya no vigentes, abren la copia de la Universidad de Quintana Roo. Su
+servidor no manda el certificado intermedio, así que se completa la cadena con el que publica
+la autoridad certificadora, y solo si lo firma una raíz en la que ya confía el sistema.
+Un archivo antiguo que cambia no va a historial.json: sale en el aviso, para revisarlo a mano.
+
 Si un sitio rechaza la consulta (403 o 429) se deja de consultar y no se vuelve
 a intentar hasta que alguien lo pida a mano con --reintentar. Un sitio que falla
 nunca cuenta como enlace roto: lo que no se pudo comprobar se queda como estaba.
@@ -23,6 +28,8 @@ nunca cuenta como enlace roto: lo que no se pudo comprobar se queda como estaba.
 import argparse
 import json
 import re
+import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -39,7 +46,9 @@ FUENTES = {
     'b': ('IMSS-Bienestar', 'https://imssbienestar.gob.mx/assets/doc/transparencia/coordinaciones/', 10, 22),
     'n': ('Catálogo nacional', 'https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=', 10, 24),
     'i': ('IMSS', 'https://www.imss.gob.mx/sites/all/statics/guiasclinicas/', 10, 35),
+    'u': ('Guías antiguas', 'https://dcs.uqroo.mx/paginas/guiasclinicas/gpc/docs/', 10, 28),
 }
+INTERMEDIO = 'http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt'
 
 
 class Rechazo(Exception):
@@ -61,11 +70,36 @@ def insistir(url, pdf, intentos=3, dormir=time.sleep):
         dormir(60)
 
 
+_cadena = []
+
+
+def contexto(url):
+    """Conexión verificada. Solo a la universidad le falta un certificado de la cadena."""
+    if not url.startswith(FUENTES['u'][1]):
+        return None
+    if not _cadena:
+        with urllib.request.urlopen(INTERMEDIO, timeout=60) as r:
+            pem = ssl.DER_cert_to_PEM_cert(r.read())
+        if subprocess.run(['openssl', 'verify'], input=pem, text=True, capture_output=True).returncode:
+            raise SinRespuesta('el certificado intermedio no lo firma una autoridad conocida')
+        c = ssl.create_default_context()
+        c.load_verify_locations(cadata=pem)
+        _cadena.append(c)
+    return _cadena[0]
+
+
+def antiguas(sistema):
+    """Las guías antiguas con copia, con la forma de las demás. Cada una se abre por su clave."""
+    return [{'id': p[4], 's': 'u', 't': f'{p[1]} ({p[0]}, antigua)',
+             'f': [['', f'{p[4]}-{x}.pdf'] for x in ('ER', 'RR') if x not in p[5:]]}
+            for c in ('per', 'post', 'otras') for p in sistema.get(c, []) if p[4]]
+
+
 def abrir(url, pdf):
     """Firma del documento si abre, False si el sitio dice que ya no existe."""
     pedido = urllib.request.Request(url, method='HEAD' if pdf else 'GET', headers={'User-Agent': AGENTE})
     try:
-        with urllib.request.urlopen(pedido, timeout=60) as r:
+        with urllib.request.urlopen(pedido, timeout=60, context=contexto(url)) as r:
             if pdf:
                 return 'pdf' in r.headers.get('Content-Type', '').lower() and r.headers.get('Content-Length', '?')
             secciones = re.findall(rb'data-id="(\d+)"', r.read())
@@ -127,7 +161,10 @@ def revisar(guias, estado, hoy, reintentar=False, abrir=insistir, dormir=time.sl
                     dormir(pausa)
                 if all(partes):
                     if cambio(g, ','.join(map(str, partes)), firmas):
-                        cambiadas.append(anotado(g))
+                        if clave == 'u':
+                            nuevas.append(g['t'] + ': abre, pero el archivo cambió')
+                        else:
+                            cambiadas.append(anotado(g))
                     estado['ok'][g['id']] = hoy
                     estado['mal'].pop(g['id'], None)
                     abiertas += 1
@@ -195,7 +232,7 @@ def main():
     if args.lectura:
         nuevas, cambiadas = aplicar(json.load(open(args.lectura, encoding='utf-8')), guias, estado, hoy, firmas)
     else:
-        nuevas, cambiadas = revisar(guias, estado, hoy, args.reintentar, firmas=firmas, aparte=() if args.reintentar else ('i',))
+        nuevas, cambiadas = revisar(guias + antiguas(H.leer('sistema.json')), estado, hoy, args.reintentar, firmas=firmas, aparte=() if args.reintentar else ('i',))
         nuevas += revisar_complementos(H.leer('complementos.json', {'d': []})['d'], estado, hoy)
     H.anotar(hist, cambiadas, hoy)
     H.avisar(cambiadas)

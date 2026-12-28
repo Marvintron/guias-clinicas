@@ -74,6 +74,21 @@ class Revision(unittest.TestCase):
         self.assertEqual(dia(), [])
         self.assertEqual(firmas['p1'], ['20'])
 
+    def test_guias_antiguas(self):
+        A = r.antiguas({'per': [['SSA-1', 'A', 'x', '', 'SS-1'], ['SSA-2', 'B', 'x', '', '']], 'post': [['SSA-3', 'C', 'x', '9', 'SSA-3', 'RR']]})
+        self.assertEqual([[u.rsplit('/', 1)[-1] for u, _ in r.direcciones(g)] for g in A], [['SS-1-ER.pdf', 'SS-1-RR.pdf'], ['SSA-3-ER.pdf']])
+        e, firmas, tam = nuevo(), {}, ['10']
+        dia = lambda: r.revisar(A, e, '2026-01-02', abrir=lambda u, pdf: tam[0], dormir=lambda s: None, firmas=firmas)
+        dia()
+        self.assertEqual(e['ok']['SS-1'], '2026-01-02')
+        tam[0] = '11'
+        self.assertEqual(dia(), ([], []))
+        nuevas, cambiadas = dia()  # avisa, pero no lo anota como cambio de una guía vigente
+        self.assertEqual((len(nuevas), cambiadas), (2, []))
+
+    def test_la_cadena_solo_se_completa_para_la_universidad(self):
+        self.assertIsNone(r.contexto('https://pronamsalud.csg.gob.mx/a.pdf'))
+
     def test_revision_hecha_aparte(self):
         e, firmas = nuevo(), {'1': ['30', '31']}
         lectura = {'src': 'i', 'ok': {'1': '31'}, 'mal': [], 'estado': 'completa'}

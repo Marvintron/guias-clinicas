@@ -31,6 +31,8 @@ Los documentos pertenecen a sus instituciones.
 
 `scripts/revisar_enlaces.py` corre cada día en GitHub Actions. Revisa una parte de las guías, con pausas, y guarda en `enlaces.json` la última fecha en que abrió cada una. Si un sitio rechaza la revisión, deja de consultarlo.
 
+Las guías antiguas, ya no vigentes, están en `sistema.json` (`per`, `post` y `otras`) y abren la copia de la Universidad de Quintana Roo, que no es el sitio oficial. `revisar_enlaces.py` revisa una parte cada día. Sus resúmenes, hechos con IA y sin revisión médica, están en `antiguas.json`.
+
 El portal del IMSS rechaza a GitHub. `scripts/revisar_imss.js` lee desde un navegador su lista y sus categorías los lunes, o el primer día que se pueda si pasó una semana sin leerla. Los demás días revisa los archivos de 12 guías, con 11 segundos o más entre consultas y sin descargar los PDF. Se detiene en el primer rechazo. `scripts/aplicar_imss.py` guarda el resultado con las mismas reglas.
 
 Para probar los cambios: `python3 -m unittest discover -s scripts`.

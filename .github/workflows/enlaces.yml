@@ -20,7 +20,7 @@ concurrency: enlaces
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - run: python3 -m unittest discover -s scripts
