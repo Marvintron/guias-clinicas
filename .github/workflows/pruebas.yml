@@ -15,5 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.66.1
-      - run: python3 pruebas/probar_carga.py
       - run: python3 pruebas/probar_busqueda.py

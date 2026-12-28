@@ -66,3 +66,7 @@ Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo
 `pruebas/busquedas.txt` tiene búsquedas reales con lo que debe salir en cada una: nombres, siglas, frases comunes, faltas de ortografía, claves y escalas. `pruebas/probar_busqueda.py` las hace en tamaño de computadora y de celular, y corre en GitHub Actions con cada cambio.
 
 Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_busqueda.py` o `python3 pruebas/probar_carga.py`. Necesitan Chrome.
+
+## Copias de respaldo
+
+`copias.bin` relaciona cada enlace oficial con una copia guardada en un Drive privado. Va cifrado y la llave no está en el repositorio. Quien recibe el enlace privado activa las copias en su aparato (`#respaldo`): sus enlaces oficiales pasan por `abrir.html`, que pregunta si el sitio contesta y, si no contesta en 8 segundos, abre la copia. Las copias solo las abre quien además tiene permiso en Drive. A las demás personas no les cambia nada.
