@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.46",
+  "d": "2026-12-28",
+  "h": "15:49",
+  "c": [
+   "Contador de visitas al pie de la página. Cuenta una visita por aparato al día, sin cookies, y no registra lo que buscas ni lo que abres."
+  ]
+ },
+ {
   "v": "1.45",
   "d": "2026-12-28",
   "h": "09:50",

@@ -70,3 +70,7 @@ Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_bus
 ## Copias de respaldo
 
 `copias.bin` relaciona cada enlace oficial con una copia guardada en un Drive privado. Va cifrado y la llave no está en el repositorio. Quien recibe el enlace privado activa las copias en su aparato (`#respaldo`): sus enlaces oficiales pasan por `abrir.html`, que pregunta si el sitio contesta y, si no contesta en 8 segundos, abre la copia. Las copias solo las abre quien además tiene permiso en Drive. A las demás personas no les cambia nada.
+
+## Contador de visitas
+
+El pie de página muestra visitas y aparatos. Los suma [Abacus](https://v2.jasoncameron.dev/abacus), un servicio público, con dos contadores en `marvintron.github.io`: `guias-visitas` (una por aparato al día) y `guias-aparatos` (una sola vez por aparato). La página solo envía esa suma. Si el servicio no contesta, el número no aparece y lo demás sigue igual.
