@@ -88,6 +88,7 @@ python3 scripts/guia_nueva.py revisar DIR
 python3 scripts/guia_nueva.py incorporar DIR
 python3 -m unittest discover -s scripts
 python3 pruebas/probar_busqueda.py
+python3 pruebas/probar_carga.py
 ```
 
 Si es de PRONAM, leer sus códigos QR con `python3 scripts/leer_qr.py salida.json 'carpeta/*.pdf'`, abrir cada destino, ponerlos en `complementos.json` y agregarlos a `pruebas/codigos_qr.json`. Una prueba comprueba que ninguno se quede sin enlace. El texto de cada material nuevo se agrega a la búsqueda con `indice.agregar(idx, archivo, [(0, 0, [texto de cada página])], 'ref')`. Si está escrito para pacientes, su ficha en `complementos.json` lleva al final un renglón que dice de qué trata.

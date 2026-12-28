@@ -39,7 +39,9 @@ Para probar los cambios: `python3 -m unittest discover -s scripts`.
 
 `scripts/revisar_textos.py` revisa cada día 62 secciones del catálogo nacional para notar si cambió su redacción. `textos.json` solo guarda una firma de cada sección, no su texto. Todo el catálogo se recorre en un mes.
 
-`sw.js` guarda en el aparato una copia de la página para usarla sin internet. Siempre se pide primero la versión en línea. No guarda documentos oficiales.
+`sw.js` guarda en el aparato una copia de la página para usarla sin internet. Siempre se pide primero la versión en línea; si tarda más de 2.5 segundos sale la copia, y la nueva se guarda al llegar. No guarda documentos oficiales.
+
+`pruebas/probar_carga.py` prueba, en un teléfono simulado, que nada salte al cargar, que los datos se pidan pronto y que con mala señal salga la copia guardada. Corre en GitHub junto con la prueba de búsqueda.
 
 `idx/` dice en qué páginas sale cada palabra, en todas las páginas de todos los archivos de cada guía. No guarda frases ni texto. `scripts/indice.py` explica el formato y es lo único que lo escribe. `idx/ant.json` es el índice aparte de las guías antiguas, que solo se buscan si se pide. En «Acerca» se puede guardar el índice completo en el aparato para buscar por dentro sin internet; después solo se bajan los archivos que cambian.
 
@@ -63,4 +65,4 @@ Cada guía detectada aparece ese día sin resumen. `GUIA_NUEVA.md` explica cómo
 
 `pruebas/busquedas.txt` tiene búsquedas reales con lo que debe salir en cada una: nombres, siglas, frases comunes, faltas de ortografía, claves y escalas. `pruebas/probar_busqueda.py` las hace en tamaño de computadora y de celular, y corre en GitHub Actions con cada cambio.
 
-Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_busqueda.py`. Necesita Chrome.
+Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_busqueda.py` o `python3 pruebas/probar_carga.py`. Necesitan Chrome.

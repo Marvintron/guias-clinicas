@@ -1,5 +1,15 @@
 [
  {
+  "v": "1.44",
+  "d": "2026-12-28",
+  "h": "08:44",
+  "c": [
+   "La página ya no salta mientras carga: el encabezado y la lista ocupan su lugar desde el principio.",
+   "Con mala señal, si ya habías entrado antes, la lista guardada sale en unos 5 segundos en vez de 16.",
+   "Si hay una versión más nueva, la página no la mezcla con datos guardados de la anterior."
+  ]
+ },
+ {
   "v": "1.43",
   "d": "2026-12-27",
   "h": "22:09",
