@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="theme-color" content="#00575c">
 <script>try{const t=localStorage.getItem('guias-tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script>
-const VERSION='1.47',PREVIA=/*PREVIA*/null;
+const VERSION='1.48',PREVIA=/*PREVIA*/null;
 const view=()=>{const h=location.hash.slice(1);return['nuevas','archivo','cambios','guardadas','pacientes','acerca','internacionales','escalas','referir','revision','comparar','fechas','unidades'].includes(h)?h:h=='fechas-nino'?'fechas':/^servicio-[a-z]+$/.test(h)?'servicio':/^comparar-[\w-]+$/.test(h)?'par':/^lista-[\w.-]+$/.test(h)?'lista':/^historia(-[pnib])?$/.test(h)?'historia':/^respaldo(-[\w-]{22})?$/.test(h)?'respaldo':/^guia-\d+$/.test(h)?'guia':/^antigua-[A-Z]+-\d{3}-\d\d$/.test(h)?'antigua':/^escala-/.test(h)?'escala':/^cambio-[\w-]+(@[\d-]+)?$/.test(h)?'cambio':PREVIA?'escalas':'buscar'};
 // Lo que necesita la primera pantalla, en el orden en que lo recibe start(). Se pide desde aquí para no esperar a que llegue toda la página.
 const PRIMERO=['guias.json','historial.json','fechas.json','enlaces.json','revisados.json','escalas.json','versiones.json','sistema.json','complementos.json','claves.json','comparadas.json'],RESTO=['resumenes.json','contenido.json'];
@@ -57,7 +57,7 @@ main{padding-block:24px 60px}.carga{min-height:100vh}
 .two{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
 fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:800;padding:0;margin-bottom:6px}
 .opt{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;background:none;border:0;border-radius:6px;text-align:left;padding:4px 10px;margin-inline:-10px;min-height:38px}
-.opt:hover{background:var(--soft)}.opt span{color:var(--mute);font-size:15px}
+.opt:hover{background:var(--soft)}.opt span{flex:none;color:var(--mute);font-size:15px}
 .opt[aria-pressed=true]{background:var(--band);color:#fff;font-weight:600}.opt[aria-pressed=true] span{color:#fff}
 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}
 .bar h2{margin:0;font-size:22px;line-height:1.2}
