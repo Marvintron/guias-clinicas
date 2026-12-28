@@ -73,4 +73,4 @@ Para probar en tu equipo: `pip install playwright` y `python3 pruebas/probar_bus
 
 ## Contador de visitas
 
-El pie de página muestra visitas y aparatos. Los suma [Abacus](https://v2.jasoncameron.dev/abacus), un servicio público, con dos contadores en `marvintron.github.io`: `guias-visitas` (una por aparato al día) y `guias-aparatos` (una sola vez por aparato). La página solo envía esa suma. Si el servicio no contesta, el número no aparece y lo demás sigue igual.
+Arriba, junto a la versión, salen las visitas y los aparatos. Los suma [Abacus](https://v2.jasoncameron.dev/abacus), un servicio público, con dos contadores en `marvintron.github.io`: `guias-visitas` (una por aparato al día) y `guias-aparatos` (una sola vez por aparato). La página solo envía esa suma. Si el servicio no contesta, el número no aparece y lo demás sigue igual.
