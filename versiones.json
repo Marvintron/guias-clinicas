@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.49",
+  "d": "2026-12-29",
+  "h": "10:56",
+  "c": [
+   "En computadora, al buscar se encoge el encabezado y la primera guía aparece más arriba.",
+   "En modo oscuro se ven bien la X para borrar la búsqueda y el botón principal de cada guía.",
+   "En teléfono, los botones y enlaces de cada guía son más fáciles de tocar, y las pestañas se desvanecen en la orilla cuando hay más.",
+   "Los botones responden al tocarlos, y los resúmenes y ventanas se abren con suavidad."
+  ]
+ },
+ {
   "v": "1.48",
   "d": "2026-12-28",
   "h": "16:40",
