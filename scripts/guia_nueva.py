@@ -810,7 +810,7 @@ def main():
             L = pendientes(H.leer('guias.json'), H.leer('historial.json'))
             print(json.dumps(L, ensure_ascii=False, indent=1) if L else 'Nada pendiente.')
             for c in sin_ficha(H.leer('guias.json'), H.leer('historial.json')):
-                print(f"Está en Cambios y no en el buscador, {H.NOMBRE[c['src']]}: {c['t']}. Decidir si se agrega.")
+                print(f"Queda solo en Cambios, {H.NOMBRE[c['src']]}: {c['t']}. Si orienta la atención de pacientes, agregarla.")
         elif a.orden == 'copias':
             ver_copias(a.datos[0])
         elif a.orden == 'traer':

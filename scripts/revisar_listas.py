@@ -31,9 +31,10 @@ PRO = 'https://pronamsalud.csg.gob.mx/'
 NAC = 'https://gpc.salud.gob.mx/DDIMBE'
 BIE = 'https://imssbienestar.gob.mx/05_atencion_salud.html'
 RUTA_BIE = 'assets/doc/transparencia/coordinaciones/'
-# De IMSS-Bienestar entra toda guía, lineamiento, protocolo, procedimiento o mecanismo, aunque sea administrativo.
-# Lo demás (planes, formatos, instructivos) solo queda en Cambios, y `guia_nueva.py pendientes` lo nombra.
-GUIA = re.compile(r'\b(guia|lineamientos?|protocolo|procedimiento|mecanismo)\b')
+# De IMSS-Bienestar solo entran a la búsqueda los documentos que orientan la atención. Los administrativos quedan en
+# Cambios con su enlace oficial, para consulta, y `guia_nueva.py pendientes` los nombra por si la regla se equivocó.
+CLINICO = re.compile(r'\b(guia|lineamientos?|protocolo|procedimiento|mecanismo)\b')
+NO_CLINICO = re.compile(r'\b(uniforme|indumentaria|capacitacion|citas|telemedicina|subcomite|documentos normativos|laboratorio|criaderos|red social|polivalente)\b')
 
 
 # Palabras que no dicen de qué tema es una guía.
@@ -177,7 +178,7 @@ def entrada(src, i, doc):
             return None
         return {**g, 'id': 'p-' + plano(doc['c'][0]).replace(' ', '-'), 't': doc['c'][0],
                 'f': [['Protocolo' if m[1] == 'pronam' else 'Infografía', i, '']], 'c': [doc['t']]}
-    if not GUIA.search(plano(doc['t'])):
+    if not CLINICO.search(plano(doc['t'])) or NO_CLINICO.search(plano(doc['t'])):
         return None
     return {**g, 'id': 'b-' + plano(i.rsplit('.', 1)[0]).replace(' ', '-'),
             'f': [['Documento', urllib.parse.quote(doc['u']), '']], 'c': [doc['c'][0] if doc['c'] else '', doc['t']]}
@@ -242,6 +243,8 @@ def comparar(src, antes, ahora, dia, guias=()):
         if ficha:
             vecina = next((g for j in A if src == 'p' and set(A[j]['c']) & set(B[i]['c']) for g in [en_el_buscador(src, j, guias)] if g), None)
             mas = {'g': vecina['id'], 'mas': ficha['f'][0]} if vecina else {'e': ficha, **anteriores(ficha, guias)}
+        elif src == 'b' and not en_el_buscador(src, i, guias):
+            mas = {'u': urllib.parse.quote(B[i]['u'])}
         det = ', '.join(x for x in (B[i].get('k'), ', '.join(B[i].get('c', []))) if x)
         anota('nueva', i, B[i], det, **mas)
         A[i] = B[i]

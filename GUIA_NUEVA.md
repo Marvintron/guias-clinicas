@@ -10,7 +10,7 @@ La revisión diaria detecta las guías nuevas, actualizadas o reemplazadas y las
 python3 scripts/guia_nueva.py pendientes
 ```
 
-Si dice «Nada pendiente», no hay más que hacer. Si nombra un documento que está en Cambios y no en el buscador, leer su título y decidir si se agrega: una regla demasiado estricta dejó fuera una guía el 30 de diciembre de 2026. Si hay varias, terminar una antes de empezar la siguiente.
+Si dice «Nada pendiente», no hay más que hacer. Si dice que un documento queda solo en Cambios, leer su título. Los administrativos, como los de uniformes, se quedan ahí con su enlace oficial y no entran a la búsqueda. Si orienta la atención de pacientes, agregarlo. Si hay varias, terminar una antes de empezar la siguiente.
 
 ## 2. Reunir los documentos
 

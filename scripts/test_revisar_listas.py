@@ -111,14 +111,16 @@ class Comparacion(unittest.TestCase):
         c = self.dia('b', a, listas, '2027-01-02')
         self.assertEqual([(x['tipo'], x['g'], x['f']) for x in c], [('actualizada', 'b1', 'normatividad/Gu%C3%ADa%20A%202027.pdf')])
 
-    def test_bienestar_agrega_toda_guia(self):
+    def test_bienestar_solo_agrega_documentos_clinicos(self):
         listas = {}
         a = r.leer_bienestar(lambda u: BIENESTAR)
         self.dia('b', a, listas, '2027-01-01')
         for t in ('Guía de atención del dolor', 'Guía técnica del uniforme de enfermería', 'Plan anual'):
             a['docs'][t + '.pdf'] = {'t': t, 'u': 'normatividad/' + t + '.pdf', 'c': ['CALIDAD']}
         c = self.dia('b', a, listas, '2027-01-02')
-        self.assertEqual({x['t']: 'e' in x for x in c}, {'Guía de atención del dolor': True, 'Guía técnica del uniforme de enfermería': True, 'Plan anual': False})
+        self.assertEqual({x['t']: 'e' in x for x in c}, {'Guía de atención del dolor': True, 'Guía técnica del uniforme de enfermería': False, 'Plan anual': False})
+        # Los que no entran a la búsqueda conservan su enlace en Cambios.
+        self.assertEqual([x.get('u') for x in c if 'e' not in x], ['normatividad/Gu%C3%ADa%20t%C3%A9cnica%20del%20uniforme%20de%20enfermer%C3%ADa.pdf', 'normatividad/Plan%20anual.pdf'])
 
     def test_pronam_tema_nuevo_y_archivo_nuevo(self):
         listas = {}
