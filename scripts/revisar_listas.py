@@ -31,9 +31,9 @@ PRO = 'https://pronamsalud.csg.gob.mx/'
 NAC = 'https://gpc.salud.gob.mx/DDIMBE'
 BIE = 'https://imssbienestar.gob.mx/05_atencion_salud.html'
 RUTA_BIE = 'assets/doc/transparencia/coordinaciones/'
-# De IMSS-Bienestar solo entran al buscador los documentos que orientan la atención.
-CLINICO = re.compile(r'\b(guia|lineamientos?|protocolo|procedimiento|mecanismo)\b')
-NO_CLINICO = re.compile(r'\b(uniforme|indumentaria|capacitacion|citas|telemedicina|subcomite|documentos normativos|laboratorio|criaderos|red social|polivalente)\b')
+# De IMSS-Bienestar entra toda guía, lineamiento, protocolo, procedimiento o mecanismo, aunque sea administrativo.
+# Lo demás (planes, formatos, instructivos) solo queda en Cambios, y `guia_nueva.py pendientes` lo nombra.
+GUIA = re.compile(r'\b(guia|lineamientos?|protocolo|procedimiento|mecanismo)\b')
 
 
 # Palabras que no dicen de qué tema es una guía.
@@ -177,7 +177,7 @@ def entrada(src, i, doc):
             return None
         return {**g, 'id': 'p-' + plano(doc['c'][0]).replace(' ', '-'), 't': doc['c'][0],
                 'f': [['Protocolo' if m[1] == 'pronam' else 'Infografía', i, '']], 'c': [doc['t']]}
-    if not CLINICO.search(plano(doc['t'])) or NO_CLINICO.search(plano(doc['t'])):
+    if not GUIA.search(plano(doc['t'])):
         return None
     return {**g, 'id': 'b-' + plano(i.rsplit('.', 1)[0]).replace(' ', '-'),
             'f': [['Documento', urllib.parse.quote(doc['u']), '']], 'c': [doc['c'][0] if doc['c'] else '', doc['t']]}

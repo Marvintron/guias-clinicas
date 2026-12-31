@@ -439,3 +439,6 @@ material|técnica correcta de lactancia|tecnica correcta
 antigua|SSA-151-08|ssa-151-08
 antigua|depresión en personas mayores|issste-131-08
 antigua|asma en menores de 18 años, edición 2020|gpc-ss-009-20
+nombre|uniforme de nutrición|uniforme.*nutricion
+comun|uniforme de los nutriólogos|uniforme.*nutricion
+dentro|filipina lavanda|uniforme.*nutricion

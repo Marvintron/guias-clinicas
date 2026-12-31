@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="theme-color" content="#00575c">
 <script>try{const t=localStorage.getItem('guias-tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script>
-const VERSION='1.49',PREVIA=/*PREVIA*/null;
+const VERSION='1.50',PREVIA=/*PREVIA*/null;
 const view=()=>{const h=location.hash.slice(1);return['nuevas','archivo','cambios','guardadas','pacientes','acerca','internacionales','escalas','referir','revision','comparar','fechas','unidades'].includes(h)?h:h=='fechas-nino'?'fechas':/^servicio-[a-z]+$/.test(h)?'servicio':/^comparar-[\w-]+$/.test(h)?'par':/^lista-[\w.-]+$/.test(h)?'lista':/^historia(-[pnib])?$/.test(h)?'historia':/^respaldo(-[\w-]{22})?$/.test(h)?'respaldo':/^guia-\d+$/.test(h)?'guia':/^antigua-[A-Z]+-\d{3}-\d\d$/.test(h)?'antigua':/^escala-/.test(h)?'escala':/^cambio-[\w-]+(@[\d-]+)?$/.test(h)?'cambio':PREVIA?'escalas':'buscar'};
 // Lo que necesita la primera pantalla, en el orden en que lo recibe start(). Se pide desde aquí para no esperar a que llegue toda la página.
 const PRIMERO=['guias.json','historial.json','fechas.json','enlaces.json','revisados.json','escalas.json','versiones.json','sistema.json','complementos.json','claves.json','comparadas.json'],RESTO=['resumenes.json','contenido.json'];
@@ -252,9 +252,12 @@ const reporte=g=>{RG=g;const d=dlg();
   d.innerHTML=`<h2>Reportar un error</h2><p>${esc(g.t)}${g.k?', '+esc(g.k):''}</p><label>¿Qué está mal?<select id="rk"><option>El resumen dice algo incorrecto</option><option>El enlace no abre</option><option>La fecha o la clave está mal</option><option>Hay una versión más nueva</option><option>Otro</option></select></label><p class="m"><b>No escribas datos de pacientes.</b> El formulario se abre con la guía ya escrita. Ahí agregas los detalles. No necesitas cuenta y no pide tu nombre.</p><div class="a"><a id="gh" href="#" target="_blank" rel="noopener">Abrir el formulario</a><button data-copiar>Copiar reporte</button><button data-cerrar>Cerrar</button></div>`;
   $('#gh').onclick=e=>{e.currentTarget.href=formulario(g.t+(g.k?' ('+g.k+')':''),$('#rk').value)};d.showModal()};
 // Lo que encuentra la revisión de las listas oficiales se ve de inmediato: guías nuevas sin resumen, archivos que cambiaron y guías que ya no están en su lista.
+const ultRev=()=>Object.values(HI?.fuentes||{}).map(x=>x.d).filter(Boolean).sort().pop();
 function detectado(){const m=new Map(G.map(g=>[g.id,g])),pon=(g,f)=>{if(!g.f.some(x=>x[1]==f[1]))g.f.push(f)};
   for(const r of HI?.revisiones||[])for(const c of r.cambios){let g=m.get(c.g||c.e?.id);
     if(c.e&&!g){g={...c.e,nv:r.d};G.push(g);m.set(g.id,g)}else if(c.e&&g.nv&&g.s!='n')c.e.f.forEach(f=>pon(g,f));
+    // Las que salieron en el último mes van al principio de la lista, aunque el documento no diga su fecha.
+    if(c.e&&c.tipo=='nueva'&&Date.parse(ultRev())-Date.parse(r.d)<31*864e5)g.nu=r.d;
     if(!g||g.rv>=r.d)continue;
     if(c.mas)pon(g,c.mas);if(c.f){const v=g.f.find(f=>decodeURIComponent(f[1]).split('/').pop()==c.id);if(v)v[1]=c.f}
     if(c.tipo=='retirada')g.ret=r.d;if(c.tipo=='nueva')delete g.ret;if(c.tipo=='actualizada'){g.act=r.d;g.que=c.det;if(c.n?.k)delete g.ay;Object.assign(g,structuredClone(c.n))}
@@ -272,12 +275,12 @@ const envv=g=>(g.vv||[]).map(([f])=>`<p class="x"><b>El documento cambió el ${d
 // Un renglón por guía: los archivos nuevos de un mismo tema se juntan.
 const ymax=()=>Math.max(...G.filter(g=>g.s=='n').map(g=>g.y||0));
 const junta=l=>{const m=new Map;for(const c of l){const k=c.tipo+(c.g||c.e?.id||c.src+c.t),d=c.tipo=='seccion'?/^es nueva$|^se retiró$/.test(c.det)?'':c.det:c.tipo=='nueva'&&c.src=='p'?c.t:c.det;if(m.has(k))m.get(k).dets.push(d);else m.set(k,{...c,dets:[d]})}return[...m.values()]};
-const aviso=g=>(g.nv?`<p class="x"><b>Nueva en la lista oficial.</b> Se detectó el ${dia(g.nv)}. El resumen está pendiente.</p>`:'')+(g.ret?`<p class="x"><b>Ya no está en la lista oficial.</b> Se detectó el ${dia(g.ret)}. El enlace puede dejar de abrir.</p>`:g.act?`<p class="x"><b>El documento oficial cambió.</b> Se detectó el ${dia(g.act)}${g.que?': '+esc(g.que):''}. El resumen es de la versión anterior.</p>`:'');
+const aviso=g=>(g.nv?`<p class="x"><b>Nueva en la lista oficial.</b> Se detectó el ${dia(g.nv)}. El resumen está pendiente.</p>`:g.nu?`<p class="x"><b>Nueva en la lista oficial.</b> Se detectó el ${dia(g.nu)}.</p>`:'')+(g.ret?`<p class="x"><b>Ya no está en la lista oficial.</b> Se detectó el ${dia(g.ret)}. El enlace puede dejar de abrir.</p>`:g.act?`<p class="x"><b>El documento oficial cambió.</b> Se detectó el ${dia(g.act)}${g.que?': '+esc(g.que):''}. El resumen es de la versión anterior.</p>`:'');
 const revision=()=>{const f=EN.fuentes||{},k=['i','n','p','b','u'].filter(k=>f[k]);if(!k.length)return'';
   const T={completa:e=>`${e.n} guías abrieron en la última revisión, el ${dia(e.d)}.`,rechazado:e=>`el sitio rechazó la revisión automática el ${dia(e.d)}. Sus enlaces quedan sin comprobar por esta vía.`,'sin respuesta':e=>`no se pudo comprobar el ${dia(e.d)}. Se vuelve a intentar al día siguiente.`};
   return`<h2>Revisión automática de enlaces</h2><ul>${k.map(k=>`<li>${{i:'IMSS',n:'Catálogo nacional',p:'PRONAM',b:'IMSS-Bienestar',u:'Guías antiguas (Universidad de Quintana Roo)'}[k]}: ${esc((T[f[k].estado]||(()=>''))(f[k]))}</li>`).join('')}</ul>`};
 // En la portada: última lectura de las listas y guías nuevas del último mes.
-const alDia=()=>{const f=Object.values(HI?.fuentes||{}).map(x=>x.d).filter(Boolean).sort().pop();if(!f||st.q.trim())return'';const k=G.filter(g=>g.nv&&Date.parse(f)-Date.parse(g.nv)<31*864e5).length;
+const alDia=()=>{const f=ultRev();if(!f||st.q.trim())return'';const k=G.filter(g=>g.nu).length;
   return` Última revisión de las listas oficiales: ${dia(f)}. <a class="dif" href="#cambios">${k?k+(k>1?' guías nuevas':' guía nueva'):'Ver cambios'}</a>`};
 // Cuándo se revisó cada fuente por última vez y qué fue lo último que cambió.
 const vigia=(R,SR,F)=>`<h3 class="vh">Última revisión</h3><div class="vg"><table><thead><tr><th scope="col">Fuente</th><th scope="col">Lista comparada</th><th scope="col">Enlaces probados</th><th scope="col">Último cambio</th></tr></thead><tbody>${['i','n','p','b','u'].filter(k=>k!='u'||EN.fuentes?.u).map(k=>{const l=F[k]||{},e=EN.fuentes?.[k]||{},c=R.find(r=>r.cambios.some(c=>c.src==k)),E={completa:`${e.n} guías abrieron`,rechazado:'el sitio rechazó la revisión','sin respuesta':'el sitio no respondió'};
@@ -649,7 +652,7 @@ function pinta(){const e=$('#paq');if(!e)return;const k=guardada();e.innerHTML=!
     `<p>${PAQ.x=='falla'?'<b role="status">No se terminó de guardar.</b> Revisa la conexión y el espacio, y vuelve a intentar: sigue donde se quedó.':`Para buscar también dentro de las guías sin conexión, guarda la búsqueda completa${IX?.kb?`. Ocupa ${mb(IX.kb+(IR?.kb||0))}`:''}.`}</p><p><button class="more" data-guarda>Guardar la búsqueda completa</button></p>`}
 function find(skip){const ws=words(PT||EF);
   let r=G.filter(g=>(!SRC||g.s==SRC)&&(skip=='who'||!st.who||g.p.includes(st.who))&&(skip=='what'||!st.what||g.tp.includes(st.what))&&(skip=='y'||!st.y||g.a==st.y)&&ws.every(w=>g.h.includes(' '+w)));
-  if(!skip)r.sort((a,b)=>score(b,ws)-score(a,ws)||b.a-a.a||b.o.localeCompare(a.o)||a.t.localeCompare(b.t,'es'));
+  if(!skip)r.sort((a,b)=>(ws.length?0:(b.nu||'').localeCompare(a.nu||''))||score(b,ws)-score(a,ws)||b.a-a.a||b.o.localeCompare(a.o)||a.t.localeCompare(b.t,'es'));
   return r}
 const score=(g,ws)=>(g.rep?-50:0)+(ws.length&&ws.every(w=>(g.tn+' ').includes(' '+w+(w.length<4?' ':'')))?20:0)+(g.s=='p'?9:g.s=='n'?8:g.s=='b'?7:0);
 const n=(k,c)=>c==1?`1 ${k}`:`${c} ${k}s`;

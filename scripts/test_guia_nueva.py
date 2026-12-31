@@ -28,6 +28,15 @@ ESCALAS = [{'id': 'downton', 'n': 'Downton', 'm': 'Cuidados', 't': 'P', 'l': 'L'
            {'id': 'ajena', 'n': 'Ajena', 'm': 'Mente', 't': 'P', 'l': 'D', 'g': []}]
 
 
+class SinFicha(unittest.TestCase):
+    def test_nombra_lo_que_quedo_fuera(self):
+        c = lambda i, **x: {'tipo': 'nueva', 'src': 'b', 'id': i, 't': i, **x}
+        hist = {'revisiones': [{'d': '2020-01-01', 'cambios': [c('viejo.pdf')]},
+                               {'d': n.H.hoy(), 'cambios': [c('plan.pdf'), c('con ficha.pdf', e={'id': 'b-x'}), c('ya está.pdf')]}]}
+        guias = [{'id': 'b1', 'f': [['Documento', 'normatividad/ya%20est%C3%A1.pdf', '']]}]
+        self.assertEqual([x['id'] for x in n.sin_ficha(guias, hist)], ['plan.pdf'])
+
+
 class Comprobar(unittest.TestCase):
     def problemas(self, cambia=lambda f: None):
         f = ficha()

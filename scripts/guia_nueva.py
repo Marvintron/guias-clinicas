@@ -18,6 +18,7 @@ que no haya dosis copiadas, y que los renglones y puntos de una escala salgan en
 import argparse
 import collections
 import concurrent.futures
+import datetime
 import html
 import html.parser
 import json
@@ -89,6 +90,14 @@ def pendientes(guias, hist):
             p['pos'] += [x for x in c.get('pos', []) + c.get('tem', []) if x not in p['pos']]
             p['secs'] += [x for x in c.get('secs', []) if x not in p['secs']]
     return list(salida.values())
+
+
+def sin_ficha(guias, hist, dias=7):
+    """Documentos nuevos de los últimos días que las reglas dejaron fuera del buscador. Se nombran para que alguien decida."""
+    desde = (datetime.date.fromisoformat(H.hoy()) - datetime.timedelta(days=dias)).isoformat()
+    en = {nombre(f) for g in guias for f in g.get('f', [])}
+    return [c for r in hist['revisiones'] if r['d'] >= desde for c in r['cambios']
+            if c['tipo'] == 'nueva' and not c.get('g') and not c.get('e') and c['id'] not in en]
 
 
 # ---------------------------------------------------------------- bajar
@@ -800,6 +809,8 @@ def main():
         if a.orden == 'pendientes':
             L = pendientes(H.leer('guias.json'), H.leer('historial.json'))
             print(json.dumps(L, ensure_ascii=False, indent=1) if L else 'Nada pendiente.')
+            for c in sin_ficha(H.leer('guias.json'), H.leer('historial.json')):
+                print(f"Está en Cambios y no en el buscador, {H.NOMBRE[c['src']]}: {c['t']}. Decidir si se agrega.")
         elif a.orden == 'copias':
             ver_copias(a.datos[0])
         elif a.orden == 'traer':
